@@ -1,5 +1,5 @@
 name: le_mans_roller_live_app
-description: "A new Flutter project."
+description: "Live ranking and lap times of the 24 Heures Rollers du Mans."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -13,29 +13,40 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
+  # State management and navigation
   flutter_riverpod: 3.3.1
-  http: 1.6.0
+  go_router: 17.2.2
+
+  # Network and storage
+  dio: 5.9.2
   shared_preferences: 2.5.5
-  intl: 0.20.2
-  fl_chart: 1.2.0
-  table_calendar: 3.2.0
   flutter_dotenv: 6.0.1
+
+  # Models
   freezed_annotation: 3.1.0
   json_annotation: 4.11.0
-  dio: 5.9.2
-  go_router: 17.2.2
+
+  # Localization
+  intl: 0.20.3
+
+  # User interface
+  fl_chart: 1.2.0
+  country_flags: 4.1.2
+  # Draws the flags of country_flags with a cache keeping them in memory (already used by country_flags)
+  jovial_svg: 1.1.31
+  wakelock_plus: 1.5.2
+  cupertino_icons: ^1.0.9
 
   # App info
   package_info_plus: 9.0.1
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.9
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  
+
+  # Controls the time in the tests of the timers
+  fake_async: ^1.3.0
+
   build_runner: 2.14.0
   freezed: 3.2.5
   json_serializable: 6.13.1
@@ -51,7 +62,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
+  # Generates the localization classes from the ARB files of lib/l10n
+  generate: true
+
   assets:
     - assets/
     - assets/icons/

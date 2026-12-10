@@ -1,30 +1,29 @@
 import 'package:le_mans_roller_live_app/data/repositories/users/user_repository_impl.dart';
-import 'package:le_mans_roller_live_app/data/repositories/users/user_repository_local.dart';
 import 'package:le_mans_roller_live_app/data/repositories/users/user_repository_remote.dart';
 import 'package:le_mans_roller_live_app/data/services/api/users/user_api_client.dart';
 import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
-import 'package:le_mans_roller_live_app/domain/models/users/user.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Fournit une instance asynchrone d'[UserRepository].
+/// Provides the [UserRepository].
 final userRepositoryProvider = Provider<UserRepository>((ref) {
   final remote = UserRepositoryRemote(
     userApiClient: ref.read(userApiClientProvider),
-    authManager: ref.read(authNotifierProvider.notifier),
   );
-  final local = UserRepositoryLocal();
 
   return UserRepositoryImpl(
     remote: remote,
-    local: local,
     authNotifier: ref.read(authNotifierProvider.notifier),
   );
 });
 
-/// Repository interface for users data.
+/// Repository interface for the session of the signed in user.
 abstract class UserRepository {
-  Future<User> getCurrentUser();
-  Future<void> updatePseudo(String newPseudo);
-  Future<void> logoutAll();
+  /// Email of the signed in user, null when nobody is signed in.
+  String? getEmail();
+
+  /// Signs the user out of this device only.
   Future<void> logout();
+
+  /// Signs the user out of every device and every application.
+  Future<void> logoutAll();
 }

@@ -1,44 +1,21 @@
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/auth/login/view_models/login_body_viewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:le_mans_roller_live_app/routing/routes.dart';
+import 'package:le_mans_roller_live_app/ui/auth/login/view_models/login_viewmodel.dart';
+import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// État du formulaire de connexion et d'inscription.
+/// Form asking for the email address the verification code is sent to.
 class LoginForm extends ConsumerStatefulWidget {
-  const LoginForm({super.key, required this.initialEmail, this.errorMessage});
-
-  final String? initialEmail;
-  final String? errorMessage;
+  const LoginForm({super.key});
 
   @override
   ConsumerState<LoginForm> createState() => _LoginFormState();
 }
 
 class _LoginFormState extends ConsumerState<LoginForm> {
-  late final TextEditingController _emailController;
+  final TextEditingController _emailController = TextEditingController();
   bool _isSubmitting = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _emailController = TextEditingController(text: widget.initialEmail ?? '');
-
-    final errorMessage = widget.errorMessage;
-    if (errorMessage == null || errorMessage.isEmpty) {
-      return;
-    }
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) {
-        return;
-      }
-
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(errorMessage)));
-    });
-  }
 
   @override
   void dispose() {
@@ -46,88 +23,61 @@ class _LoginFormState extends ConsumerState<LoginForm> {
     super.dispose();
   }
 
+  /// Prefills the form with the email of the previous sign-in, unless the user already started typing.
+  void _prefillEmail(String? lastUsedEmail) {
+    if (lastUsedEmail != null && _emailController.text.isEmpty) {
+      _emailController.text = lastUsedEmail;
+    }
+  }
+
+  Future<void> _submit() async {
+    if (_isSubmitting || _emailController.text.trim().isEmpty) {
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+    final isCodeSent = await ref.read(loginViewModelProvider).requestLoginCode(_emailController.text);
+
+    if (!mounted) {
+      return;
+    }
+
+    setState(() => _isSubmitting = false);
+
+    if (isCodeSent) {
+      context.push(AppRoutes.codeEntry);
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.loginFailed)));
+  }
+
   @override
   Widget build(BuildContext context) {
-    final viewModel = ref.read(loginBodyViewModelProvider);
+    ref.listen(lastUsedEmailProvider, (_, lastUsedEmail) => _prefillEmail(lastUsedEmail.value));
 
-    /* Affichage d'une erreur */
-    void displayLoginError(String errorMessage) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(errorMessage)));
-    }
-
-    /* Resultat de la tentative de connexion */
-    void handleLoginResult(bool loginRequestSuccess) {
-      if (!loginRequestSuccess) {
-        displayLoginError('Échec de la connexion. Veuillez réessayer.');
-        return;
-      }
-
-      if (context.mounted) {
-        context.go(AppRoutes.codeEntry);
-      }
-    }
-
-    /// Envoie la requête de connexion et gère le résultat.
-    Future<void> submitLoginRequest() async {
-      if (_isSubmitting) {
-        return;
-      }
-
-      setState(() {
-        _isSubmitting = true;
-      });
-
-      try {
-        final loginRequestSuccess = await viewModel.loginRequest(
-          _emailController.text,
-        );
-        handleLoginResult(loginRequestSuccess);
-      } finally {
-        setState(() {
-          _isSubmitting = false;
-        });
-      }
-    }
-
-    /* Widget */
     return Column(
-      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        /* Champ de saisie de l'email */
-        TextFormField(
+        TextField(
           controller: _emailController,
           enabled: !_isSubmitting,
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.done,
-          onFieldSubmitted: _isSubmitting ? null : (_) => submitLoginRequest(),
           autofillHints: const [AutofillHints.email],
-          decoration: const InputDecoration(
-            labelText: 'Email',
-            hintText: 'Entrez votre adresse email',
-            prefixIcon: Icon(Icons.mail),
-            border: OutlineInputBorder(),
+          onSubmitted: (_) => _submit(),
+          decoration: InputDecoration(
+            labelText: context.l10n.emailLabel,
+            hintText: context.l10n.emailHint,
+            prefixIcon: const Icon(Icons.mail_outline_rounded),
           ),
         ),
-
         const SizedBox(height: 16),
-
-        /* Bouton de connexion */
-        ElevatedButton(
-          onPressed: _isSubmitting ? null : submitLoginRequest,
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size.fromHeight(50),
-          ),
+        FilledButton(
+          onPressed: _isSubmitting ? null : _submit,
           child: _isSubmitting
-              ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2.5),
-                )
-              : const Text('Se connecter / S\'inscrire'),
+              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
+              : Text(context.l10n.loginSubmit),
         ),
       ],
     );

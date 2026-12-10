@@ -14,7 +14,13 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Team {
 
- String get dossard; String get pidTeam; int get generalRank; String get teamName; String get nationalityImage; int get lapsCount; double get distance; double get averageSpeed; String get totalTime; String get category; List<Lap> get laps;
+ String get dossard; String get pidTeam;/// Race the team takes part in. Each race has its own ranking.
+ String get race;/// Rank in the race, null while the team is not ranked.
+ int? get generalRank; String get teamName;/// ISO 3166-1 alpha-2 country code, null when unknown.
+ String? get nationalityCode; String get category;/// Rank in the category, null while the team is not ranked.
+ int? get categoryRank; int get lapsCount; double get distanceKm; double get averageSpeedKmh;/// Race time at the last passage of the team.
+ Duration get totalTime;/// Moment the team last crossed the line: the lap in progress started then.
+ DateTime? get lastPassageAt; Duration? get lastLapTime; Duration? get bestLapTime;
 /// Create a copy of Team
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +31,16 @@ $TeamCopyWith<Team> get copyWith => _$TeamCopyWithImpl<Team>(this as Team, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Team&&(identical(other.dossard, dossard) || other.dossard == dossard)&&(identical(other.pidTeam, pidTeam) || other.pidTeam == pidTeam)&&(identical(other.generalRank, generalRank) || other.generalRank == generalRank)&&(identical(other.teamName, teamName) || other.teamName == teamName)&&(identical(other.nationalityImage, nationalityImage) || other.nationalityImage == nationalityImage)&&(identical(other.lapsCount, lapsCount) || other.lapsCount == lapsCount)&&(identical(other.distance, distance) || other.distance == distance)&&(identical(other.averageSpeed, averageSpeed) || other.averageSpeed == averageSpeed)&&(identical(other.totalTime, totalTime) || other.totalTime == totalTime)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.laps, laps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Team&&(identical(other.dossard, dossard) || other.dossard == dossard)&&(identical(other.pidTeam, pidTeam) || other.pidTeam == pidTeam)&&(identical(other.race, race) || other.race == race)&&(identical(other.generalRank, generalRank) || other.generalRank == generalRank)&&(identical(other.teamName, teamName) || other.teamName == teamName)&&(identical(other.nationalityCode, nationalityCode) || other.nationalityCode == nationalityCode)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryRank, categoryRank) || other.categoryRank == categoryRank)&&(identical(other.lapsCount, lapsCount) || other.lapsCount == lapsCount)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm)&&(identical(other.averageSpeedKmh, averageSpeedKmh) || other.averageSpeedKmh == averageSpeedKmh)&&(identical(other.totalTime, totalTime) || other.totalTime == totalTime)&&(identical(other.lastPassageAt, lastPassageAt) || other.lastPassageAt == lastPassageAt)&&(identical(other.lastLapTime, lastLapTime) || other.lastLapTime == lastLapTime)&&(identical(other.bestLapTime, bestLapTime) || other.bestLapTime == bestLapTime));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dossard,pidTeam,generalRank,teamName,nationalityImage,lapsCount,distance,averageSpeed,totalTime,category,const DeepCollectionEquality().hash(laps));
+int get hashCode => Object.hash(runtimeType,dossard,pidTeam,race,generalRank,teamName,nationalityCode,category,categoryRank,lapsCount,distanceKm,averageSpeedKmh,totalTime,lastPassageAt,lastLapTime,bestLapTime);
 
 @override
 String toString() {
-  return 'Team(dossard: $dossard, pidTeam: $pidTeam, generalRank: $generalRank, teamName: $teamName, nationalityImage: $nationalityImage, lapsCount: $lapsCount, distance: $distance, averageSpeed: $averageSpeed, totalTime: $totalTime, category: $category, laps: $laps)';
+  return 'Team(dossard: $dossard, pidTeam: $pidTeam, race: $race, generalRank: $generalRank, teamName: $teamName, nationalityCode: $nationalityCode, category: $category, categoryRank: $categoryRank, lapsCount: $lapsCount, distanceKm: $distanceKm, averageSpeedKmh: $averageSpeedKmh, totalTime: $totalTime, lastPassageAt: $lastPassageAt, lastLapTime: $lastLapTime, bestLapTime: $bestLapTime)';
 }
 
 
@@ -45,7 +51,7 @@ abstract mixin class $TeamCopyWith<$Res>  {
   factory $TeamCopyWith(Team value, $Res Function(Team) _then) = _$TeamCopyWithImpl;
 @useResult
 $Res call({
- String dossard, String pidTeam, int generalRank, String teamName, String nationalityImage, int lapsCount, double distance, double averageSpeed, String totalTime, String category, List<Lap> laps
+ String dossard, String pidTeam, String race, int? generalRank, String teamName, String? nationalityCode, String category, int? categoryRank, int lapsCount, double distanceKm, double averageSpeedKmh, Duration totalTime, DateTime? lastPassageAt, Duration? lastLapTime, Duration? bestLapTime
 });
 
 
@@ -62,20 +68,24 @@ class _$TeamCopyWithImpl<$Res>
 
 /// Create a copy of Team
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? dossard = null,Object? pidTeam = null,Object? generalRank = null,Object? teamName = null,Object? nationalityImage = null,Object? lapsCount = null,Object? distance = null,Object? averageSpeed = null,Object? totalTime = null,Object? category = null,Object? laps = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? dossard = null,Object? pidTeam = null,Object? race = null,Object? generalRank = freezed,Object? teamName = null,Object? nationalityCode = freezed,Object? category = null,Object? categoryRank = freezed,Object? lapsCount = null,Object? distanceKm = null,Object? averageSpeedKmh = null,Object? totalTime = null,Object? lastPassageAt = freezed,Object? lastLapTime = freezed,Object? bestLapTime = freezed,}) {
   return _then(_self.copyWith(
 dossard: null == dossard ? _self.dossard : dossard // ignore: cast_nullable_to_non_nullable
 as String,pidTeam: null == pidTeam ? _self.pidTeam : pidTeam // ignore: cast_nullable_to_non_nullable
-as String,generalRank: null == generalRank ? _self.generalRank : generalRank // ignore: cast_nullable_to_non_nullable
-as int,teamName: null == teamName ? _self.teamName : teamName // ignore: cast_nullable_to_non_nullable
-as String,nationalityImage: null == nationalityImage ? _self.nationalityImage : nationalityImage // ignore: cast_nullable_to_non_nullable
-as String,lapsCount: null == lapsCount ? _self.lapsCount : lapsCount // ignore: cast_nullable_to_non_nullable
-as int,distance: null == distance ? _self.distance : distance // ignore: cast_nullable_to_non_nullable
-as double,averageSpeed: null == averageSpeed ? _self.averageSpeed : averageSpeed // ignore: cast_nullable_to_non_nullable
+as String,race: null == race ? _self.race : race // ignore: cast_nullable_to_non_nullable
+as String,generalRank: freezed == generalRank ? _self.generalRank : generalRank // ignore: cast_nullable_to_non_nullable
+as int?,teamName: null == teamName ? _self.teamName : teamName // ignore: cast_nullable_to_non_nullable
+as String,nationalityCode: freezed == nationalityCode ? _self.nationalityCode : nationalityCode // ignore: cast_nullable_to_non_nullable
+as String?,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,categoryRank: freezed == categoryRank ? _self.categoryRank : categoryRank // ignore: cast_nullable_to_non_nullable
+as int?,lapsCount: null == lapsCount ? _self.lapsCount : lapsCount // ignore: cast_nullable_to_non_nullable
+as int,distanceKm: null == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
+as double,averageSpeedKmh: null == averageSpeedKmh ? _self.averageSpeedKmh : averageSpeedKmh // ignore: cast_nullable_to_non_nullable
 as double,totalTime: null == totalTime ? _self.totalTime : totalTime // ignore: cast_nullable_to_non_nullable
-as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String,laps: null == laps ? _self.laps : laps // ignore: cast_nullable_to_non_nullable
-as List<Lap>,
+as Duration,lastPassageAt: freezed == lastPassageAt ? _self.lastPassageAt : lastPassageAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,lastLapTime: freezed == lastLapTime ? _self.lastLapTime : lastLapTime // ignore: cast_nullable_to_non_nullable
+as Duration?,bestLapTime: freezed == bestLapTime ? _self.bestLapTime : bestLapTime // ignore: cast_nullable_to_non_nullable
+as Duration?,
   ));
 }
 
@@ -160,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String dossard,  String pidTeam,  int generalRank,  String teamName,  String nationalityImage,  int lapsCount,  double distance,  double averageSpeed,  String totalTime,  String category,  List<Lap> laps)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String dossard,  String pidTeam,  String race,  int? generalRank,  String teamName,  String? nationalityCode,  String category,  int? categoryRank,  int lapsCount,  double distanceKm,  double averageSpeedKmh,  Duration totalTime,  DateTime? lastPassageAt,  Duration? lastLapTime,  Duration? bestLapTime)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Team() when $default != null:
-return $default(_that.dossard,_that.pidTeam,_that.generalRank,_that.teamName,_that.nationalityImage,_that.lapsCount,_that.distance,_that.averageSpeed,_that.totalTime,_that.category,_that.laps);case _:
+return $default(_that.dossard,_that.pidTeam,_that.race,_that.generalRank,_that.teamName,_that.nationalityCode,_that.category,_that.categoryRank,_that.lapsCount,_that.distanceKm,_that.averageSpeedKmh,_that.totalTime,_that.lastPassageAt,_that.lastLapTime,_that.bestLapTime);case _:
   return orElse();
 
 }
@@ -181,10 +191,10 @@ return $default(_that.dossard,_that.pidTeam,_that.generalRank,_that.teamName,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String dossard,  String pidTeam,  int generalRank,  String teamName,  String nationalityImage,  int lapsCount,  double distance,  double averageSpeed,  String totalTime,  String category,  List<Lap> laps)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String dossard,  String pidTeam,  String race,  int? generalRank,  String teamName,  String? nationalityCode,  String category,  int? categoryRank,  int lapsCount,  double distanceKm,  double averageSpeedKmh,  Duration totalTime,  DateTime? lastPassageAt,  Duration? lastLapTime,  Duration? bestLapTime)  $default,) {final _that = this;
 switch (_that) {
 case _Team():
-return $default(_that.dossard,_that.pidTeam,_that.generalRank,_that.teamName,_that.nationalityImage,_that.lapsCount,_that.distance,_that.averageSpeed,_that.totalTime,_that.category,_that.laps);case _:
+return $default(_that.dossard,_that.pidTeam,_that.race,_that.generalRank,_that.teamName,_that.nationalityCode,_that.category,_that.categoryRank,_that.lapsCount,_that.distanceKm,_that.averageSpeedKmh,_that.totalTime,_that.lastPassageAt,_that.lastLapTime,_that.bestLapTime);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +211,10 @@ return $default(_that.dossard,_that.pidTeam,_that.generalRank,_that.teamName,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String dossard,  String pidTeam,  int generalRank,  String teamName,  String nationalityImage,  int lapsCount,  double distance,  double averageSpeed,  String totalTime,  String category,  List<Lap> laps)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String dossard,  String pidTeam,  String race,  int? generalRank,  String teamName,  String? nationalityCode,  String category,  int? categoryRank,  int lapsCount,  double distanceKm,  double averageSpeedKmh,  Duration totalTime,  DateTime? lastPassageAt,  Duration? lastLapTime,  Duration? bestLapTime)?  $default,) {final _that = this;
 switch (_that) {
 case _Team() when $default != null:
-return $default(_that.dossard,_that.pidTeam,_that.generalRank,_that.teamName,_that.nationalityImage,_that.lapsCount,_that.distance,_that.averageSpeed,_that.totalTime,_that.category,_that.laps);case _:
+return $default(_that.dossard,_that.pidTeam,_that.race,_that.generalRank,_that.teamName,_that.nationalityCode,_that.category,_that.categoryRank,_that.lapsCount,_that.distanceKm,_that.averageSpeedKmh,_that.totalTime,_that.lastPassageAt,_that.lastLapTime,_that.bestLapTime);case _:
   return null;
 
 }
@@ -215,27 +225,31 @@ return $default(_that.dossard,_that.pidTeam,_that.generalRank,_that.teamName,_th
 /// @nodoc
 
 
-class _Team extends Team {
-  const _Team({required this.dossard, required this.pidTeam, required this.generalRank, required this.teamName, required this.nationalityImage, required this.lapsCount, required this.distance, required this.averageSpeed, required this.totalTime, required this.category, required final  List<Lap> laps}): _laps = laps,super._();
+class _Team implements Team {
+  const _Team({required this.dossard, required this.pidTeam, required this.race, required this.generalRank, required this.teamName, required this.nationalityCode, required this.category, required this.categoryRank, required this.lapsCount, required this.distanceKm, required this.averageSpeedKmh, required this.totalTime, required this.lastPassageAt, required this.lastLapTime, required this.bestLapTime});
   
 
 @override final  String dossard;
 @override final  String pidTeam;
-@override final  int generalRank;
+/// Race the team takes part in. Each race has its own ranking.
+@override final  String race;
+/// Rank in the race, null while the team is not ranked.
+@override final  int? generalRank;
 @override final  String teamName;
-@override final  String nationalityImage;
-@override final  int lapsCount;
-@override final  double distance;
-@override final  double averageSpeed;
-@override final  String totalTime;
+/// ISO 3166-1 alpha-2 country code, null when unknown.
+@override final  String? nationalityCode;
 @override final  String category;
- final  List<Lap> _laps;
-@override List<Lap> get laps {
-  if (_laps is EqualUnmodifiableListView) return _laps;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_laps);
-}
-
+/// Rank in the category, null while the team is not ranked.
+@override final  int? categoryRank;
+@override final  int lapsCount;
+@override final  double distanceKm;
+@override final  double averageSpeedKmh;
+/// Race time at the last passage of the team.
+@override final  Duration totalTime;
+/// Moment the team last crossed the line: the lap in progress started then.
+@override final  DateTime? lastPassageAt;
+@override final  Duration? lastLapTime;
+@override final  Duration? bestLapTime;
 
 /// Create a copy of Team
 /// with the given fields replaced by the non-null parameter values.
@@ -247,16 +261,16 @@ _$TeamCopyWith<_Team> get copyWith => __$TeamCopyWithImpl<_Team>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Team&&(identical(other.dossard, dossard) || other.dossard == dossard)&&(identical(other.pidTeam, pidTeam) || other.pidTeam == pidTeam)&&(identical(other.generalRank, generalRank) || other.generalRank == generalRank)&&(identical(other.teamName, teamName) || other.teamName == teamName)&&(identical(other.nationalityImage, nationalityImage) || other.nationalityImage == nationalityImage)&&(identical(other.lapsCount, lapsCount) || other.lapsCount == lapsCount)&&(identical(other.distance, distance) || other.distance == distance)&&(identical(other.averageSpeed, averageSpeed) || other.averageSpeed == averageSpeed)&&(identical(other.totalTime, totalTime) || other.totalTime == totalTime)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other._laps, _laps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Team&&(identical(other.dossard, dossard) || other.dossard == dossard)&&(identical(other.pidTeam, pidTeam) || other.pidTeam == pidTeam)&&(identical(other.race, race) || other.race == race)&&(identical(other.generalRank, generalRank) || other.generalRank == generalRank)&&(identical(other.teamName, teamName) || other.teamName == teamName)&&(identical(other.nationalityCode, nationalityCode) || other.nationalityCode == nationalityCode)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryRank, categoryRank) || other.categoryRank == categoryRank)&&(identical(other.lapsCount, lapsCount) || other.lapsCount == lapsCount)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm)&&(identical(other.averageSpeedKmh, averageSpeedKmh) || other.averageSpeedKmh == averageSpeedKmh)&&(identical(other.totalTime, totalTime) || other.totalTime == totalTime)&&(identical(other.lastPassageAt, lastPassageAt) || other.lastPassageAt == lastPassageAt)&&(identical(other.lastLapTime, lastLapTime) || other.lastLapTime == lastLapTime)&&(identical(other.bestLapTime, bestLapTime) || other.bestLapTime == bestLapTime));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dossard,pidTeam,generalRank,teamName,nationalityImage,lapsCount,distance,averageSpeed,totalTime,category,const DeepCollectionEquality().hash(_laps));
+int get hashCode => Object.hash(runtimeType,dossard,pidTeam,race,generalRank,teamName,nationalityCode,category,categoryRank,lapsCount,distanceKm,averageSpeedKmh,totalTime,lastPassageAt,lastLapTime,bestLapTime);
 
 @override
 String toString() {
-  return 'Team(dossard: $dossard, pidTeam: $pidTeam, generalRank: $generalRank, teamName: $teamName, nationalityImage: $nationalityImage, lapsCount: $lapsCount, distance: $distance, averageSpeed: $averageSpeed, totalTime: $totalTime, category: $category, laps: $laps)';
+  return 'Team(dossard: $dossard, pidTeam: $pidTeam, race: $race, generalRank: $generalRank, teamName: $teamName, nationalityCode: $nationalityCode, category: $category, categoryRank: $categoryRank, lapsCount: $lapsCount, distanceKm: $distanceKm, averageSpeedKmh: $averageSpeedKmh, totalTime: $totalTime, lastPassageAt: $lastPassageAt, lastLapTime: $lastLapTime, bestLapTime: $bestLapTime)';
 }
 
 
@@ -267,7 +281,7 @@ abstract mixin class _$TeamCopyWith<$Res> implements $TeamCopyWith<$Res> {
   factory _$TeamCopyWith(_Team value, $Res Function(_Team) _then) = __$TeamCopyWithImpl;
 @override @useResult
 $Res call({
- String dossard, String pidTeam, int generalRank, String teamName, String nationalityImage, int lapsCount, double distance, double averageSpeed, String totalTime, String category, List<Lap> laps
+ String dossard, String pidTeam, String race, int? generalRank, String teamName, String? nationalityCode, String category, int? categoryRank, int lapsCount, double distanceKm, double averageSpeedKmh, Duration totalTime, DateTime? lastPassageAt, Duration? lastLapTime, Duration? bestLapTime
 });
 
 
@@ -284,20 +298,24 @@ class __$TeamCopyWithImpl<$Res>
 
 /// Create a copy of Team
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? dossard = null,Object? pidTeam = null,Object? generalRank = null,Object? teamName = null,Object? nationalityImage = null,Object? lapsCount = null,Object? distance = null,Object? averageSpeed = null,Object? totalTime = null,Object? category = null,Object? laps = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? dossard = null,Object? pidTeam = null,Object? race = null,Object? generalRank = freezed,Object? teamName = null,Object? nationalityCode = freezed,Object? category = null,Object? categoryRank = freezed,Object? lapsCount = null,Object? distanceKm = null,Object? averageSpeedKmh = null,Object? totalTime = null,Object? lastPassageAt = freezed,Object? lastLapTime = freezed,Object? bestLapTime = freezed,}) {
   return _then(_Team(
 dossard: null == dossard ? _self.dossard : dossard // ignore: cast_nullable_to_non_nullable
 as String,pidTeam: null == pidTeam ? _self.pidTeam : pidTeam // ignore: cast_nullable_to_non_nullable
-as String,generalRank: null == generalRank ? _self.generalRank : generalRank // ignore: cast_nullable_to_non_nullable
-as int,teamName: null == teamName ? _self.teamName : teamName // ignore: cast_nullable_to_non_nullable
-as String,nationalityImage: null == nationalityImage ? _self.nationalityImage : nationalityImage // ignore: cast_nullable_to_non_nullable
-as String,lapsCount: null == lapsCount ? _self.lapsCount : lapsCount // ignore: cast_nullable_to_non_nullable
-as int,distance: null == distance ? _self.distance : distance // ignore: cast_nullable_to_non_nullable
-as double,averageSpeed: null == averageSpeed ? _self.averageSpeed : averageSpeed // ignore: cast_nullable_to_non_nullable
+as String,race: null == race ? _self.race : race // ignore: cast_nullable_to_non_nullable
+as String,generalRank: freezed == generalRank ? _self.generalRank : generalRank // ignore: cast_nullable_to_non_nullable
+as int?,teamName: null == teamName ? _self.teamName : teamName // ignore: cast_nullable_to_non_nullable
+as String,nationalityCode: freezed == nationalityCode ? _self.nationalityCode : nationalityCode // ignore: cast_nullable_to_non_nullable
+as String?,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,categoryRank: freezed == categoryRank ? _self.categoryRank : categoryRank // ignore: cast_nullable_to_non_nullable
+as int?,lapsCount: null == lapsCount ? _self.lapsCount : lapsCount // ignore: cast_nullable_to_non_nullable
+as int,distanceKm: null == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
+as double,averageSpeedKmh: null == averageSpeedKmh ? _self.averageSpeedKmh : averageSpeedKmh // ignore: cast_nullable_to_non_nullable
 as double,totalTime: null == totalTime ? _self.totalTime : totalTime // ignore: cast_nullable_to_non_nullable
-as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String,laps: null == laps ? _self._laps : laps // ignore: cast_nullable_to_non_nullable
-as List<Lap>,
+as Duration,lastPassageAt: freezed == lastPassageAt ? _self.lastPassageAt : lastPassageAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,lastLapTime: freezed == lastLapTime ? _self.lastLapTime : lastLapTime // ignore: cast_nullable_to_non_nullable
+as Duration?,bestLapTime: freezed == bestLapTime ? _self.bestLapTime : bestLapTime // ignore: cast_nullable_to_non_nullable
+as Duration?,
   ));
 }
 

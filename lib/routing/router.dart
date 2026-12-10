@@ -1,65 +1,85 @@
+import 'package:flutter/material.dart';
 import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
 import 'package:le_mans_roller_live_app/routing/routes.dart';
 import 'package:le_mans_roller_live_app/ui/auth/code_entry/widgets/code_entry_screen.dart';
 import 'package:le_mans_roller_live_app/ui/auth/login/widgets/login_screen.dart';
-import 'package:le_mans_roller_live_app/ui/teams/widgets/team_screen.dart';
-import 'package:le_mans_roller_live_app/ui/profile/widgets/profile_screen.dart';
+import 'package:le_mans_roller_live_app/ui/coach/widgets/coach_screen.dart';
+import 'package:le_mans_roller_live_app/ui/core/ui/widgets/app_shell.dart';
+import 'package:le_mans_roller_live_app/ui/favorites/widgets/favorites_screen.dart';
+import 'package:le_mans_roller_live_app/ui/ranking/widgets/ranking_screen.dart';
+import 'package:le_mans_roller_live_app/ui/settings/widgets/settings_screen.dart';
+import 'package:le_mans_roller_live_app/ui/team_detail/widgets/team_detail_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Fournit une instance asynchrone de [GoRouter] configuré avec les routes de l'application et la logique de redirection basée sur l'état d'authentification.
+/// Provides the [GoRouter] of the application.
+///
+/// Every screen is reachable without an account: signing in is optional.
 final routerProvider = Provider<GoRouter>((ref) {
-  final authStatus = ref.watch(authNotifierProvider);
+  /* Lets the router check its redirection again when the user signs in, without being rebuilt:
+     a new router would lose the screens currently open */
+  final authStatusListenable = ValueNotifier<AuthStatus>(ref.read(authNotifierProvider));
+  ref.listen(authNotifierProvider, (_, authStatus) => authStatusListenable.value = authStatus);
+  ref.onDispose(authStatusListenable.dispose);
 
-  return GoRouter(
-    initialLocation: AppRoutes.home,
-    debugLogDiagnostics: true,
-    onException: (context, state, router) {
-      router.go(AppRoutes.home);
-    },
+  final router = GoRouter(
+    initialLocation: AppRoutes.ranking,
+    refreshListenable: authStatusListenable,
+
+    /* An unknown address leads to the ranking instead of an error page */
+    onException: (context, state, router) => router.go(AppRoutes.ranking),
 
     redirect: (context, state) {
-      final isAuth = authStatus == AuthStatus.authenticated;
-      final isUnknown = authStatus == AuthStatus.unknown;
+      final isAuthenticated = authStatusListenable.value == AuthStatus.authenticated;
+      final isSigningIn = state.matchedLocation.startsWith(AppRoutes.login);
 
-      final isAuthRoute =
-          state.matchedLocation == AppRoutes.login ||
-          state.matchedLocation == AppRoutes.codeEntry ||
-          state.matchedLocation == AppRoutes.home;
-
-      // Statut inconnu → on attend de savoir si l'utilisateur est connecté ou pas
-      if (isUnknown) {
-        return null;
-      }
-
-      // Non connecté → accès seulement aux routes auth
-      if (!isAuth && !isAuthRoute) {
-        return AppRoutes.login;
-      }
-
-      // Connecté → pas accès login
-      if (isAuth && isAuthRoute) {
-        return AppRoutes.home;
-      }
-
-      return null;
+      /* A signed in user has nothing to do on the sign-in screens */
+      return isAuthenticated && isSigningIn ? AppRoutes.settings : null;
     },
 
     routes: [
-      GoRoute(path: AppRoutes.home, builder: (_, _) => const TeamScreen()),
-      GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => AppShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: AppRoutes.ranking, builder: (context, state) => const RankingScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: AppRoutes.favorites, builder: (context, state) => const FavoritesScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: AppRoutes.settings, builder: (context, state) => const SettingsScreen()),
+            ],
+          ),
+        ],
+      ),
+
+      /* The screens below are outside of the tabs: they are displayed full screen above them */
       GoRoute(
-        path: AppRoutes.codeEntry,
-        builder: (_, _) => const CodeEntryScreen(),
+        path: AppRoutes.teamPath,
+        builder: (context, state) => TeamDetailScreen(dossard: state.pathParameters[AppRoutes.dossardParameter]!),
+        routes: [
+          GoRoute(
+            path: AppRoutes.coachPath,
+            builder: (context, state) => CoachScreen(dossard: state.pathParameters[AppRoutes.dossardParameter]!),
+          ),
+        ],
       ),
       GoRoute(
-        path: AppRoutes.profile,
-        builder: (_, _) => const ProfileScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.operations,
-        builder: (_, _) => const TeamScreen(),
+        path: AppRoutes.login,
+        builder: (context, state) => const LoginScreen(),
+        routes: [
+          GoRoute(path: AppRoutes.codeEntryPath, builder: (context, state) => const CodeEntryScreen()),
+        ],
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+
+  return router;
 });

@@ -1,52 +1,28 @@
 import 'package:dio/dio.dart';
 import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
 
-/// Dio interceptor that injects the bearer token and refreshes it on demand.
+const _unauthorizedStatusCode = 401;
+
+/// Dio interceptor adding the token of the signed in user to the requests that need it.
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({required this.authNotifier});
 
   final AuthManager authNotifier;
 
   @override
-  Future<void> onRequest(
-    RequestOptions options,
-    RequestInterceptorHandler handler,
-  ) async {
-    /* If the request does not require authentication,
-       we can skip adding the Authorization header. */
-    final requiresAuth = options.extra['authenticated'] != false;
-    if (!requiresAuth) {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    if (!_requiresAuthentication(options) || options.headers.containsKey('Authorization')) {
       handler.next(options);
       return;
     }
 
-    /* If the request requires authentication,
-       we need to add the Authorization header. */
-    if (options.headers.containsKey('Authorization')) {
-      handler.next(options);
-      return;
-    }
-
-    /* If the user is not authenticated, we reject the request with an error. */
-    if (!authNotifier.isAuthenticated) {
-      handler.reject(
-        DioException(
-          requestOptions: options,
-          type: DioExceptionType.unknown,
-          error: 'AuthInterceptor: User not authenticated',
-        ),
-      );
-      return;
-    }
-
-    /* If the user is authenticated, we add the Authorization header with the JWT. */
     final token = authNotifier.getJwt;
-    if (token == null) {
+    if (!authNotifier.isAuthenticated || token == null) {
       handler.reject(
         DioException(
           requestOptions: options,
           type: DioExceptionType.unknown,
-          error: 'AuthInterceptor: JWT NULL',
+          error: 'AuthInterceptor: user not authenticated',
         ),
       );
       return;
@@ -54,5 +30,20 @@ class AuthInterceptor extends Interceptor {
 
     options.headers['Authorization'] = 'Bearer $token';
     handler.next(options);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    /* A token refused by the server (expired, revoked from another device) is useless: the user is signed out */
+    final isTokenRefused = err.response?.statusCode == _unauthorizedStatusCode && _requiresAuthentication(err.requestOptions);
+    if (isTokenRefused) {
+      authNotifier.logout();
+    }
+
+    handler.next(err);
+  }
+
+  bool _requiresAuthentication(RequestOptions options) {
+    return options.extra['authenticated'] != false;
   }
 }

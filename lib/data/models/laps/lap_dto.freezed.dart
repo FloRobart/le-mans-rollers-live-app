@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LapDto {
 
- String get dossard; String get pidTeam; int get lapNumber; String get totalTime; String get lapTime;
+ int get lapNumber; String get passageAt; int? get lapTimeMs;
 /// Create a copy of LapDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $LapDtoCopyWith<LapDto> get copyWith => _$LapDtoCopyWithImpl<LapDto>(this as Lap
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LapDto&&(identical(other.dossard, dossard) || other.dossard == dossard)&&(identical(other.pidTeam, pidTeam) || other.pidTeam == pidTeam)&&(identical(other.lapNumber, lapNumber) || other.lapNumber == lapNumber)&&(identical(other.totalTime, totalTime) || other.totalTime == totalTime)&&(identical(other.lapTime, lapTime) || other.lapTime == lapTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LapDto&&(identical(other.lapNumber, lapNumber) || other.lapNumber == lapNumber)&&(identical(other.passageAt, passageAt) || other.passageAt == passageAt)&&(identical(other.lapTimeMs, lapTimeMs) || other.lapTimeMs == lapTimeMs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,dossard,pidTeam,lapNumber,totalTime,lapTime);
+int get hashCode => Object.hash(runtimeType,lapNumber,passageAt,lapTimeMs);
 
 @override
 String toString() {
-  return 'LapDto(dossard: $dossard, pidTeam: $pidTeam, lapNumber: $lapNumber, totalTime: $totalTime, lapTime: $lapTime)';
+  return 'LapDto(lapNumber: $lapNumber, passageAt: $passageAt, lapTimeMs: $lapTimeMs)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $LapDtoCopyWith<$Res>  {
   factory $LapDtoCopyWith(LapDto value, $Res Function(LapDto) _then) = _$LapDtoCopyWithImpl;
 @useResult
 $Res call({
- String dossard, String pidTeam, int lapNumber, String totalTime, String lapTime
+ int lapNumber, String passageAt, int? lapTimeMs
 });
 
 
@@ -65,14 +65,12 @@ class _$LapDtoCopyWithImpl<$Res>
 
 /// Create a copy of LapDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? dossard = null,Object? pidTeam = null,Object? lapNumber = null,Object? totalTime = null,Object? lapTime = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? lapNumber = null,Object? passageAt = null,Object? lapTimeMs = freezed,}) {
   return _then(_self.copyWith(
-dossard: null == dossard ? _self.dossard : dossard // ignore: cast_nullable_to_non_nullable
-as String,pidTeam: null == pidTeam ? _self.pidTeam : pidTeam // ignore: cast_nullable_to_non_nullable
-as String,lapNumber: null == lapNumber ? _self.lapNumber : lapNumber // ignore: cast_nullable_to_non_nullable
-as int,totalTime: null == totalTime ? _self.totalTime : totalTime // ignore: cast_nullable_to_non_nullable
-as String,lapTime: null == lapTime ? _self.lapTime : lapTime // ignore: cast_nullable_to_non_nullable
-as String,
+lapNumber: null == lapNumber ? _self.lapNumber : lapNumber // ignore: cast_nullable_to_non_nullable
+as int,passageAt: null == passageAt ? _self.passageAt : passageAt // ignore: cast_nullable_to_non_nullable
+as String,lapTimeMs: freezed == lapTimeMs ? _self.lapTimeMs : lapTimeMs // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -157,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String dossard,  String pidTeam,  int lapNumber,  String totalTime,  String lapTime)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int lapNumber,  String passageAt,  int? lapTimeMs)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LapDto() when $default != null:
-return $default(_that.dossard,_that.pidTeam,_that.lapNumber,_that.totalTime,_that.lapTime);case _:
+return $default(_that.lapNumber,_that.passageAt,_that.lapTimeMs);case _:
   return orElse();
 
 }
@@ -178,10 +176,10 @@ return $default(_that.dossard,_that.pidTeam,_that.lapNumber,_that.totalTime,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String dossard,  String pidTeam,  int lapNumber,  String totalTime,  String lapTime)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int lapNumber,  String passageAt,  int? lapTimeMs)  $default,) {final _that = this;
 switch (_that) {
 case _LapDto():
-return $default(_that.dossard,_that.pidTeam,_that.lapNumber,_that.totalTime,_that.lapTime);case _:
+return $default(_that.lapNumber,_that.passageAt,_that.lapTimeMs);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +196,10 @@ return $default(_that.dossard,_that.pidTeam,_that.lapNumber,_that.totalTime,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String dossard,  String pidTeam,  int lapNumber,  String totalTime,  String lapTime)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int lapNumber,  String passageAt,  int? lapTimeMs)?  $default,) {final _that = this;
 switch (_that) {
 case _LapDto() when $default != null:
-return $default(_that.dossard,_that.pidTeam,_that.lapNumber,_that.totalTime,_that.lapTime);case _:
+return $default(_that.lapNumber,_that.passageAt,_that.lapTimeMs);case _:
   return null;
 
 }
@@ -213,14 +211,12 @@ return $default(_that.dossard,_that.pidTeam,_that.lapNumber,_that.totalTime,_tha
 @JsonSerializable()
 
 class _LapDto implements LapDto {
-  const _LapDto({required this.dossard, required this.pidTeam, required this.lapNumber, required this.totalTime, required this.lapTime});
+  const _LapDto({required this.lapNumber, required this.passageAt, required this.lapTimeMs});
   factory _LapDto.fromJson(Map<String, dynamic> json) => _$LapDtoFromJson(json);
 
-@override final  String dossard;
-@override final  String pidTeam;
 @override final  int lapNumber;
-@override final  String totalTime;
-@override final  String lapTime;
+@override final  String passageAt;
+@override final  int? lapTimeMs;
 
 /// Create a copy of LapDto
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +231,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LapDto&&(identical(other.dossard, dossard) || other.dossard == dossard)&&(identical(other.pidTeam, pidTeam) || other.pidTeam == pidTeam)&&(identical(other.lapNumber, lapNumber) || other.lapNumber == lapNumber)&&(identical(other.totalTime, totalTime) || other.totalTime == totalTime)&&(identical(other.lapTime, lapTime) || other.lapTime == lapTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LapDto&&(identical(other.lapNumber, lapNumber) || other.lapNumber == lapNumber)&&(identical(other.passageAt, passageAt) || other.passageAt == passageAt)&&(identical(other.lapTimeMs, lapTimeMs) || other.lapTimeMs == lapTimeMs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,dossard,pidTeam,lapNumber,totalTime,lapTime);
+int get hashCode => Object.hash(runtimeType,lapNumber,passageAt,lapTimeMs);
 
 @override
 String toString() {
-  return 'LapDto(dossard: $dossard, pidTeam: $pidTeam, lapNumber: $lapNumber, totalTime: $totalTime, lapTime: $lapTime)';
+  return 'LapDto(lapNumber: $lapNumber, passageAt: $passageAt, lapTimeMs: $lapTimeMs)';
 }
 
 
@@ -255,7 +251,7 @@ abstract mixin class _$LapDtoCopyWith<$Res> implements $LapDtoCopyWith<$Res> {
   factory _$LapDtoCopyWith(_LapDto value, $Res Function(_LapDto) _then) = __$LapDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String dossard, String pidTeam, int lapNumber, String totalTime, String lapTime
+ int lapNumber, String passageAt, int? lapTimeMs
 });
 
 
@@ -272,14 +268,12 @@ class __$LapDtoCopyWithImpl<$Res>
 
 /// Create a copy of LapDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? dossard = null,Object? pidTeam = null,Object? lapNumber = null,Object? totalTime = null,Object? lapTime = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? lapNumber = null,Object? passageAt = null,Object? lapTimeMs = freezed,}) {
   return _then(_LapDto(
-dossard: null == dossard ? _self.dossard : dossard // ignore: cast_nullable_to_non_nullable
-as String,pidTeam: null == pidTeam ? _self.pidTeam : pidTeam // ignore: cast_nullable_to_non_nullable
-as String,lapNumber: null == lapNumber ? _self.lapNumber : lapNumber // ignore: cast_nullable_to_non_nullable
-as int,totalTime: null == totalTime ? _self.totalTime : totalTime // ignore: cast_nullable_to_non_nullable
-as String,lapTime: null == lapTime ? _self.lapTime : lapTime // ignore: cast_nullable_to_non_nullable
-as String,
+lapNumber: null == lapNumber ? _self.lapNumber : lapNumber // ignore: cast_nullable_to_non_nullable
+as int,passageAt: null == passageAt ? _self.passageAt : passageAt // ignore: cast_nullable_to_non_nullable
+as String,lapTimeMs: freezed == lapTimeMs ? _self.lapTimeMs : lapTimeMs // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

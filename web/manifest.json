@@ -1,11 +1,11 @@
 {
-    "name": "le_mans_roller_live_app",
-    "short_name": "le_mans_roller_live_app",
+    "name": "Le Mans Roller Live",
+    "short_name": "Roller Live",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F1115",
+    "theme_color": "#0F1115",
+    "description": "Live ranking and lap times of the 24 Heures Rollers du Mans.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

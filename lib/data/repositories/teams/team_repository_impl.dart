@@ -1,20 +1,25 @@
-import 'package:le_mans_roller_live_app/data/models/team_with_pagination/team_with_pagination_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/team_with_pagination/team_with_pagination_dto_mapper.dart';
+import 'package:le_mans_roller_live_app/data/models/teams/team_dto_mapper.dart';
 import 'package:le_mans_roller_live_app/data/repositories/teams/team_repository.dart';
 import 'package:le_mans_roller_live_app/data/repositories/teams/team_repository_remote.dart';
-import 'package:le_mans_roller_live_app/domain/models/team_with_pagination/team_with_pagination.dart';
+import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_roller_live_app/domain/models/teams/team_detail.dart';
 
-/// Repository interface for operations data.
 class TeamRepositoryImpl implements TeamRepository {
+  const TeamRepositoryImpl({required this.remote});
+
   final TeamRepositoryRemote remote;
 
-  TeamRepositoryImpl({required this.remote});
-
-  /// Fetches a list of operations from the remote API.
   @override
-  Future<TeamWithPagination> getTeamWithPagination() async {
-    TeamWithPaginationDto teamWithPaginationDtoList = await remote.getTeamWithPagination();
+  Future<List<Team>> getTeams() async {
+    final teams = await remote.getTeams();
 
-    return teamWithPaginationDtoList.toDomain();
+    return teams.map((team) => team.toDomain()).toList();
+  }
+
+  @override
+  Future<TeamDetail?> getTeamDetail(String dossard) async {
+    final teamDetail = await remote.getTeamDetail(dossard);
+
+    return teamDetail?.toDomain();
   }
 }

@@ -3,12 +3,12 @@ import 'package:le_mans_roller_live_app/domain/models/laps/lap.dart';
 
 extension LapDtoMapper on LapDto {
   Lap toDomain() {
+    final lapTime = lapTimeMs;
+
     return Lap(
-      dossard: dossard,
-      pidTeam: pidTeam,
       lapNumber: lapNumber,
-      totalTime: totalTime,
-      lapTime: lapTime,
+      passageAt: DateTime.parse(passageAt),
+      lapTime: lapTime == null ? null : Duration(milliseconds: lapTime),
     );
   }
 }

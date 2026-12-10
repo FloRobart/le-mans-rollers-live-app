@@ -1,195 +1,149 @@
 import 'package:flutter/material.dart';
+import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 
-enum AppFontSize { small, medium, large, xlarge, xxlarge }
-
+/// Themes of the application, inspired by the timing monitors of a paddock.
 class AppTheme {
   AppTheme._();
 
-  /// Couleurs officielles & thématiques de Le Mans Roller Live
-  static const Color primarySeed = Color(0xFFFFE600); // Jaune 24h Rollers
-  static const Color secondaryColor = Color(0xFF00B4D8); // Cyan dynamique / Logos
-  static const Color accentColor = Color(0xFFFF8C00); // Orange Endurance
+  /// Yellow of the 24 Heures Rollers.
+  static const Color brandYellow = Color(0xFFFFE600);
 
-  /// Couleurs de statut & métriques (Paddock / Performance)
-  static const Color successColor = Color(0xFF00E676); // Vert (Gain de temps / Delta négatif)
-  static const Color errorColor = Color(0xFFFF3366); // Rouge (Retard / Delta positif)
-  static const Color warningColor = Color(0xFFFF9800); // Orange d'avertissement
-  static const Color infoColor = Color(0xFF00B4D8); // Info / Cyan
+  static const double cornerRadius = 14;
 
-  static const fontSizes = {
-    AppFontSize.small: 12.0,
-    AppFontSize.medium: 16.0,
-    AppFontSize.large: 20.0,
-    AppFontSize.xlarge: 24.0,
-    AppFontSize.xxlarge: 28.0,
-  };
+  /// Widest content readable on a large screen: beyond it the content is centered.
+  static const double maximumContentWidth = 960;
 
-  /// LIGHT THEME (Rendu clair haute lisibilité)
+  /// Digits of the same width: a running timer does not shake, and columns of times line up.
+  static const List<FontFeature> tabularFigures = [FontFeature.tabularFigures()];
+
+  /// Light theme: dark ink on white, the yellow only fills surfaces because it is unreadable as text.
   static ThemeData light() {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: primarySeed,
-      primary: const Color(0xFF1E293B), // Sombre pour le texte/boutons principaux
-      secondary: secondaryColor,
-      tertiary: primarySeed,
-      surface: const Color(0xFFFFFFFF),
+      seedColor: brandYellow,
       brightness: Brightness.light,
+    ).copyWith(
+      primary: const Color(0xFF111827),
+      onPrimary: Colors.white,
+      primaryContainer: brandYellow,
+      onPrimaryContainer: const Color(0xFF1F1B00),
+      secondary: const Color(0xFF0E7490),
+      surface: const Color(0xFFF5F6F8),
+      onSurface: const Color(0xFF111827),
+      onSurfaceVariant: const Color(0xFF5B6472),
+      surfaceContainerLowest: Colors.white,
+      surfaceContainerLow: Colors.white,
+      surfaceContainer: const Color(0xFFEEF0F3),
+      surfaceContainerHigh: const Color(0xFFE6E9ED),
+      surfaceContainerHighest: const Color(0xFFDDE1E6),
+      outlineVariant: const Color(0xFFDDE1E6),
     );
 
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFFFFFFFF),
-        foregroundColor: Color(0xFF0F172A),
-        elevation: 0,
-        scrolledUnderElevation: 1,
-      ),
-
-      cardTheme: CardThemeData(
-        color: const Color(0xFFFFFFFF),
-        elevation: 2,
-        shadowColor: Colors.black.withValues(alpha: 0.08),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: Color(0xFFE2E8F0), width: 1),
-        ),
-      ),
-
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: secondaryColor,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 1,
-        ),
-      ),
-
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: secondaryColor,
-          side: const BorderSide(color: secondaryColor, width: 1.5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      ),
-
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: secondaryColor),
-      ),
-
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: primarySeed,
-        foregroundColor: Color(0xFF0F172A),
-      ),
-
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: const Color(0xFFF1F5F9),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: secondaryColor, width: 2),
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      ),
-    );
+    return _build(colorScheme, LiveColors.light);
   }
 
-  /// DARK THEME (Format Timing Monitor / Paddock)
+  /// Dark theme: the yellow becomes the accent, on surfaces dark enough to be used at night.
   static ThemeData dark() {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: primarySeed,
-      primary: primarySeed,
-      secondary: secondaryColor,
-      tertiary: accentColor,
-      surface: const Color(0xFF1E1E1E),
+      seedColor: brandYellow,
       brightness: Brightness.dark,
+    ).copyWith(
+      primary: brandYellow,
+      onPrimary: const Color(0xFF1F1B00),
+      primaryContainer: const Color(0xFF3A3400),
+      onPrimaryContainer: brandYellow,
+      secondary: const Color(0xFF67D4EC),
+      surface: const Color(0xFF0F1115),
+      onSurface: const Color(0xFFF1F3F5),
+      onSurfaceVariant: const Color(0xFF9BA3AF),
+      surfaceContainerLowest: const Color(0xFF0B0D10),
+      surfaceContainerLow: const Color(0xFF171A20),
+      surfaceContainer: const Color(0xFF1C2027),
+      surfaceContainerHigh: const Color(0xFF242932),
+      surfaceContainerHighest: const Color(0xFF2D333D),
+      outlineVariant: const Color(0xFF2D333D),
     );
+
+    return _build(colorScheme, LiveColors.dark);
+  }
+
+  static ThemeData _build(ColorScheme colorScheme, LiveColors liveColors) {
+    final roundedShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(cornerRadius));
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: const Color(0xFF121212),
+      scaffoldBackgroundColor: colorScheme.surface,
+      extensions: [liveColors],
 
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF1E1E1E),
-        foregroundColor: Colors.white,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colorScheme.surface,
+        foregroundColor: colorScheme.onSurface,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 2,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
       ),
 
       cardTheme: CardThemeData(
-        color: const Color(0xFF1E1E1E),
-        elevation: 4,
-        shadowColor: Colors.black.withValues(alpha: 0.4),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: Color(0xFF333333), width: 1),
-        ),
+        color: colorScheme.surfaceContainerLow,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: roundedShape.copyWith(side: BorderSide(color: colorScheme.outlineVariant)),
       ),
 
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: secondaryColor,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 2,
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: colorScheme.primaryContainer,
+          foregroundColor: colorScheme.onPrimaryContainer,
+          minimumSize: const Size(0, 48),
+          shape: roundedShape,
         ),
       ),
 
       outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: primarySeed,
-          side: const BorderSide(color: primarySeed, width: 1.5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      ),
-
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: primarySeed),
-      ),
-
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: primarySeed,
-        foregroundColor: Color(0xFF121212),
+        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48), shape: roundedShape),
       ),
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white.withValues(alpha: 0.08),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide.none,
-        ),
+        fillColor: colorScheme.surfaceContainer,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(cornerRadius), borderSide: BorderSide.none),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(cornerRadius), borderSide: BorderSide.none),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: secondaryColor, width: 2),
+          borderRadius: BorderRadius.circular(cornerRadius),
+          borderSide: BorderSide(color: colorScheme.primary, width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      ),
+
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colorScheme.surfaceContainerLow,
+        indicatorColor: colorScheme.primaryContainer,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        height: 68,
+      ),
+
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: colorScheme.surfaceContainerLow,
+        indicatorColor: colorScheme.primaryContainer,
+      ),
+
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: colorScheme.primaryContainer,
+          selectedForegroundColor: colorScheme.onPrimaryContainer,
+        ),
+      ),
+
+      dividerTheme: DividerThemeData(color: colorScheme.outlineVariant, thickness: 1, space: 1),
+
+      snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, shape: roundedShape),
+
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colorScheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
       ),
     );
   }

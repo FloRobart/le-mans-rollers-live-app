@@ -1,0 +1,25 @@
+import 'package:le_mans_roller_live_app/config/app_config.dart';
+import 'package:le_mans_roller_live_app/data/models/race_events/race_event_dto.dart';
+import 'package:le_mans_roller_live_app/data/services/api/api_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Provides the [RaceEventApiClient].
+final raceEventApiClientProvider = Provider<RaceEventApiClient>((ref) {
+  return RaceEventApiClient(apiClient: ref.read(apiClientProvider));
+});
+
+/// Event specific API wrapper using the shared [ApiClient] transport.
+class RaceEventApiClient {
+  const RaceEventApiClient({required this.apiClient});
+
+  final ApiClient apiClient;
+
+  static final String _baseUrl = '${AppConfig.dataUrl}/event';
+
+  /// Gets the event: its races, the time of the server and the freshness of the timing data.
+  Future<RaceEventDto> getRaceEvent() async {
+    final response = await apiClient.request(HttpMethod.get, _baseUrl, authenticated: false);
+
+    return RaceEventDto.fromJson(response.data as Map<String, dynamic>);
+  }
+}

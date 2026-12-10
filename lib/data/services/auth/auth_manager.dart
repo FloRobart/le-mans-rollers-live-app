@@ -4,102 +4,85 @@ import 'package:le_mans_roller_live_app/config/shared_preferences_keys.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Definit les différents états d'authentification possibles pour l'application.
+/// Authentication states of the application.
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
-/// Fournit une instance de [AuthManager] pour gérer l'état d'authentification global de l'application.
+/// Provides the [AuthManager] holding the authentication state of the whole application.
 final authNotifierProvider = NotifierProvider<AuthManager, AuthStatus>(
   AuthManager.new,
 );
 
-/// Ce fichier contient le [AuthManager] qui gère l'état d'authentification global de l'application.
+/// Holds the token (JWT) of the signed in user and exposes the authentication state.
+///
+/// Signing in is optional: the application is fully usable while unauthenticated.
 class AuthManager extends Notifier<AuthStatus> {
   String? _jwt;
-  String? _email;
 
   @override
   AuthStatus build() {
-    _init();
+    _restoreSession();
     return AuthStatus.unknown;
   }
 
-  /// Initialise le notifier en chargeant le JWT depuis le stockage local et en définissant l'état d'authentification.
-  Future<void> _init() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    _jwt = prefs.getString(SharedPreferencesKeys.jwtToken);
-
-    if (_jwt != null && expireIn > 0) {
-      _email = _getEmailFromJwt();
-      state = AuthStatus.authenticated;
-    } else {
-      state = AuthStatus.unauthenticated;
-    }
-  }
-
-  /// Récupère le JWT actuellement stocké.
+  /// Token of the signed in user, null when nobody is signed in.
   String? get getJwt => _jwt;
 
-  /// Récupère l'email de l'utilisateur actuellement connecté.
-  String? get getEmail => _email;
+  /// Email of the signed in user, null when nobody is signed in.
+  String? get getEmail => _readJwtPayload()?['email'] as String?;
 
-  /// Indique si l'utilisateur est actuellement authentifié.
+  /// Tells whether a user is signed in with a token that is still valid.
   bool get isAuthenticated {
-    return state == AuthStatus.authenticated && _jwt != null && expireIn > 0;
+    return state == AuthStatus.authenticated && _isJwtValid;
   }
 
-  /// Calcule le temps restant avant l'expiration du JWT en secondes.
-  int get expireIn {
-    if (_jwt == null) return 0;
-
-    final parts = _jwt!.split('.');
-    if (parts.length != 3) return 0;
-
-    final payload = parts[1];
-    final normalized = base64Url.normalize(payload);
-    final decoded = utf8.decode(base64Url.decode(normalized));
-    final Map<String, dynamic> payloadMap = jsonDecode(decoded);
-
-    if (!payloadMap.containsKey('exp')) return 0;
-
-    final exp = payloadMap['exp'];
-    final currentTime = DateTime.now().millisecondsSinceEpoch ~/ 1000;
-    return exp - currentTime;
-  }
-
-  /// Remove the JWT from local storage and update the authentication state to unauthenticated.
-  Future<void> logout() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.remove(SharedPreferencesKeys.jwtToken);
-    _jwt = null;
-    _email = null;
-    state = AuthStatus.unauthenticated;
-  }
-
-  /// Set the authentication state to authenticated and save the JWT in local storage.
+  /// Stores the token received after a successful sign-in.
   Future<void> setAuthenticated(String jwt) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(SharedPreferencesKeys.jwtToken, jwt);
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString(SharedPreferencesKeys.jwtToken, jwt);
+
     _jwt = jwt;
-    _email = _getEmailFromJwt();
     state = AuthStatus.authenticated;
   }
 
-  /// Récupère l'email de l'utilisateur à partir du JWT.
-  String? _getEmailFromJwt() {
-    if (_jwt == null) return null;
+  /// Forgets the token: the user is signed out of this device.
+  Future<void> logout() async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.remove(SharedPreferencesKeys.jwtToken);
 
-    final parts = _jwt!.split('.');
-    if (parts.length != 3) return null;
+    _jwt = null;
+    state = AuthStatus.unauthenticated;
+  }
 
-    final payload = parts[1];
-    final normalized = base64Url.normalize(payload);
-    final decoded = utf8.decode(base64Url.decode(normalized));
-    final Map<String, dynamic> payloadMap = jsonDecode(decoded);
+  /// Reads the token stored on the device by a previous session.
+  Future<void> _restoreSession() async {
+    final preferences = await SharedPreferences.getInstance();
+    _jwt = preferences.getString(SharedPreferencesKeys.jwtToken);
 
-    if (payloadMap.containsKey('email')) {
-      return payloadMap['email'];
+    state = _isJwtValid ? AuthStatus.authenticated : AuthStatus.unauthenticated;
+  }
+
+  bool get _isJwtValid {
+    final expiration = _readJwtPayload()?['exp'];
+    if (expiration is! int) {
+      return false;
     }
 
-    return null;
+    final nowInSeconds = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    return expiration > nowInSeconds;
+  }
+
+  /// Decodes the payload of the token, null when there is no token or it is malformed.
+  Map<String, dynamic>? _readJwtPayload() {
+    final parts = _jwt?.split('.');
+    if (parts == null || parts.length != 3) {
+      return null;
+    }
+
+    try {
+      final payload = utf8.decode(base64Url.decode(base64Url.normalize(parts[1])));
+      return jsonDecode(payload) as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
   }
 }

@@ -1,0 +1,20 @@
+import 'package:le_mans_roller_live_app/data/repositories/race_events/race_event_repository.dart';
+import 'package:le_mans_roller_live_app/domain/models/race_events/race_event.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Provides the [RaceEventUseCase].
+final raceEventUseCaseProvider = Provider<RaceEventUseCase>((ref) {
+  return RaceEventUseCase(raceEventRepository: ref.read(raceEventRepositoryProvider));
+});
+
+/// Use case for the event followed by the application.
+class RaceEventUseCase {
+  const RaceEventUseCase({required this.raceEventRepository});
+
+  final RaceEventRepository raceEventRepository;
+
+  /// Gets the event with its races.
+  Future<RaceEvent> getRaceEvent() {
+    return raceEventRepository.getRaceEvent();
+  }
+}

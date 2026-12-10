@@ -1,8 +1,10 @@
-import 'package:le_mans_roller_live_app/ui/auth/widgets/auth_base.dart';
-import 'package:le_mans_roller_live_app/ui/auth/code_entry/widgets/code_entry_body.dart';
 import 'package:flutter/material.dart';
+import 'package:le_mans_roller_live_app/ui/auth/code_entry/widgets/code_entry_form.dart';
+import 'package:le_mans_roller_live_app/ui/auth/widgets/auth_base.dart';
+import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 
-/// Écran de validation du code de vérification envoyé à l'utilisateur par email.
+/// Second step of the sign-in: the user enters the verification code received by email.
 class CodeEntryScreen extends StatelessWidget {
   const CodeEntryScreen({super.key});
 
@@ -10,21 +12,15 @@ class CodeEntryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AuthBase(
       body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: Text(
-                  'Entrez le code de vérification que vous avez reçu par email',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
+          Text(
+            context.l10n.codeIntro,
+            textAlign: TextAlign.center,
+            style: context.textStyles.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
           ),
-          const SizedBox(height: 40),
-          const CodeEntryBody(),
+          const SizedBox(height: 24),
+          const CodeEntryForm(),
         ],
       ),
     );

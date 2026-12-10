@@ -1,25 +1,28 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:le_mans_roller_live_app/data/models/laps/lap_dto.dart';
 
 part 'team_dto.freezed.dart';
 part 'team_dto.g.dart';
 
+/// A team as sent by the API: durations in milliseconds, dates as ISO 8601 strings.
 @freezed
 abstract class TeamDto with _$TeamDto {
   const factory TeamDto({
     required String dossard,
     required String pidTeam,
-    required int generalRank,
+    required String race,
+    required int? generalRank,
     required String teamName,
-    required String nationalityImage,
-    required int lapsCount,
-    required double distance,
-    required double averageSpeed,
-    required String totalTime,
+    required String? nationalityCode,
     required String category,
-    required List<LapDto> laps,
+    required int? categoryRank,
+    required int lapsCount,
+    required double distanceKm,
+    required double averageSpeedKmh,
+    required int totalTimeMs,
+    required String? lastPassageAt,
+    required int? lastLapTimeMs,
+    required int? bestLapTimeMs,
   }) = _TeamDto;
 
-  factory TeamDto.fromJson(Map<String, dynamic> json) =>
-      _$TeamDtoFromJson(json);
+  factory TeamDto.fromJson(Map<String, dynamic> json) => _$TeamDtoFromJson(json);
 }

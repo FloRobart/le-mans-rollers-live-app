@@ -2,13 +2,16 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'lap.freezed.dart';
 
+/// A lap completed by a team.
 @freezed
 abstract class Lap with _$Lap {
   const factory Lap({
-    required String dossard,
-    required String pidTeam,
     required int lapNumber,
-    required String totalTime,
-    required String lapTime,
+
+    /// Moment the team crossed the line at the end of the lap.
+    required DateTime passageAt,
+
+    /// Duration of the lap, null when the timing system cannot tell it.
+    required Duration? lapTime,
   }) = _Lap;
 }

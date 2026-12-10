@@ -3,12 +3,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-/// Centralizes authentication endpoints used by the application.
+/// Configuration values set at compile time with `--dart-define`, with their fallbacks.
 abstract class CompiledAppConfig {
   static const String fallbackAppName = 'Le Mans Roller Live';
   static const String fallbackAuthUrl = 'http://localhost:26001';
   static const String fallbackDataUrl = 'http://localhost:26002';
-  static const String fallbackLocalization = 'fr_FR';
 
   static const String appName = String.fromEnvironment(
     'APP_NAME',
@@ -22,25 +21,24 @@ abstract class CompiledAppConfig {
     'DATA_URL',
     defaultValue: fallbackDataUrl,
   );
-  static const String localization = String.fromEnvironment(
-    'LOCALIZATION',
-    defaultValue: fallbackLocalization,
-  );
 }
 
-/// Configuration globale de l'application, chargée à partir du fichier .env.
+/// Global configuration of the application.
 class AppConfig {
   static late final String appName;
-  static late final String dataUrl;
-  static late final String authUrl;
-  static late final String localization;
-  static String appVersion = 'Inconnu';
-  static late final String currency;
 
-  /// Charge les variables de configuration dans cet ordre de priorité :
-  /// 1) fichier `.env` optionnel servi à runtime et chargé par flutter_dotenv
-  /// 2) valeurs passées à la compilation avec `--dart-define`
-  /// 3) valeurs de fallback codées en dur
+  /// URL of the API providing the timing data and storing the favorites.
+  static late final String dataUrl;
+
+  /// URL of the authentication API (FlorAccess).
+  static late final String authUrl;
+
+  static String appVersion = '';
+
+  /// Loads the configuration values with this priority:
+  /// 1) optional `.env` file served at runtime and loaded by flutter_dotenv
+  /// 2) values given at compile time with `--dart-define`
+  /// 3) hard-coded fallback values
   static Future<void> load() async {
     final overrides = await _loadRuntimeOverrides();
 
@@ -59,37 +57,29 @@ class AppConfig {
       compileTimeValue: CompiledAppConfig.dataUrl,
       overrides: overrides,
     );
-    localization = _resolveConfigValue(
-      key: 'LOCALIZATION',
-      compileTimeValue: CompiledAppConfig.localization,
-      overrides: overrides,
-    );
-
-    currency = localization.contains('fr') ? '€' : '\$';
 
     try {
       final packageInfo = await PackageInfo.fromPlatform();
       appVersion = '${packageInfo.version}+${packageInfo.buildNumber}';
-    } catch (e) {
-      debugPrint('Erreur lors du chargement des informations de version: $e');
+    } catch (error) {
+      debugPrint('Unable to read the version of the application: $error');
     }
   }
 
-  /// Charge les variables de configuration à partir de différentes sources au runtime.
+  /// Loads the values that can replace the compiled ones without rebuilding the application.
   static Future<Map<String, String>> _loadRuntimeOverrides() async {
     final overrides = <String, String>{};
 
     try {
       await dotenv.load(fileName: Assets.webDotEnvPath, isOptional: true);
       overrides.addAll(dotenv.env);
-    } catch (e) {
-      debugPrint('Erreur lors du chargement du fichier .env: $e');
+    } catch (error) {
+      debugPrint('Unable to load the .env file: $error');
     }
 
     return overrides;
   }
 
-  /// Résout la valeur de configuration finale en respectant l'ordre de priorité.
   static String _resolveConfigValue({
     required String key,
     required String compileTimeValue,
@@ -99,6 +89,7 @@ class AppConfig {
     if (runtimeValue != null && runtimeValue.isNotEmpty) {
       return runtimeValue;
     }
+
     return compileTimeValue;
   }
 }

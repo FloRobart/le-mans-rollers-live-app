@@ -1,21 +1,28 @@
-import 'package:le_mans_roller_live_app/data/models/laps/lap_dto_mapper.dart';
 import 'package:le_mans_roller_live_app/data/models/teams/team_dto.dart';
 import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
 
 extension TeamDtoMapper on TeamDto {
   Team toDomain() {
+    final lastPassage = lastPassageAt;
+    final lastLapTime = lastLapTimeMs;
+    final bestLapTime = bestLapTimeMs;
+
     return Team(
       dossard: dossard,
       pidTeam: pidTeam,
+      race: race,
       generalRank: generalRank,
       teamName: teamName,
-      nationalityImage: nationalityImage,
-      lapsCount: lapsCount,
-      distance: distance,
-      averageSpeed: averageSpeed,
-      totalTime: totalTime,
+      nationalityCode: nationalityCode,
       category: category,
-      laps: laps.map((e) => e.toDomain()).toList(),
+      categoryRank: categoryRank,
+      lapsCount: lapsCount,
+      distanceKm: distanceKm,
+      averageSpeedKmh: averageSpeedKmh,
+      totalTime: Duration(milliseconds: totalTimeMs),
+      lastPassageAt: lastPassage == null ? null : DateTime.parse(lastPassage),
+      lastLapTime: lastLapTime == null ? null : Duration(milliseconds: lastLapTime),
+      bestLapTime: bestLapTime == null ? null : Duration(milliseconds: bestLapTime),
     );
   }
 }

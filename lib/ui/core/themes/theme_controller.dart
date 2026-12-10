@@ -1,50 +1,25 @@
 import 'package:le_mans_roller_live_app/config/shared_preferences_keys.dart';
+import 'package:le_mans_roller_live_app/data/services/storage/shared_preferences_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-/// Provider du controleur de theme (persistant via SharedPreferences).
-final themeControllerProvider =
-    AsyncNotifierProvider<ThemeController, ThemeMode>(ThemeController.new);
+/// Provides the theme chosen by the user: light, dark or the one of the system.
+final themeControllerProvider = NotifierProvider<ThemeController, ThemeMode>(ThemeController.new);
 
-/// Gestionnaire de theme en MVVM (etat + persistance).
-class ThemeController extends AsyncNotifier<ThemeMode> {
-  static const String _key = SharedPreferencesKeys.themeMode;
-
+/// Holds the theme chosen by the user and remembers it on the device.
+class ThemeController extends Notifier<ThemeMode> {
   @override
-  Future<ThemeMode> build() async {
-    // Chargement initial depuis le stockage local.
-    final prefs = await SharedPreferences.getInstance();
-    final stored = prefs.getString(_key) ?? 'system';
-    return _fromString(stored);
+  ThemeMode build() {
+    final storedName = ref.read(sharedPreferencesProvider).getString(SharedPreferencesKeys.themeMode);
+
+    return ThemeMode.values.firstWhere(
+      (themeMode) => themeMode.name == storedName,
+      orElse: () => ThemeMode.system,
+    );
   }
 
-  /// Change le theme et persiste la valeur.
-  Future<void> setMode(ThemeMode mode) async {
-    state = AsyncData(mode);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key, _toString(mode));
-  }
-
-  ThemeMode _fromString(String value) {
-    switch (value) {
-      case 'light':
-        return ThemeMode.light;
-      case 'dark':
-        return ThemeMode.dark;
-      default:
-        return ThemeMode.system;
-    }
-  }
-
-  String _toString(ThemeMode mode) {
-    switch (mode) {
-      case ThemeMode.light:
-        return 'light';
-      case ThemeMode.dark:
-        return 'dark';
-      case ThemeMode.system:
-        return 'system';
-    }
+  Future<void> setMode(ThemeMode themeMode) async {
+    state = themeMode;
+    await ref.read(sharedPreferencesProvider).setString(SharedPreferencesKeys.themeMode, themeMode.name);
   }
 }

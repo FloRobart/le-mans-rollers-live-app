@@ -8,17 +8,23 @@ class StatTile extends StatelessWidget {
     super.key,
     required this.label,
     required this.value,
+    this.valueTooltip,
     this.detail,
     this.detailColor,
+    this.detailTooltip,
     this.isProminent = false,
   });
 
   final String label;
   final String value;
 
+  /// Text displayed when the pointer hovers the value, for example a time spelled out with its units.
+  final String? valueTooltip;
+
   /// Optional complement of the value, for example a difference with a previous value.
   final String? detail;
   final Color? detailColor;
+  final String? detailTooltip;
 
   /// Displays the value larger, for the figures read from a distance.
   final bool isProminent;
@@ -42,27 +48,41 @@ class StatTile extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Text(
-            value,
-            maxLines: 1,
-            style: valueStyle?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppTheme.tabularFigures),
+          child: _withTooltip(
+            valueTooltip,
+            Text(
+              value,
+              maxLines: 1,
+              style: valueStyle?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppTheme.tabularFigures),
+            ),
           ),
         ),
         if (detail != null) ...[
           const SizedBox(height: 2),
-          Text(
-            detail,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.textStyles.bodySmall?.copyWith(
-              color: detailColor ?? context.colors.onSurfaceVariant,
-              fontWeight: FontWeight.w600,
-              fontFeatures: AppTheme.tabularFigures,
+          _withTooltip(
+            detailTooltip,
+            Text(
+              detail,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.textStyles.bodySmall?.copyWith(
+                color: detailColor ?? context.colors.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+                fontFeatures: AppTheme.tabularFigures,
+              ),
             ),
           ),
         ],
       ],
     );
+  }
+
+  Widget _withTooltip(String? message, Widget child) {
+    if (message == null) {
+      return child;
+    }
+
+    return Tooltip(message: message, child: child);
   }
 }
 

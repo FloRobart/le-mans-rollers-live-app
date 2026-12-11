@@ -50,6 +50,10 @@
   "currentLap": "Giro in corso",
   "unitKilometers": "km",
   "unitKilometersPerHour": "km/h",
+  "unitHours": "h",
+  "unitMinutes": "min",
+  "unitSeconds": "s",
+  "unitMilliseconds": "ms",
 
   "teamNotFound": "Squadra non trovata",
   "teamNotFoundHint": "Nessuna squadra indossa il pettorale {bib}.",
@@ -68,6 +72,9 @@
   "teamAhead": "Squadra davanti",
   "teamBehind": "Squadra dietro",
   "gapLaps": "{count, plural, =1{1 giro} other{{count} giri}}",
+  "gapTimeTooltip": "Tempo tra gli ultimi passaggi delle due squadre sulla linea",
+  "gapLapsTooltip": "Numero di giri di distacco tra le due squadre",
+  "gapTied": "Pari merito",
 
   "nextPassage": "Prossimo passaggio",
   "nextPassageIn": "previsto tra {duration}",

@@ -169,6 +169,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get unitKilometersPerHour => 'km/h';
 
   @override
+  String get unitHours => 'h';
+
+  @override
+  String get unitMinutes => 'min';
+
+  @override
+  String get unitSeconds => 's';
+
+  @override
+  String get unitMilliseconds => 'ms';
+
+  @override
   String get teamNotFound => 'Equipo no encontrado';
 
   @override
@@ -230,6 +242,17 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get gapTimeTooltip =>
+      'Tiempo entre los últimos pasos de los dos equipos por la línea';
+
+  @override
+  String get gapLapsTooltip =>
+      'Número de vueltas de diferencia entre los dos equipos';
+
+  @override
+  String get gapTied => 'Empate';
 
   @override
   String get nextPassage => 'Próximo paso';

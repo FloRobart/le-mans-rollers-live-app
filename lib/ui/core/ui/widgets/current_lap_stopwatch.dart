@@ -3,6 +3,7 @@ import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
 import 'package:le_mans_roller_live_app/domain/use_cases/live_timing/live_timing_usecase.dart';
 import 'package:le_mans_roller_live_app/ui/core/live/live_clock.dart';
 import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
 import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,10 +43,14 @@ class CurrentLapStopwatch extends ConsumerWidget {
           return idleBuilder(context);
         }
 
-        return Text(
-          formatStopwatch(elapsed),
-          style: styleBuilder?.call(elapsed) ?? style,
-          maxLines: 1,
+        return DurationTooltip(
+          duration: elapsed,
+          withMilliseconds: false,
+          child: Text(
+            formatStopwatch(elapsed),
+            style: styleBuilder?.call(elapsed) ?? style,
+            maxLines: 1,
+          ),
         );
       },
     );

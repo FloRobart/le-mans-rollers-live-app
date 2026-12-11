@@ -50,6 +50,10 @@
   "currentLap": "Tour en cours",
   "unitKilometers": "km",
   "unitKilometersPerHour": "km/h",
+  "unitHours": "h",
+  "unitMinutes": "min",
+  "unitSeconds": "s",
+  "unitMilliseconds": "ms",
 
   "teamNotFound": "Équipe introuvable",
   "teamNotFoundHint": "Aucune équipe ne porte le dossard {bib}.",
@@ -68,6 +72,9 @@
   "teamAhead": "Équipe devant",
   "teamBehind": "Équipe derrière",
   "gapLaps": "{count, plural, =1{1 tour} other{{count} tours}}",
+  "gapTimeTooltip": "Temps entre les derniers passages des deux équipes sur la ligne",
+  "gapLapsTooltip": "Nombre de tours d'écart entre les deux équipes",
+  "gapTied": "Ex æquo",
 
   "nextPassage": "Prochain passage",
   "nextPassageIn": "prévu dans {duration}",

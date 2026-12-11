@@ -374,6 +374,30 @@ abstract class AppLocalizations {
   /// **'km/h'**
   String get unitKilometersPerHour;
 
+  /// No description provided for @unitHours.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get unitHours;
+
+  /// No description provided for @unitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get unitMinutes;
+
+  /// No description provided for @unitSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get unitSeconds;
+
+  /// No description provided for @unitMilliseconds.
+  ///
+  /// In en, this message translates to:
+  /// **'ms'**
+  String get unitMilliseconds;
+
   /// No description provided for @teamNotFound.
   ///
   /// In en, this message translates to:
@@ -475,6 +499,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 lap} other{{count} laps}}'**
   String gapLaps(int count);
+
+  /// No description provided for @gapTimeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Time between the last passages of the two teams on the line'**
+  String get gapTimeTooltip;
+
+  /// No description provided for @gapLapsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of laps between the two teams'**
+  String get gapLapsTooltip;
+
+  /// No description provided for @gapTied.
+  ///
+  /// In en, this message translates to:
+  /// **'Tied'**
+  String get gapTied;
 
   /// No description provided for @nextPassage.
   ///

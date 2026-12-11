@@ -55,6 +55,10 @@
   "currentLap": "Current lap",
   "unitKilometers": "km",
   "unitKilometersPerHour": "km/h",
+  "unitHours": "h",
+  "unitMinutes": "min",
+  "unitSeconds": "s",
+  "unitMilliseconds": "ms",
 
   "teamNotFound": "Team not found",
   "teamNotFoundHint": "No team wears the bib {bib}.",
@@ -76,6 +80,9 @@
   "teamBehind": "Team behind",
   "gapLaps": "{count, plural, =1{1 lap} other{{count} laps}}",
   "@gapLaps": { "placeholders": { "count": { "type": "int" } } },
+  "gapTimeTooltip": "Time between the last passages of the two teams on the line",
+  "gapLapsTooltip": "Number of laps between the two teams",
+  "gapTied": "Tied",
 
   "nextPassage": "Next passage",
   "nextPassageIn": "expected in {duration}",

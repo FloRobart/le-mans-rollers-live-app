@@ -3,10 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:le_mans_roller_live_app/domain/models/teams/team_insights.dart';
 import 'package:le_mans_roller_live_app/routing/routes.dart';
 import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
 import 'package:le_mans_roller_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
-import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Teams ranked just before and just after a team, with what separates them: laps or time.
@@ -46,14 +47,26 @@ class _GapRow extends StatelessWidget {
   final String label;
   final TeamGap gap;
 
-  /// Teams in different laps are separated by laps, teams in the same lap by time.
+  /// Teams in different laps are separated by laps, teams in the same lap by time: null for laps.
+  Duration? get _timeGap => gap.lapsDifference > 0 ? null : gap.timeDifference;
+
   String _formatGap(BuildContext context) {
-    final timeDifference = gap.timeDifference;
-    if (gap.lapsDifference > 0 || timeDifference == null) {
+    final timeGap = _timeGap;
+    if (timeGap == null) {
       return context.l10n.gapLaps(gap.lapsDifference);
     }
 
-    return formatStopwatch(timeDifference);
+    return context.formatGap(timeGap);
+  }
+
+  /// Tells what the gap measures when the pointer hovers it, with the exact time between the two teams.
+  Widget _withExplanation(BuildContext context, {required Widget gapText}) {
+    final timeGap = _timeGap;
+    if (timeGap == null) {
+      return Tooltip(message: context.l10n.gapLapsTooltip, child: gapText);
+    }
+
+    return DurationTooltip(duration: timeGap, meaning: context.l10n.gapTimeTooltip, child: gapText);
   }
 
   @override
@@ -82,11 +95,14 @@ class _GapRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Text(
-              _formatGap(context),
-              style: context.textStyles.titleMedium?.copyWith(
-                fontWeight: FontWeight.w800,
-                fontFeatures: AppTheme.tabularFigures,
+            _withExplanation(
+              context,
+              gapText: Text(
+                _formatGap(context),
+                style: context.textStyles.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  fontFeatures: AppTheme.tabularFigures,
+                ),
               ),
             ),
             const SizedBox(width: 4),

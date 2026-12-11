@@ -7,6 +7,7 @@ import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart'
 import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
 import 'package:le_mans_roller_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
 import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,9 +48,13 @@ class NextPassageLabel extends ConsumerWidget {
         final isLate = remaining.isNegative;
         final estimate = isLate ? context.l10n.nextPassageLate(countdown) : context.l10n.nextPassageIn(countdown);
 
-        return Text(
-          '${context.l10n.nextPassage} $estimate',
-          style: baseStyle?.copyWith(color: isLate ? context.liveColors.slower : context.colors.onSurfaceVariant),
+        return DurationTooltip(
+          duration: remaining.abs(),
+          withMilliseconds: false,
+          child: Text(
+            '${context.l10n.nextPassage} $estimate',
+            style: baseStyle?.copyWith(color: isLate ? context.liveColors.slower : context.colors.onSurfaceVariant),
+          ),
         );
       },
     );

@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:le_mans_roller_live_app/domain/models/laps/lap.dart';
 import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
 import 'package:le_mans_roller_live_app/utils/duration_statistics.dart';
@@ -136,12 +137,14 @@ class _LapChart extends StatelessWidget {
     return max(1, (lapsCount / 6).ceil()).toDouble();
   }
 
-  /// The tooltip shows the real lap time, even for a lap cut at the top of the chart.
+  /// The tooltip shows the real lap time, even for a lap cut at the top of the chart, then the same time
+  /// spelled out with its units.
   LineTooltipItem _buildTooltip(BuildContext context, LineBarSpot touchedSpot) {
     final lap = timedLaps[touchedSpot.spotIndex];
+    final lapTime = lap.lapTime!;
 
     return LineTooltipItem(
-      '${context.l10n.lapNumber(lap.lapNumber)}\n${formatLapTime(lap.lapTime!)}',
+      '${context.l10n.lapNumber(lap.lapNumber)}\n${formatLapTime(lapTime)}\n${context.formatDurationInFull(lapTime)}',
       context.textStyles.labelMedium!.copyWith(color: context.colors.onInverseSurface),
     );
   }

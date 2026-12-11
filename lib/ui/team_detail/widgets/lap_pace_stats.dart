@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
 import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/ui/core/ui/widgets/stat_tile.dart';
 import 'package:le_mans_roller_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
@@ -22,6 +23,11 @@ class LapPaceStats extends ConsumerWidget {
     return lapTime == null ? _placeholder : formatLapTime(lapTime);
   }
 
+  /// The lap time with all its units, displayed when the pointer hovers it.
+  String? _spellOutLapTime(BuildContext context, Duration? lapTime) {
+    return lapTime == null ? null : context.formatDurationInFull(lapTime);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final statistics = ref.watch(lapStatisticsProvider(team.dossard));
@@ -34,12 +40,24 @@ class LapPaceStats extends ConsumerWidget {
         StatTile(
           label: context.l10n.lastLap,
           value: _formatLapTime(team.lastLapTime),
+          valueTooltip: _spellOutLapTime(context, team.lastLapTime),
           isProminent: isProminent,
           detail: lastLapDelta == null ? null : formatDelta(lastLapDelta),
           detailColor: _colorOfDelta(context, lastLapDelta),
+          detailTooltip: lastLapDelta == null ? null : context.formatDurationInFull(lastLapDelta, isSigned: true),
         ),
-        StatTile(label: context.l10n.bestLap, value: _formatLapTime(team.bestLapTime), isProminent: isProminent),
-        StatTile(label: context.l10n.averageLap, value: _formatLapTime(statistics.averageLapTime), isProminent: isProminent),
+        StatTile(
+          label: context.l10n.bestLap,
+          value: _formatLapTime(team.bestLapTime),
+          valueTooltip: _spellOutLapTime(context, team.bestLapTime),
+          isProminent: isProminent,
+        ),
+        StatTile(
+          label: context.l10n.averageLap,
+          value: _formatLapTime(statistics.averageLapTime),
+          valueTooltip: _spellOutLapTime(context, statistics.averageLapTime),
+          isProminent: isProminent,
+        ),
       ],
     );
   }

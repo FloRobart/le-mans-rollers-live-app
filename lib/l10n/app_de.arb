@@ -50,6 +50,10 @@
   "currentLap": "Aktuelle Runde",
   "unitKilometers": "km",
   "unitKilometersPerHour": "km/h",
+  "unitHours": "h",
+  "unitMinutes": "min",
+  "unitSeconds": "s",
+  "unitMilliseconds": "ms",
 
   "teamNotFound": "Team nicht gefunden",
   "teamNotFoundHint": "Kein Team trägt die Startnummer {bib}.",
@@ -68,6 +72,9 @@
   "teamAhead": "Team davor",
   "teamBehind": "Team dahinter",
   "gapLaps": "{count, plural, =1{1 Runde} other{{count} Runden}}",
+  "gapTimeTooltip": "Zeit zwischen den letzten Durchfahrten der beiden Teams an der Linie",
+  "gapLapsTooltip": "Anzahl der Runden zwischen den beiden Teams",
+  "gapTied": "Gleichauf",
 
   "nextPassage": "Nächste Durchfahrt",
   "nextPassageIn": "erwartet in {duration}",

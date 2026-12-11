@@ -4,6 +4,7 @@ import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.d
 import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
 import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
 
 const _placeholder = '–';
@@ -133,18 +134,25 @@ class LapRow extends StatelessWidget {
           ),
           SizedBox(
             width: _lapTimeColumnWidth,
-            child: Text(
-              lapTime == null ? _placeholder : formatLapTime(lapTime),
-              style: numericStyle?.copyWith(fontWeight: FontWeight.w700),
-              textAlign: TextAlign.end,
+            child: DurationTooltip(
+              duration: lapTime,
+              child: Text(
+                lapTime == null ? _placeholder : formatLapTime(lapTime),
+                style: numericStyle?.copyWith(fontWeight: FontWeight.w700),
+                textAlign: TextAlign.end,
+              ),
             ),
           ),
           SizedBox(
             width: _deltaColumnWidth,
-            child: Text(
-              delta == null ? _placeholder : formatDelta(delta),
-              style: numericStyle?.copyWith(color: _colorOfDelta(context, delta), fontWeight: FontWeight.w600),
-              textAlign: TextAlign.end,
+            child: DurationTooltip(
+              duration: delta,
+              isSigned: true,
+              child: Text(
+                delta == null ? _placeholder : formatDelta(delta),
+                style: numericStyle?.copyWith(color: _colorOfDelta(context, delta), fontWeight: FontWeight.w600),
+                textAlign: TextAlign.end,
+              ),
             ),
           ),
         ],

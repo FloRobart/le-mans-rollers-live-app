@@ -5,6 +5,7 @@ import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart'
 import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
 import 'package:le_mans_roller_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
 import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -185,8 +186,10 @@ class _RaceClock extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.colors.onSurfaceVariant;
 
-    return Tooltip(
-      message: meaning,
+    return DurationTooltip(
+      duration: time,
+      meaning: meaning,
+      withMilliseconds: false,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

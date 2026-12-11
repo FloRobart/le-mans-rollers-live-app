@@ -50,6 +50,10 @@
   "currentLap": "Vuelta en curso",
   "unitKilometers": "km",
   "unitKilometersPerHour": "km/h",
+  "unitHours": "h",
+  "unitMinutes": "min",
+  "unitSeconds": "s",
+  "unitMilliseconds": "ms",
 
   "teamNotFound": "Equipo no encontrado",
   "teamNotFoundHint": "Ningún equipo lleva el dorsal {bib}.",
@@ -68,6 +72,9 @@
   "teamAhead": "Equipo delante",
   "teamBehind": "Equipo detrás",
   "gapLaps": "{count, plural, =1{1 vuelta} other{{count} vueltas}}",
+  "gapTimeTooltip": "Tiempo entre los últimos pasos de los dos equipos por la línea",
+  "gapLapsTooltip": "Número de vueltas de diferencia entre los dos equipos",
+  "gapTied": "Empate",
 
   "nextPassage": "Próximo paso",
   "nextPassageIn": "previsto en {duration}",

@@ -5,6 +5,7 @@ import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dar
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
 import 'package:le_mans_roller_live_app/ui/core/ui/widgets/current_lap_stopwatch.dart';
+import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
 import 'package:le_mans_roller_live_app/ui/core/ui/widgets/favorite_button.dart';
 import 'package:le_mans_roller_live_app/ui/core/ui/widgets/nationality_flag.dart';
 import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
@@ -72,7 +73,11 @@ class TeamTile extends StatelessWidget {
     return [
       _LabeledValue(label: context.l10n.distance, value: context.formatDistance(team.distanceKm)),
       _LabeledValue(label: context.l10n.averageSpeed, value: context.formatSpeed(team.averageSpeedKmh)),
-      _LabeledValue(label: context.l10n.bestLap, value: bestLapTime == null ? _placeholder : formatLapTime(bestLapTime)),
+      _LabeledValue(
+        label: context.l10n.bestLap,
+        value: bestLapTime == null ? _placeholder : formatLapTime(bestLapTime),
+        duration: bestLapTime,
+      ),
     ];
   }
 }
@@ -196,19 +201,26 @@ class _Timing extends StatelessWidget {
         CurrentLapStopwatch(
           team: team,
           style: timeStyle?.copyWith(color: context.colors.primary),
-          idleBuilder: (context) => Text(
-            team.lapsCount == 0 ? _placeholder : formatStopwatch(team.totalTime),
-            maxLines: 1,
-            style: timeStyle?.copyWith(color: context.colors.onSurfaceVariant),
+          idleBuilder: (context) => DurationTooltip(
+            duration: team.lapsCount == 0 ? null : team.totalTime,
+            withMilliseconds: false,
+            child: Text(
+              team.lapsCount == 0 ? _placeholder : formatStopwatch(team.totalTime),
+              maxLines: 1,
+              style: timeStyle?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          lastLapTime == null ? _placeholder : formatLapTime(lastLapTime),
-          maxLines: 1,
-          style: context.textStyles.bodySmall?.copyWith(
-            fontFeatures: AppTheme.tabularFigures,
-            color: context.colors.onSurfaceVariant,
+        DurationTooltip(
+          duration: lastLapTime,
+          child: Text(
+            lastLapTime == null ? _placeholder : formatLapTime(lastLapTime),
+            maxLines: 1,
+            style: context.textStyles.bodySmall?.copyWith(
+              fontFeatures: AppTheme.tabularFigures,
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
         ),
       ],
@@ -218,10 +230,13 @@ class _Timing extends StatelessWidget {
 
 /// Value of an extended column above the name of the column.
 class _LabeledValue extends StatelessWidget {
-  const _LabeledValue({required this.label, required this.value});
+  const _LabeledValue({required this.label, required this.value, this.duration});
 
   final String label;
   final String value;
+
+  /// Time behind the value, spelled out with its units when the pointer hovers it.
+  final Duration? duration;
 
   @override
   Widget build(BuildContext context) {
@@ -231,12 +246,15 @@ class _LabeledValue extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Text(
-            value,
-            maxLines: 1,
-            style: context.textStyles.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              fontFeatures: AppTheme.tabularFigures,
+          DurationTooltip(
+            duration: duration,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: context.textStyles.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                fontFeatures: AppTheme.tabularFigures,
+              ),
             ),
           ),
           const SizedBox(height: 4),

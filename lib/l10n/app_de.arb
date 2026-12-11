@@ -29,6 +29,9 @@
   "raceRemaining": "Verbleibend",
   "raceStartsIn": "Start in",
 
+  "editionSelectorTooltip": "Jahr auswählen",
+  "editionLive": "Live",
+
   "lastUpdate": "Aktualisiert um {time}",
   "connectionLost": "Verbindung unterbrochen. Daten von {time}.",
   "timingStale": "Die Zeitmessung hat seit {time} keine Aktualisierung gesendet.",
@@ -86,6 +89,9 @@
   "favoritesEmptyHint": "Tippen Sie auf den Stern eines Teams, um ihm hier zu folgen.",
   "favoritesSignInHint": "Melden Sie sich an, um Ihre Favoriten nach dem Verlassen der App zu behalten.",
   "favoriteSaveError": "Der Favorit konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+  "favoritesLiveEditionOnlyTitle": "Favoriten gelten für die laufende Ausgabe",
+  "favoritesLiveEditionOnlyHint": "Sie sehen die Ergebnisse von {year}. Kehren Sie zur laufenden Ausgabe zurück, um Ihren Lieblingsteams zu folgen.",
+  "showLiveEdition": "Zurück zur laufenden Ausgabe",
   "signIn": "Anmelden",
 
   "settingsLanguage": "Sprache",

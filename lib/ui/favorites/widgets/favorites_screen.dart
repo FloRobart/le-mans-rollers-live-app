@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
 import 'package:le_mans_roller_live_app/routing/routes.dart';
+import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/live/ranking_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
@@ -18,18 +19,48 @@ class FavoritesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSignedOut = ref.watch(authNotifierProvider) == AuthStatus.unauthenticated;
-
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.navFavorites)),
-      body: CenteredContent(
-        child: Column(
-          children: [
-            const ConnectionBanner(),
-            if (isSignedOut) const _SignInHint(),
-            const Expanded(child: _FavoriteTeams()),
-          ],
-        ),
+      body: CenteredContent(child: _buildBody(ref)),
+    );
+  }
+
+  Widget _buildBody(WidgetRef ref) {
+    final pastEdition = ref.watch(selectedEditionProvider);
+    if (pastEdition != null) {
+      return _LiveEditionOnlyView(pastYear: pastEdition.year);
+    }
+
+    final isSignedOut = ref.watch(authNotifierProvider) == AuthStatus.unauthenticated;
+
+    return Column(
+      children: [
+        const ConnectionBanner(),
+        if (isSignedOut) const _SignInHint(),
+        const Expanded(child: _FavoriteTeams()),
+      ],
+    );
+  }
+}
+
+/// Shown while the results of a past edition are displayed.
+///
+/// The favorites follow the teams of the live edition: from one edition to the next,
+/// the same dossard is worn by another team.
+class _LiveEditionOnlyView extends ConsumerWidget {
+  const _LiveEditionOnlyView({required this.pastYear});
+
+  final int pastYear;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MessageView(
+      icon: Icons.history_rounded,
+      title: context.l10n.favoritesLiveEditionOnlyTitle,
+      hint: context.l10n.favoritesLiveEditionOnlyHint('$pastYear'),
+      action: FilledButton(
+        onPressed: () => ref.read(selectedEditionProvider.notifier).selectLiveEdition(),
+        child: Text(context.l10n.showLiveEdition),
       ),
     );
   }

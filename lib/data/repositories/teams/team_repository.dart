@@ -16,9 +16,13 @@ final teamRepositoryProvider = Provider<TeamRepository>((ref) {
 
 /// Repository interface for the teams and their laps.
 abstract class TeamRepository {
-  /// Gets every team of the event, in the order of the ranking.
-  Future<List<Team>> getTeams();
+  /// Gets every team of an edition, in the order of the ranking.
+  ///
+  /// Without [year], the teams of the live edition are returned.
+  Future<List<Team>> getTeams({int? year});
 
-  /// Gets a team with all its laps, null when no team wears [dossard].
-  Future<TeamDetail?> getTeamDetail(String dossard);
+  /// Gets a team of an edition with all its laps, null when no team wears [dossard].
+  ///
+  /// Without [year], the team of the live edition is returned.
+  Future<TeamDetail?> getTeamDetail(String dossard, {int? year});
 }

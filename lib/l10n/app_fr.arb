@@ -29,6 +29,9 @@
   "raceRemaining": "Temps restant",
   "raceStartsIn": "Départ dans",
 
+  "editionSelectorTooltip": "Choisir l'année",
+  "editionLive": "En direct",
+
   "lastUpdate": "Mis à jour à {time}",
   "connectionLost": "Connexion perdue. Données de {time}.",
   "timingStale": "Le chronométrage n'a envoyé aucune mise à jour depuis {time}.",
@@ -86,6 +89,9 @@
   "favoritesEmptyHint": "Touchez l'étoile d'une équipe pour la suivre ici.",
   "favoritesSignInHint": "Connectez-vous pour conserver vos favoris après avoir quitté l'application.",
   "favoriteSaveError": "Impossible d'enregistrer le favori. Veuillez réessayer.",
+  "favoritesLiveEditionOnlyTitle": "Les favoris suivent l'édition en direct",
+  "favoritesLiveEditionOnlyHint": "Vous consultez les résultats de {year}. Revenez à l'édition en direct pour suivre vos équipes favorites.",
+  "showLiveEdition": "Revenir au direct",
   "signIn": "Se connecter",
 
   "settingsLanguage": "Langue",

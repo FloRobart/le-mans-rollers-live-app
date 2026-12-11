@@ -9,9 +9,9 @@ class RaceEventRepositoryImpl implements RaceEventRepository {
   final RaceEventRepositoryRemote remote;
 
   @override
-  Future<RaceEvent> getRaceEvent() async {
+  Future<RaceEvent> getRaceEvent({int? year}) async {
     final requestedAt = DateTime.now();
-    final raceEvent = await remote.getRaceEvent();
+    final raceEvent = await remote.getRaceEvent(year: year);
     final receivedAt = DateTime.now();
 
     /* The server read its clock somewhere between the request and the response: the middle is the best estimate */

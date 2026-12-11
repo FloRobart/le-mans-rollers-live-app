@@ -10,15 +10,15 @@ class TeamRepositoryImpl implements TeamRepository {
   final TeamRepositoryRemote remote;
 
   @override
-  Future<List<Team>> getTeams() async {
-    final teams = await remote.getTeams();
+  Future<List<Team>> getTeams({int? year}) async {
+    final teams = await remote.getTeams(year: year);
 
     return teams.map((team) => team.toDomain()).toList();
   }
 
   @override
-  Future<TeamDetail?> getTeamDetail(String dossard) async {
-    final teamDetail = await remote.getTeamDetail(dossard);
+  Future<TeamDetail?> getTeamDetail(String dossard, {int? year}) async {
+    final teamDetail = await remote.getTeamDetail(dossard, year: year);
 
     return teamDetail?.toDomain();
   }

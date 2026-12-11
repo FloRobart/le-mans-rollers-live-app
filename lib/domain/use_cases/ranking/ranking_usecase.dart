@@ -23,9 +23,9 @@ class RankingUseCase {
   /*=====*/
   /* GET */
   /*=====*/
-  /// Gets every team of the event, in the order of the ranking.
-  Future<List<Team>> getTeams() {
-    return teamRepository.getTeams();
+  /// Gets every team of an edition, in the order of the ranking. Without [year], the live edition is read.
+  Future<List<Team>> getTeams({int? year}) {
+    return teamRepository.getTeams(year: year);
   }
 
   /*========*/

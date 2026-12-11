@@ -7,7 +7,7 @@ class RaceEventRepositoryRemote {
 
   final RaceEventApiClient raceEventApiClient;
 
-  Future<RaceEventDto> getRaceEvent() {
-    return raceEventApiClient.getRaceEvent();
+  Future<RaceEventDto> getRaceEvent({int? year}) {
+    return raceEventApiClient.getRaceEvent(year: year);
   }
 }

@@ -26,9 +26,10 @@ class TeamDetailUseCase {
   /*=====*/
   /* GET */
   /*=====*/
-  /// Gets a team with all its laps, null when no team wears [dossard].
-  Future<TeamDetail?> getTeamDetail(String dossard) {
-    return teamRepository.getTeamDetail(dossard);
+  /// Gets a team of an edition with all its laps, null when no team wears [dossard].
+  /// Without [year], the live edition is read.
+  Future<TeamDetail?> getTeamDetail(String dossard, {int? year}) {
+    return teamRepository.getTeamDetail(dossard, year: year);
   }
 
   /*=========*/

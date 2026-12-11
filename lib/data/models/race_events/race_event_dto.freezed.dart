@@ -287,7 +287,7 @@ as int,
 /// @nodoc
 mixin _$RaceEventDto {
 
- String get id; String get name; String get serverTime; String get lastUpdatedAt; int get refreshIntervalSeconds; double? get lapLengthKm; List<RaceDto> get races;
+ String get id; int get year; String get name; bool get isLive; String get serverTime; String get lastUpdatedAt; int get refreshIntervalSeconds; double? get lapLengthKm; List<RaceDto> get races;
 /// Create a copy of RaceEventDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -300,16 +300,16 @@ $RaceEventDtoCopyWith<RaceEventDto> get copyWith => _$RaceEventDtoCopyWithImpl<R
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RaceEventDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.refreshIntervalSeconds, refreshIntervalSeconds) || other.refreshIntervalSeconds == refreshIntervalSeconds)&&(identical(other.lapLengthKm, lapLengthKm) || other.lapLengthKm == lapLengthKm)&&const DeepCollectionEquality().equals(other.races, races));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RaceEventDto&&(identical(other.id, id) || other.id == id)&&(identical(other.year, year) || other.year == year)&&(identical(other.name, name) || other.name == name)&&(identical(other.isLive, isLive) || other.isLive == isLive)&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.refreshIntervalSeconds, refreshIntervalSeconds) || other.refreshIntervalSeconds == refreshIntervalSeconds)&&(identical(other.lapLengthKm, lapLengthKm) || other.lapLengthKm == lapLengthKm)&&const DeepCollectionEquality().equals(other.races, races));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,serverTime,lastUpdatedAt,refreshIntervalSeconds,lapLengthKm,const DeepCollectionEquality().hash(races));
+int get hashCode => Object.hash(runtimeType,id,year,name,isLive,serverTime,lastUpdatedAt,refreshIntervalSeconds,lapLengthKm,const DeepCollectionEquality().hash(races));
 
 @override
 String toString() {
-  return 'RaceEventDto(id: $id, name: $name, serverTime: $serverTime, lastUpdatedAt: $lastUpdatedAt, refreshIntervalSeconds: $refreshIntervalSeconds, lapLengthKm: $lapLengthKm, races: $races)';
+  return 'RaceEventDto(id: $id, year: $year, name: $name, isLive: $isLive, serverTime: $serverTime, lastUpdatedAt: $lastUpdatedAt, refreshIntervalSeconds: $refreshIntervalSeconds, lapLengthKm: $lapLengthKm, races: $races)';
 }
 
 
@@ -320,7 +320,7 @@ abstract mixin class $RaceEventDtoCopyWith<$Res>  {
   factory $RaceEventDtoCopyWith(RaceEventDto value, $Res Function(RaceEventDto) _then) = _$RaceEventDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String serverTime, String lastUpdatedAt, int refreshIntervalSeconds, double? lapLengthKm, List<RaceDto> races
+ String id, int year, String name, bool isLive, String serverTime, String lastUpdatedAt, int refreshIntervalSeconds, double? lapLengthKm, List<RaceDto> races
 });
 
 
@@ -337,11 +337,13 @@ class _$RaceEventDtoCopyWithImpl<$Res>
 
 /// Create a copy of RaceEventDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? serverTime = null,Object? lastUpdatedAt = null,Object? refreshIntervalSeconds = null,Object? lapLengthKm = freezed,Object? races = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? year = null,Object? name = null,Object? isLive = null,Object? serverTime = null,Object? lastUpdatedAt = null,Object? refreshIntervalSeconds = null,Object? lapLengthKm = freezed,Object? races = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
+as String,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,isLive: null == isLive ? _self.isLive : isLive // ignore: cast_nullable_to_non_nullable
+as bool,serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
 as String,lastUpdatedAt: null == lastUpdatedAt ? _self.lastUpdatedAt : lastUpdatedAt // ignore: cast_nullable_to_non_nullable
 as String,refreshIntervalSeconds: null == refreshIntervalSeconds ? _self.refreshIntervalSeconds : refreshIntervalSeconds // ignore: cast_nullable_to_non_nullable
 as int,lapLengthKm: freezed == lapLengthKm ? _self.lapLengthKm : lapLengthKm // ignore: cast_nullable_to_non_nullable
@@ -431,10 +433,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String serverTime,  String lastUpdatedAt,  int refreshIntervalSeconds,  double? lapLengthKm,  List<RaceDto> races)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int year,  String name,  bool isLive,  String serverTime,  String lastUpdatedAt,  int refreshIntervalSeconds,  double? lapLengthKm,  List<RaceDto> races)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RaceEventDto() when $default != null:
-return $default(_that.id,_that.name,_that.serverTime,_that.lastUpdatedAt,_that.refreshIntervalSeconds,_that.lapLengthKm,_that.races);case _:
+return $default(_that.id,_that.year,_that.name,_that.isLive,_that.serverTime,_that.lastUpdatedAt,_that.refreshIntervalSeconds,_that.lapLengthKm,_that.races);case _:
   return orElse();
 
 }
@@ -452,10 +454,10 @@ return $default(_that.id,_that.name,_that.serverTime,_that.lastUpdatedAt,_that.r
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String serverTime,  String lastUpdatedAt,  int refreshIntervalSeconds,  double? lapLengthKm,  List<RaceDto> races)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int year,  String name,  bool isLive,  String serverTime,  String lastUpdatedAt,  int refreshIntervalSeconds,  double? lapLengthKm,  List<RaceDto> races)  $default,) {final _that = this;
 switch (_that) {
 case _RaceEventDto():
-return $default(_that.id,_that.name,_that.serverTime,_that.lastUpdatedAt,_that.refreshIntervalSeconds,_that.lapLengthKm,_that.races);case _:
+return $default(_that.id,_that.year,_that.name,_that.isLive,_that.serverTime,_that.lastUpdatedAt,_that.refreshIntervalSeconds,_that.lapLengthKm,_that.races);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -472,10 +474,10 @@ return $default(_that.id,_that.name,_that.serverTime,_that.lastUpdatedAt,_that.r
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String serverTime,  String lastUpdatedAt,  int refreshIntervalSeconds,  double? lapLengthKm,  List<RaceDto> races)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int year,  String name,  bool isLive,  String serverTime,  String lastUpdatedAt,  int refreshIntervalSeconds,  double? lapLengthKm,  List<RaceDto> races)?  $default,) {final _that = this;
 switch (_that) {
 case _RaceEventDto() when $default != null:
-return $default(_that.id,_that.name,_that.serverTime,_that.lastUpdatedAt,_that.refreshIntervalSeconds,_that.lapLengthKm,_that.races);case _:
+return $default(_that.id,_that.year,_that.name,_that.isLive,_that.serverTime,_that.lastUpdatedAt,_that.refreshIntervalSeconds,_that.lapLengthKm,_that.races);case _:
   return null;
 
 }
@@ -487,11 +489,13 @@ return $default(_that.id,_that.name,_that.serverTime,_that.lastUpdatedAt,_that.r
 @JsonSerializable()
 
 class _RaceEventDto implements RaceEventDto {
-  const _RaceEventDto({required this.id, required this.name, required this.serverTime, required this.lastUpdatedAt, required this.refreshIntervalSeconds, required this.lapLengthKm, required final  List<RaceDto> races}): _races = races;
+  const _RaceEventDto({required this.id, required this.year, required this.name, required this.isLive, required this.serverTime, required this.lastUpdatedAt, required this.refreshIntervalSeconds, required this.lapLengthKm, required final  List<RaceDto> races}): _races = races;
   factory _RaceEventDto.fromJson(Map<String, dynamic> json) => _$RaceEventDtoFromJson(json);
 
 @override final  String id;
+@override final  int year;
 @override final  String name;
+@override final  bool isLive;
 @override final  String serverTime;
 @override final  String lastUpdatedAt;
 @override final  int refreshIntervalSeconds;
@@ -517,16 +521,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RaceEventDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.refreshIntervalSeconds, refreshIntervalSeconds) || other.refreshIntervalSeconds == refreshIntervalSeconds)&&(identical(other.lapLengthKm, lapLengthKm) || other.lapLengthKm == lapLengthKm)&&const DeepCollectionEquality().equals(other._races, _races));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RaceEventDto&&(identical(other.id, id) || other.id == id)&&(identical(other.year, year) || other.year == year)&&(identical(other.name, name) || other.name == name)&&(identical(other.isLive, isLive) || other.isLive == isLive)&&(identical(other.serverTime, serverTime) || other.serverTime == serverTime)&&(identical(other.lastUpdatedAt, lastUpdatedAt) || other.lastUpdatedAt == lastUpdatedAt)&&(identical(other.refreshIntervalSeconds, refreshIntervalSeconds) || other.refreshIntervalSeconds == refreshIntervalSeconds)&&(identical(other.lapLengthKm, lapLengthKm) || other.lapLengthKm == lapLengthKm)&&const DeepCollectionEquality().equals(other._races, _races));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,serverTime,lastUpdatedAt,refreshIntervalSeconds,lapLengthKm,const DeepCollectionEquality().hash(_races));
+int get hashCode => Object.hash(runtimeType,id,year,name,isLive,serverTime,lastUpdatedAt,refreshIntervalSeconds,lapLengthKm,const DeepCollectionEquality().hash(_races));
 
 @override
 String toString() {
-  return 'RaceEventDto(id: $id, name: $name, serverTime: $serverTime, lastUpdatedAt: $lastUpdatedAt, refreshIntervalSeconds: $refreshIntervalSeconds, lapLengthKm: $lapLengthKm, races: $races)';
+  return 'RaceEventDto(id: $id, year: $year, name: $name, isLive: $isLive, serverTime: $serverTime, lastUpdatedAt: $lastUpdatedAt, refreshIntervalSeconds: $refreshIntervalSeconds, lapLengthKm: $lapLengthKm, races: $races)';
 }
 
 
@@ -537,7 +541,7 @@ abstract mixin class _$RaceEventDtoCopyWith<$Res> implements $RaceEventDtoCopyWi
   factory _$RaceEventDtoCopyWith(_RaceEventDto value, $Res Function(_RaceEventDto) _then) = __$RaceEventDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String serverTime, String lastUpdatedAt, int refreshIntervalSeconds, double? lapLengthKm, List<RaceDto> races
+ String id, int year, String name, bool isLive, String serverTime, String lastUpdatedAt, int refreshIntervalSeconds, double? lapLengthKm, List<RaceDto> races
 });
 
 
@@ -554,11 +558,13 @@ class __$RaceEventDtoCopyWithImpl<$Res>
 
 /// Create a copy of RaceEventDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? serverTime = null,Object? lastUpdatedAt = null,Object? refreshIntervalSeconds = null,Object? lapLengthKm = freezed,Object? races = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? year = null,Object? name = null,Object? isLive = null,Object? serverTime = null,Object? lastUpdatedAt = null,Object? refreshIntervalSeconds = null,Object? lapLengthKm = freezed,Object? races = null,}) {
   return _then(_RaceEventDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
+as String,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,isLive: null == isLive ? _self.isLive : isLive // ignore: cast_nullable_to_non_nullable
+as bool,serverTime: null == serverTime ? _self.serverTime : serverTime // ignore: cast_nullable_to_non_nullable
 as String,lastUpdatedAt: null == lastUpdatedAt ? _self.lastUpdatedAt : lastUpdatedAt // ignore: cast_nullable_to_non_nullable
 as String,refreshIntervalSeconds: null == refreshIntervalSeconds ? _self.refreshIntervalSeconds : refreshIntervalSeconds // ignore: cast_nullable_to_non_nullable
 as int,lapLengthKm: freezed == lapLengthKm ? _self.lapLengthKm : lapLengthKm // ignore: cast_nullable_to_non_nullable

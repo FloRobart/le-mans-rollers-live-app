@@ -23,7 +23,9 @@ Map<String, dynamic> _$RaceDtoToJson(_RaceDto instance) => <String, dynamic>{
 _RaceEventDto _$RaceEventDtoFromJson(Map<String, dynamic> json) =>
     _RaceEventDto(
       id: json['id'] as String,
+      year: (json['year'] as num).toInt(),
       name: json['name'] as String,
+      isLive: json['isLive'] as bool,
       serverTime: json['serverTime'] as String,
       lastUpdatedAt: json['lastUpdatedAt'] as String,
       refreshIntervalSeconds: (json['refreshIntervalSeconds'] as num).toInt(),
@@ -36,7 +38,9 @@ _RaceEventDto _$RaceEventDtoFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$RaceEventDtoToJson(_RaceEventDto instance) =>
     <String, dynamic>{
       'id': instance.id,
+      'year': instance.year,
       'name': instance.name,
+      'isLive': instance.isLive,
       'serverTime': instance.serverTime,
       'lastUpdatedAt': instance.lastUpdatedAt,
       'refreshIntervalSeconds': instance.refreshIntervalSeconds,

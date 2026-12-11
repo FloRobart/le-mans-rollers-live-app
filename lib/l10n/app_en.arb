@@ -30,6 +30,9 @@
   "raceRemaining": "Remaining",
   "raceStartsIn": "Starts in",
 
+  "editionSelectorTooltip": "Choose the year",
+  "editionLive": "Live",
+
   "lastUpdate": "Updated at {time}",
   "@lastUpdate": { "placeholders": { "time": { "type": "String" } } },
   "connectionLost": "Connection lost. Data from {time}.",
@@ -96,6 +99,10 @@
   "favoritesEmptyHint": "Tap the star of a team to follow it here.",
   "favoritesSignInHint": "Sign in to keep your favorites after leaving the app.",
   "favoriteSaveError": "Unable to save the favorite. Please try again.",
+  "favoritesLiveEditionOnlyTitle": "Favorites follow the live edition",
+  "favoritesLiveEditionOnlyHint": "You are viewing the results of {year}. Go back to the live edition to follow your favorite teams.",
+  "@favoritesLiveEditionOnlyHint": { "placeholders": { "year": { "type": "String" } } },
+  "showLiveEdition": "Back to the live edition",
   "signIn": "Sign in",
 
   "settingsLanguage": "Language",

@@ -15,6 +15,8 @@ final raceEventRepositoryProvider = Provider<RaceEventRepository>((ref) {
 
 /// Repository interface for the event followed by the application.
 abstract class RaceEventRepository {
-  /// Gets the event, with the difference between the clock of the server and the clock of the device.
-  Future<RaceEvent> getRaceEvent();
+  /// Gets an edition of the event, with the difference between the clock of the server and the clock of the device.
+  ///
+  /// Without [year], the live edition is returned.
+  Future<RaceEvent> getRaceEvent({int? year});
 }

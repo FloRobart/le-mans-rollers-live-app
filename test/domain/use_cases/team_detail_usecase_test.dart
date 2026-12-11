@@ -9,10 +9,10 @@ import '../team_fixtures.dart';
 /// The computations never read the repository.
 class _UnusedTeamRepository implements TeamRepository {
   @override
-  Future<List<Team>> getTeams() => throw UnimplementedError();
+  Future<List<Team>> getTeams({int? year}) => throw UnimplementedError();
 
   @override
-  Future<TeamDetail?> getTeamDetail(String dossard) => throw UnimplementedError();
+  Future<TeamDetail?> getTeamDetail(String dossard, {int? year}) => throw UnimplementedError();
 }
 
 void main() {

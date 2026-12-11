@@ -3,14 +3,19 @@ import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
 
 part 'race_event.freezed.dart';
 
-/// The sporting event followed by the application, with its races.
+/// An edition of the sporting event followed by the application, with its races.
 @freezed
 abstract class RaceEvent with _$RaceEvent {
   const RaceEvent._();
 
   const factory RaceEvent({
     required String id,
+    required int year,
     required String name,
+
+    /// True for the edition whose results are read live from the timing system.
+    /// The results of the other editions never change.
+    required bool isLive,
 
     /// Difference between the clock of the server and the clock of the device.
     /// Adding it to the time of the device gives the time used by the timing data.

@@ -21,7 +21,9 @@ abstract class RaceDto with _$RaceDto {
 abstract class RaceEventDto with _$RaceEventDto {
   const factory RaceEventDto({
     required String id,
+    required int year,
     required String name,
+    required bool isLive,
     required String serverTime,
     required String lastUpdatedAt,
     required int refreshIntervalSeconds,

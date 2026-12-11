@@ -21,7 +21,9 @@ extension RaceEventDtoMapper on RaceEventDto {
   RaceEvent toDomain({required DateTime receivedAround}) {
     return RaceEvent(
       id: id,
+      year: year,
       name: name,
+      isLive: isLive,
       clockOffset: DateTime.parse(serverTime).difference(receivedAround),
       lastUpdatedAt: DateTime.parse(lastUpdatedAt),
       refreshInterval: Duration(seconds: refreshIntervalSeconds),

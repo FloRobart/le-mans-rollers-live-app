@@ -254,6 +254,18 @@ abstract class AppLocalizations {
   /// **'Starts in'**
   String get raceStartsIn;
 
+  /// No description provided for @editionSelectorTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the year'**
+  String get editionSelectorTooltip;
+
+  /// No description provided for @editionLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get editionLive;
+
   /// No description provided for @lastUpdate.
   ///
   /// In en, this message translates to:
@@ -571,6 +583,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to save the favorite. Please try again.'**
   String get favoriteSaveError;
+
+  /// No description provided for @favoritesLiveEditionOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites follow the live edition'**
+  String get favoritesLiveEditionOnlyTitle;
+
+  /// No description provided for @favoritesLiveEditionOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You are viewing the results of {year}. Go back to the live edition to follow your favorite teams.'**
+  String favoritesLiveEditionOnlyHint(String year);
+
+  /// No description provided for @showLiveEdition.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the live edition'**
+  String get showLiveEdition;
 
   /// No description provided for @signIn.
   ///

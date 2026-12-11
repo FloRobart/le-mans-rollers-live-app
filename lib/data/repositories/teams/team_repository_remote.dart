@@ -11,14 +11,14 @@ class TeamRepositoryRemote {
 
   final TeamApiClient teamApiClient;
 
-  /// Gets every team of the event by reading the ranking page after page.
-  Future<List<TeamDto>> getTeams() async {
+  /// Gets every team of an edition by reading the ranking page after page.
+  Future<List<TeamDto>> getTeams({int? year}) async {
     final teams = <TeamDto>[];
     var page = 1;
     var hasNextPage = true;
 
     while (hasNextPage) {
-      final teamsPage = await teamApiClient.getTeamsPage(page: page);
+      final teamsPage = await teamApiClient.getTeamsPage(page: page, year: year);
 
       teams.addAll(teamsPage.data);
       hasNextPage = teamsPage.pagination.hasNextPage;
@@ -28,10 +28,10 @@ class TeamRepositoryRemote {
     return teams;
   }
 
-  /// Gets a team with all its laps, null when no team wears [dossard].
-  Future<TeamDetailDto?> getTeamDetail(String dossard) async {
+  /// Gets a team of an edition with all its laps, null when no team wears [dossard].
+  Future<TeamDetailDto?> getTeamDetail(String dossard, {int? year}) async {
     try {
-      return await teamApiClient.getTeam(dossard);
+      return await teamApiClient.getTeam(dossard, year: year);
     } on DioException catch (error) {
       if (error.response?.statusCode == _notFoundStatusCode) {
         return null;

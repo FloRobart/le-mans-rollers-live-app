@@ -1,6 +1,7 @@
 import 'package:le_mans_roller_live_app/domain/models/ranking/ranking_filters.dart';
 import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
 import 'package:le_mans_roller_live_app/domain/use_cases/ranking/ranking_usecase.dart';
+import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/favorites/favorites_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/live/ranking_controller.dart';
@@ -64,7 +65,12 @@ final rankingFiltersProvider = NotifierProvider<RankingFiltersController, Rankin
 
 class RankingFiltersController extends Notifier<RankingFilters> {
   @override
-  RankingFilters build() => const RankingFilters();
+  RankingFilters build() {
+    /* The categories and the countries differ from one edition to another: a filter of the previous one would hide every team */
+    ref.listen(selectedEditionProvider, (_, _) => resetFilters());
+
+    return const RankingFilters();
+  }
 
   void setQuery(String query) => state = state.copyWith(query: query);
 

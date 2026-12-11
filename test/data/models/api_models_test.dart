@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:le_mans_roller_live_app/data/models/editions/edition_dto.dart';
+import 'package:le_mans_roller_live_app/data/models/editions/edition_dto_mapper.dart';
 import 'package:le_mans_roller_live_app/data/models/race_events/race_event_dto.dart';
 import 'package:le_mans_roller_live_app/data/models/race_events/race_event_dto_mapper.dart';
 import 'package:le_mans_roller_live_app/data/models/teams/team_detail_dto.dart';
@@ -82,7 +84,9 @@ void main() {
     test('reads the event and measures the difference between the clocks', () {
       final raceEvent = RaceEventDto.fromJson(const {
         'id': '24h-rollers-2026',
+        'year': 2026,
         'name': '24 Heures Rollers',
+        'isLive': true,
         'serverTime': '2026-06-27T21:00:05.000Z',
         'lastUpdatedAt': '2026-06-27T21:00:00.000Z',
         'refreshIntervalSeconds': 10,
@@ -93,12 +97,30 @@ void main() {
         ],
       }).toDomain(receivedAround: DateTime.utc(2026, 6, 27, 21));
 
+      expect(raceEvent.year, 2026);
+      expect(raceEvent.isLive, isTrue);
+
       /* The server is 5 seconds ahead of the device */
       expect(raceEvent.clockOffset, const Duration(seconds: 5));
       expect(raceEvent.refreshInterval, const Duration(seconds: 10));
       expect(raceEvent.findRace('14H')?.endAt, DateTime.utc(2026, 6, 28, 10, 0, 2, 830));
       expect(raceEvent.findRace('Relay')?.endAt, isNull);
       expect(raceEvent.findRace('6H'), isNull);
+    });
+  });
+
+  group('editions', () {
+    test('reads the editions, the most recent first', () {
+      final editions = EditionsDto.fromJson(const {
+        'data': [
+          {'year': 2026, 'name': '24 Heures Rollers', 'isLive': true},
+          {'year': 2025, 'name': '24 Heures Rollers 2025', 'isLive': false},
+        ],
+      }).data.map((edition) => edition.toDomain()).toList();
+
+      expect(editions.map((edition) => edition.year), [2026, 2025]);
+      expect(editions.map((edition) => edition.isLive), [true, false]);
+      expect(editions.last.name, '24 Heures Rollers 2025');
     });
   });
 }

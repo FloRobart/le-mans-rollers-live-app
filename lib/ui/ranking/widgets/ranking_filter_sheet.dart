@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
 import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
 import 'package:le_mans_roller_live_app/ui/core/ui/widgets/nationality_flag.dart';
@@ -17,6 +18,9 @@ class RankingFilterSheet extends ConsumerWidget {
     final filtersController = ref.read(rankingFiltersProvider.notifier);
     final categories = ref.watch(availableCategoriesProvider);
     final nationalityCodes = ref.watch(availableNationalityCodesProvider);
+
+    /* The favorites follow the teams of the live edition: they mean nothing in the results of a past one */
+    final isLiveEditionDisplayed = ref.watch(selectedEditionProvider.select((pastEdition) => pastEdition == null));
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -67,13 +71,15 @@ class RankingFilterSheet extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
 
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(context.l10n.filterFavoritesOnly),
-              value: filters.favoritesOnly,
-              onChanged: filtersController.setFavoritesOnly,
-            ),
-            const SizedBox(height: 8),
+            if (isLiveEditionDisplayed) ...[
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(context.l10n.filterFavoritesOnly),
+                value: filters.favoritesOnly,
+                onChanged: filtersController.setFavoritesOnly,
+              ),
+              const SizedBox(height: 8),
+            ],
 
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),

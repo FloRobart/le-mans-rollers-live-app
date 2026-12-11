@@ -94,6 +94,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get raceStartsIn => 'Départ dans';
 
   @override
+  String get editionSelectorTooltip => 'Choisir l\'année';
+
+  @override
+  String get editionLive => 'En direct';
+
+  @override
   String lastUpdate(String time) {
     return 'Mis à jour à $time';
   }
@@ -287,6 +293,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get favoriteSaveError =>
       'Impossible d\'enregistrer le favori. Veuillez réessayer.';
+
+  @override
+  String get favoritesLiveEditionOnlyTitle =>
+      'Les favoris suivent l\'édition en direct';
+
+  @override
+  String favoritesLiveEditionOnlyHint(String year) {
+    return 'Vous consultez les résultats de $year. Revenez à l\'édition en direct pour suivre vos équipes favorites.';
+  }
+
+  @override
+  String get showLiveEdition => 'Revenir au direct';
 
   @override
   String get signIn => 'Se connecter';

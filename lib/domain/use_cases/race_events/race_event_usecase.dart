@@ -13,8 +13,8 @@ class RaceEventUseCase {
 
   final RaceEventRepository raceEventRepository;
 
-  /// Gets the event with its races.
-  Future<RaceEvent> getRaceEvent() {
-    return raceEventRepository.getRaceEvent();
+  /// Gets an edition of the event with its races. Without [year], the live edition is returned.
+  Future<RaceEvent> getRaceEvent({int? year}) {
+    return raceEventRepository.getRaceEvent(year: year);
   }
 }

@@ -1,4 +1,4 @@
-# le_mans_roller_live_app
+# le_mans_rollers_live_app
 
 Live ranking and lap times of the 24 Heures Rollers du Mans, for skaters, coaches and spectators.
 
@@ -13,7 +13,7 @@ The `.env` file sets the values below. Each one has a default suited to local de
 
 | Variable | Role | Default |
 | --- | --- | --- |
-| `APP_NAME` | Name displayed by the application | `Le Mans Roller Live` |
+| `APP_NAME` | Name displayed by the application | `Le Mans Rollers Live` |
 | `DATA_URL` | URL of the timing API | `http://localhost:26002` |
 | `AUTH_URL` | URL of the authentication API (FlorAccess) | `http://localhost:26001` |
 

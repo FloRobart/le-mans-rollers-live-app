@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:le_mans_roller_live_app/domain/models/editions/edition.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/editions/edition_usecase.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource_notifier.dart';
+import 'package:le_mans_rollers_live_app/domain/models/editions/edition.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/editions/edition_usecase.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /*==========*/

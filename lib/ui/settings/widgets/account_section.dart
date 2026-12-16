@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/settings/view_models/account_viewmodel.dart';
-import 'package:le_mans_roller_live_app/ui/settings/widgets/settings_section.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/settings/view_models/account_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/settings/widgets/settings_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Section of the settings about the optional account, only used to keep the favorite teams.

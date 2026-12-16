@@ -1,4 +1,4 @@
-import 'package:le_mans_roller_live_app/data/services/api/auth/auth_api_client.dart';
+import 'package:le_mans_rollers_live_app/data/services/api/auth/auth_api_client.dart';
 
 class AuthRepositoryRemote {
   const AuthRepositoryRemote({required this.authApiClient});

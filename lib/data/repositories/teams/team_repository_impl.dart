@@ -1,8 +1,8 @@
-import 'package:le_mans_roller_live_app/data/models/teams/team_dto_mapper.dart';
-import 'package:le_mans_roller_live_app/data/repositories/teams/team_repository.dart';
-import 'package:le_mans_roller_live_app/data/repositories/teams/team_repository_remote.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_detail.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_dto_mapper.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/teams/team_repository.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/teams/team_repository_remote.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_detail.dart';
 
 class TeamRepositoryImpl implements TeamRepository {
   const TeamRepositoryImpl({required this.remote});

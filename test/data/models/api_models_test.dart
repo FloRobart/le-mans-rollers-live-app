@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/data/models/editions/edition_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/editions/edition_dto_mapper.dart';
-import 'package:le_mans_roller_live_app/data/models/race_events/race_event_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/race_events/race_event_dto_mapper.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/team_detail_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/teams_page_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/team_dto_mapper.dart';
+import 'package:le_mans_rollers_live_app/data/models/editions/edition_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/editions/edition_dto_mapper.dart';
+import 'package:le_mans_rollers_live_app/data/models/race_events/race_event_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/race_events/race_event_dto_mapper.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_detail_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/teams_page_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_dto_mapper.dart';
 
 /// A team exactly as the API sends it.
 const Map<String, dynamic> _teamJson = {

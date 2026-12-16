@@ -1,8 +1,8 @@
-import 'package:le_mans_roller_live_app/data/services/api/auth/auth_api_client.dart';
-import 'package:le_mans_roller_live_app/data/repositories/auth/auth_repository_impl.dart';
-import 'package:le_mans_roller_live_app/data/repositories/auth/auth_repository_local.dart';
-import 'package:le_mans_roller_live_app/data/repositories/auth/auth_repository_remote.dart';
-import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
+import 'package:le_mans_rollers_live_app/data/services/api/auth/auth_api_client.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/auth/auth_repository_impl.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/auth/auth_repository_local.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/auth/auth_repository_remote.dart';
+import 'package:le_mans_rollers_live_app/data/services/auth/auth_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Fournit une instance asynchrone d'[AuthRepository].

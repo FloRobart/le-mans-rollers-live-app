@@ -1,9 +1,9 @@
-import 'package:le_mans_roller_live_app/data/repositories/teams/team_repository.dart';
-import 'package:le_mans_roller_live_app/domain/models/laps/lap.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_detail.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_insights.dart';
-import 'package:le_mans_roller_live_app/utils/duration_statistics.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/teams/team_repository.dart';
+import 'package:le_mans_rollers_live_app/domain/models/laps/lap.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_detail.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_insights.dart';
+import 'package:le_mans_rollers_live_app/utils/duration_statistics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the [TeamDetailUseCase].

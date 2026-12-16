@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/live_timing/live_timing_usecase.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_clock.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/current_lap_stopwatch.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/lap_pace_stats.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/next_passage_label.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/live_timing/live_timing_usecase.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_clock.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/current_lap_stopwatch.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/lap_pace_stats.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/next_passage_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Live part of the detail of a team: the stopwatch of its lap in progress and its pace.

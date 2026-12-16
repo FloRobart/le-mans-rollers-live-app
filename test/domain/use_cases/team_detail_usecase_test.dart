@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/data/repositories/teams/team_repository.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_detail.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/team_detail/team_detail_usecase.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/teams/team_repository.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_detail.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/team_detail/team_detail_usecase.dart';
 
 import '../team_fixtures.dart';
 

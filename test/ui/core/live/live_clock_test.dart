@@ -1,6 +1,6 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_clock.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_clock.dart';
 
 final _startTime = DateTime.utc(2026, 6, 27, 18);
 const _oneSecond = Duration(seconds: 1);

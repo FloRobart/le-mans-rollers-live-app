@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/live_timing/live_timing_usecase.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/live_timing/live_timing_usecase.dart';
 
 import '../team_fixtures.dart';
 

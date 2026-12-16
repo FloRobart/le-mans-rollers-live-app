@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/favorites/favorites_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/favorites/favorites_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Star adding a team to the favorites of the user, or removing it.

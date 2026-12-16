@@ -1,6 +1,6 @@
-import 'package:le_mans_roller_live_app/config/shared_preferences_keys.dart';
-import 'package:le_mans_roller_live_app/data/services/storage/shared_preferences_provider.dart';
-import 'package:le_mans_roller_live_app/l10n/app_localizations.dart';
+import 'package:le_mans_rollers_live_app/config/shared_preferences_keys.dart';
+import 'package:le_mans_rollers_live_app/data/services/storage/shared_preferences_provider.dart';
+import 'package:le_mans_rollers_live_app/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

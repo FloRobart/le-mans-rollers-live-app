@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/config/app_config.dart';
-import 'package:le_mans_roller_live_app/config/assets.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/config/app_config.dart';
+import 'package:le_mans_rollers_live_app/config/assets.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
 
 /// Logo and name of the application, displayed in the app bar of the main screens.
 class AppTitle extends StatelessWidget {

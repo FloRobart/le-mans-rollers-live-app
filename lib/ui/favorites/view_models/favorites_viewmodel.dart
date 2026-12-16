@@ -1,7 +1,7 @@
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/ui/core/favorites/favorites_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/ranking_controller.dart';
-import 'package:le_mans_roller_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/ui/core/favorites/favorites_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/ranking_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Favorite teams taking part in the same race, in the order of its ranking.

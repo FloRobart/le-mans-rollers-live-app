@@ -1,12 +1,12 @@
-import 'package:le_mans_roller_live_app/domain/models/laps/lap.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_detail.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_insights.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/team_detail/team_detail_usecase.dart';
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_resource_notifier.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/ranking_controller.dart';
+import 'package:le_mans_rollers_live_app/domain/models/laps/lap.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_detail.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_insights.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/team_detail/team_detail_usecase.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_resource_notifier.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/ranking_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides a team of the displayed edition with its laps from its dossard, kept up to date while a screen displays it.

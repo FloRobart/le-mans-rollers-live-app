@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/auth/login/view_models/login_viewmodel.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/auth/login/view_models/login_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Form asking for the email address the verification code is sent to.

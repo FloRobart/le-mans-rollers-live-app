@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_detail.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/centered_content.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/favorite_button.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/state_views.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/lap_chart_card.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/lap_history.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/live_lap_card.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/team_gaps_card.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/team_header.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/team_stats_card.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_detail.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/centered_content.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/favorite_button.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/state_views.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/lap_chart_card.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/lap_history.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/live_lap_card.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/team_gaps_card.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/team_header.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/team_stats_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Screen following a single team: its position, its pace and every lap it completed.

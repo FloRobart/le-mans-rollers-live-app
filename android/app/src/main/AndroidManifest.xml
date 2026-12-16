@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="le_mans_roller_live_app"
+        android:label="le_mans_rollers_live_app"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

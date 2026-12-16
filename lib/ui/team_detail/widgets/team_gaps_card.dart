@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_insights.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_insights.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/value_formatter.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/duration_tooltip.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Teams ranked just before and just after a team, with what separates them: laps or time.

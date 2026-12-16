@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
-import 'package:le_mans_roller_live_app/l10n/app_localizations.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_clock.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/live_lap_card.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/l10n/app_localizations.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_clock.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/live_lap_card.dart';
 
 import '../../../domain/team_fixtures.dart';
 

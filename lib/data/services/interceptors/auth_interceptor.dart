@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
+import 'package:le_mans_rollers_live_app/data/services/auth/auth_manager.dart';
 
 const _unauthorizedStatusCode = 401;
 

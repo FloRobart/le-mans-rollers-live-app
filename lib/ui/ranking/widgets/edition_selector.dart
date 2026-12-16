@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/domain/models/editions/edition.dart';
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/domain/models/editions/edition.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Button choosing the year whose results are displayed: the live edition or a past one.

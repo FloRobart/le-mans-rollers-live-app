@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/current_lap_stopwatch.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/live_lap_card.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/next_passage_label.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/current_lap_stopwatch.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/live_lap_card.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/next_passage_label.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Stopwatch of the lap in progress, as large as the screen allows.

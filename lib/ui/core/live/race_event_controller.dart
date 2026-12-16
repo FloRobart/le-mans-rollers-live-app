@@ -1,8 +1,8 @@
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race_event.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/race_events/race_event_usecase.dart';
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_resource_notifier.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race_event.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/race_events/race_event_usecase.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_resource_notifier.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the displayed edition of the event, kept up to date.

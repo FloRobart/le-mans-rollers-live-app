@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/team_detail_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/team_dto.dart';
-import 'package:le_mans_roller_live_app/data/services/api/teams/team_api_client.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_detail_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_dto.dart';
+import 'package:le_mans_rollers_live_app/data/services/api/teams/team_api_client.dart';
 
 const _notFoundStatusCode = 404;
 

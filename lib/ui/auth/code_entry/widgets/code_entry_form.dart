@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/auth/code_entry/view_models/code_entry_viewmodel.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/auth/code_entry/view_models/code_entry_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Form checking the verification code received by email.

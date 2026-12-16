@@ -1,6 +1,6 @@
-import 'package:le_mans_roller_live_app/data/models/race_events/race_event_dto.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race_event.dart';
+import 'package:le_mans_rollers_live_app/data/models/race_events/race_event_dto.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race_event.dart';
 
 extension RaceDtoMapper on RaceDto {
   Race toDomain() {

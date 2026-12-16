@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:le_mans_roller_live_app/domain/models/laps/lap.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/models/laps/lap.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
 
 part 'team_detail.freezed.dart';
 

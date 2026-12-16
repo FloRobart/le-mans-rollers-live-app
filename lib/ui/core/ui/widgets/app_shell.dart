@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
 
 /// Frame of the main screens: it displays the current tab and lets the user switch tabs.
 ///

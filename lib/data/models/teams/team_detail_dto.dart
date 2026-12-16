@@ -1,8 +1,8 @@
-import 'package:le_mans_roller_live_app/data/models/laps/lap_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/laps/lap_dto_mapper.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/team_dto.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/team_dto_mapper.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_detail.dart';
+import 'package:le_mans_rollers_live_app/data/models/laps/lap_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/laps/lap_dto_mapper.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_dto_mapper.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_detail.dart';
 
 /// A team with its laps as sent by the API: the laps are a property of the team object.
 class TeamDetailDto {

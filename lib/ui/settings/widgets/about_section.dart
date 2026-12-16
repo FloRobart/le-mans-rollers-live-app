@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/config/app_config.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/settings/widgets/settings_section.dart';
+import 'package:le_mans_rollers_live_app/config/app_config.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/settings/widgets/settings_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Section of the settings telling which application and which event the user is looking at.

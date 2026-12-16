@@ -1,4 +1,4 @@
-import 'package:le_mans_roller_live_app/config/shared_preferences_keys.dart';
+import 'package:le_mans_rollers_live_app/config/shared_preferences_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepositoryLocal {

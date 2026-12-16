@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/race_event_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the clock shared by every live timer of the application.

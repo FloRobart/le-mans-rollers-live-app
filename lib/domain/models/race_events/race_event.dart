@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
 
 part 'race_event.freezed.dart';
 

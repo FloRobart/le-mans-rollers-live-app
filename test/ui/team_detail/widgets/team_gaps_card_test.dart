@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team_insights.dart';
-import 'package:le_mans_roller_live_app/l10n/app_localizations.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/team_gaps_card.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team_insights.dart';
+import 'package:le_mans_rollers_live_app/l10n/app_localizations.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/view_models/team_detail_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/team_gaps_card.dart';
 
 import '../../../domain/team_fixtures.dart';
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
 
 /// Themes of the application, inspired by the timing monitors of a paddock.
 class AppTheme {

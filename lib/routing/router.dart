@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/auth/code_entry/widgets/code_entry_screen.dart';
-import 'package:le_mans_roller_live_app/ui/auth/login/widgets/login_screen.dart';
-import 'package:le_mans_roller_live_app/ui/coach/widgets/coach_screen.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/app_shell.dart';
-import 'package:le_mans_roller_live_app/ui/favorites/widgets/favorites_screen.dart';
-import 'package:le_mans_roller_live_app/ui/ranking/widgets/ranking_screen.dart';
-import 'package:le_mans_roller_live_app/ui/settings/widgets/settings_screen.dart';
-import 'package:le_mans_roller_live_app/ui/team_detail/widgets/team_detail_screen.dart';
+import 'package:le_mans_rollers_live_app/data/services/auth/auth_manager.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/auth/code_entry/widgets/code_entry_screen.dart';
+import 'package:le_mans_rollers_live_app/ui/auth/login/widgets/login_screen.dart';
+import 'package:le_mans_rollers_live_app/ui/coach/widgets/coach_screen.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/app_shell.dart';
+import 'package:le_mans_rollers_live_app/ui/favorites/widgets/favorites_screen.dart';
+import 'package:le_mans_rollers_live_app/ui/ranking/widgets/ranking_screen.dart';
+import 'package:le_mans_rollers_live_app/ui/settings/widgets/settings_screen.dart';
+import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/team_detail_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

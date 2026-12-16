@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/nationality_flag.dart';
-import 'package:le_mans_roller_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/nationality_flag.dart';
+import 'package:le_mans_rollers_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Panel letting the user narrow the ranking to a category, a country or the favorite teams.

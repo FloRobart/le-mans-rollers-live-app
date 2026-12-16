@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/favorites/favorites_usecase.dart';
+import 'package:le_mans_rollers_live_app/data/services/auth/auth_manager.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/favorites/favorites_usecase.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the dossards of the favorite teams of the user.

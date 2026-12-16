@@ -1,4 +1,4 @@
-import 'package:le_mans_roller_live_app/data/repositories/auth/auth_repository.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/auth/auth_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Fournit une instance de [CodeEntryUseCase].

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/config/app_config.dart';
-import 'package:le_mans_roller_live_app/config/assets.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/config/app_config.dart';
+import 'package:le_mans_rollers_live_app/config/assets.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
 
 /// Frame shared by the sign-in screens: a centered card with the logo and a welcome title.
 class AuthBase extends StatelessWidget {

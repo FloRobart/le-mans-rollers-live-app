@@ -1,7 +1,7 @@
-import 'package:le_mans_roller_live_app/data/repositories/teams/team_repository.dart';
-import 'package:le_mans_roller_live_app/domain/models/ranking/ranking_filters.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/utils/text_normalizer.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/teams/team_repository.dart';
+import 'package:le_mans_rollers_live_app/domain/models/ranking/ranking_filters.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/utils/text_normalizer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the [RankingUseCase].

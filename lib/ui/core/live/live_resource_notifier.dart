@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/app_visibility.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
-import 'package:le_mans_roller_live_app/utils/poller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/app_visibility.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/utils/poller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Base of the controllers keeping a [LiveResource] up to date.

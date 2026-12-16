@@ -1,7 +1,7 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/nationality_flag.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/nationality_flag.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

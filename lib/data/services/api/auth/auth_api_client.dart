@@ -1,5 +1,5 @@
-import 'package:le_mans_roller_live_app/data/services/api/api_client.dart';
-import 'package:le_mans_roller_live_app/config/app_config.dart';
+import 'package:le_mans_rollers_live_app/data/services/api/api_client.dart';
+import 'package:le_mans_rollers_live_app/config/app_config.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Fournit une instance asynchrone d'[AuthApiClient].

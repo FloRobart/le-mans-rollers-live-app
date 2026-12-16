@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/domain/models/ranking/ranking_filters.dart';
-import 'package:le_mans_roller_live_app/l10n/app_localizations.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/domain/models/ranking/ranking_filters.dart';
+import 'package:le_mans_rollers_live_app/l10n/app_localizations.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Menu choosing the order in which the teams of the ranking are displayed.

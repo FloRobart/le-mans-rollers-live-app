@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/l10n/app_localizations.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/settings/widgets/settings_section.dart';
+import 'package:le_mans_rollers_live_app/l10n/app_localizations.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/settings/widgets/settings_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Section of the settings choosing the language of the application.

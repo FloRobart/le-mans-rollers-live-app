@@ -1,5 +1,5 @@
-import 'package:le_mans_roller_live_app/domain/models/laps/lap.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/models/laps/lap.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
 
 /// Start of the race used by the test data.
 final raceStart = DateTime.utc(2027, 7, 3, 14);

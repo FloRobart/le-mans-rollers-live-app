@@ -1,6 +1,6 @@
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource_notifier.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource_notifier.dart';
 
 /// Base of the controllers keeping the data of the displayed edition up to date.
 ///

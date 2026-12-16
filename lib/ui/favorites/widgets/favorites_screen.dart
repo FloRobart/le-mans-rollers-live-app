@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
-import 'package:le_mans_roller_live_app/routing/routes.dart';
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/ranking_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/centered_content.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/connection_banner.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/state_views.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/team_tile.dart';
-import 'package:le_mans_roller_live_app/ui/favorites/view_models/favorites_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/data/services/auth/auth_manager.dart';
+import 'package:le_mans_rollers_live_app/routing/routes.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/ranking_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/centered_content.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/connection_banner.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/state_views.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/team_tile.dart';
+import 'package:le_mans_rollers_live_app/ui/favorites/view_models/favorites_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Screen gathering the teams followed by the user, with the same live information as the ranking.

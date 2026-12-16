@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:le_mans_roller_live_app/data/services/auth/auth_manager.dart';
+import 'package:le_mans_rollers_live_app/data/services/auth/auth_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:le_mans_roller_live_app/data/services/interceptors/auth_interceptor.dart';
+import 'package:le_mans_rollers_live_app/data/services/interceptors/auth_interceptor.dart';
 
 /// Provides the [Dio] instance shared by every API client.
 final dioProvider = Provider<Dio>((ref) {

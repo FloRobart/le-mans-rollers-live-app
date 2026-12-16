@@ -1,5 +1,5 @@
-import 'package:le_mans_roller_live_app/data/models/teams/team_dto.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_dto.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
 
 extension TeamDtoMapper on TeamDto {
   Team toDomain() {

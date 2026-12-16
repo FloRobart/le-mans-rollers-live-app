@@ -1,5 +1,5 @@
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the [LiveTimingUseCase].

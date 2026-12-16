@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:le_mans_roller_live_app/domain/models/teams/team.dart';
-import 'package:le_mans_roller_live_app/domain/use_cases/ranking/ranking_usecase.dart';
-import 'package:le_mans_roller_live_app/ui/core/editions/edition_resource_notifier.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_rollers_live_app/domain/models/teams/team.dart';
+import 'package:le_mans_rollers_live_app/domain/use_cases/ranking/ranking_usecase.dart';
+import 'package:le_mans_rollers_live_app/ui/core/editions/edition_resource_notifier.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/race_event_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides every team of the displayed edition in the order of the ranking, kept up to date.

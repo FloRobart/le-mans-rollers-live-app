@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:le_mans_roller_live_app/data/models/teams/team_dto.dart';
+import 'package:le_mans_rollers_live_app/data/models/teams/team_dto.dart';
 
 part 'teams_page_dto.freezed.dart';
 part 'teams_page_dto.g.dart';

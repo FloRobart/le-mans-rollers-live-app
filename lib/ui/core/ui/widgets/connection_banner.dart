@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race.dart';
-import 'package:le_mans_roller_live_app/domain/models/race_events/race_event.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/race_event_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/ranking_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race.dart';
+import 'package:le_mans_rollers_live_app/domain/models/race_events/race_event.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/race_event_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/ranking_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/value_formatter.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Timing data older than this when the server sends it means the timing system stopped updating.

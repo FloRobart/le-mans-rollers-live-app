@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/domain/models/laps/lap.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
-import 'package:le_mans_roller_live_app/ui/core/ui/widgets/duration_tooltip.dart';
-import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
+import 'package:le_mans_rollers_live_app/domain/models/laps/lap.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/value_formatter.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/duration_tooltip.dart';
+import 'package:le_mans_rollers_live_app/utils/duration_formatter.dart';
 
 const _placeholder = '–';
 const _rowHeight = 44.0;

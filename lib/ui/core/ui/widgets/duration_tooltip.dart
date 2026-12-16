@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/value_formatter.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/value_formatter.dart';
 
 /// Spells out a compact time with all its units when the pointer hovers it, or on a long press:
 /// "40:38.27" reads "40 min 38 s 270 ms". Nothing is added when the time is unknown.

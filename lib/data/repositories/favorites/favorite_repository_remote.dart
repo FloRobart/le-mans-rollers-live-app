@@ -1,4 +1,4 @@
-import 'package:le_mans_roller_live_app/data/services/api/favorites/favorite_api_client.dart';
+import 'package:le_mans_rollers_live_app/data/services/api/favorites/favorite_api_client.dart';
 
 /// Reads and writes the favorite teams through the remote API.
 class FavoriteRepositoryRemote {

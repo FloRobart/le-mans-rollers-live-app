@@ -1,8 +1,8 @@
-import 'package:le_mans_roller_live_app/l10n/app_localizations.dart';
-import 'package:le_mans_roller_live_app/routing/router.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/theme_controller.dart';
+import 'package:le_mans_rollers_live_app/l10n/app_localizations.dart';
+import 'package:le_mans_rollers_live_app/routing/router.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/theme_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

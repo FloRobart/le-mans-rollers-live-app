@@ -2,9 +2,9 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/app_visibility.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource.dart';
-import 'package:le_mans_roller_live_app/ui/core/live/live_resource_notifier.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/app_visibility.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
+import 'package:le_mans_rollers_live_app/ui/core/live/live_resource_notifier.dart';
 
 const _refreshInterval = Duration(seconds: 10);
 

@@ -1,6 +1,6 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/utils/poller.dart';
+import 'package:le_mans_rollers_live_app/utils/poller.dart';
 
 const _interval = Duration(seconds: 10);
 

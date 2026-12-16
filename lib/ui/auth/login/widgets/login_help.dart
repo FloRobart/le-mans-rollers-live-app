@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
 
 /// Answers to the questions a user may have before signing in, each one opened on demand.
 class LoginHelp extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/live_colors.dart';
-import 'package:le_mans_roller_live_app/ui/core/themes/theme.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/live_colors.dart';
+import 'package:le_mans_rollers_live_app/ui/core/themes/theme.dart';
 
 /// A figure with the name of what it measures, for example "Distance" above "560.8 km".
 class StatTile extends StatelessWidget {

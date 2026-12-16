@@ -1,5 +1,5 @@
-import 'package:le_mans_roller_live_app/config/shared_preferences_keys.dart';
-import 'package:le_mans_roller_live_app/data/services/storage/shared_preferences_provider.dart';
+import 'package:le_mans_rollers_live_app/config/shared_preferences_keys.dart';
+import 'package:le_mans_rollers_live_app/data/services/storage/shared_preferences_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

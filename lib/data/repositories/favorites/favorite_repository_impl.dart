@@ -1,5 +1,5 @@
-import 'package:le_mans_roller_live_app/data/repositories/favorites/favorite_repository.dart';
-import 'package:le_mans_roller_live_app/data/repositories/favorites/favorite_repository_remote.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/favorites/favorite_repository.dart';
+import 'package:le_mans_rollers_live_app/data/repositories/favorites/favorite_repository_remote.dart';
 
 class FavoriteRepositoryImpl implements FavoriteRepository {
   const FavoriteRepositoryImpl({required this.remote});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:le_mans_roller_live_app/ui/core/localization/locale_controller.dart';
-import 'package:le_mans_roller_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
-import 'package:le_mans_roller_live_app/ui/ranking/widgets/ranking_filter_sheet.dart';
+import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.dart';
+import 'package:le_mans_rollers_live_app/ui/ranking/view_models/ranking_viewmodel.dart';
+import 'package:le_mans_rollers_live_app/ui/ranking/widgets/ranking_filter_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Search field of the ranking, next to the button opening the filters.

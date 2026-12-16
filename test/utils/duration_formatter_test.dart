@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:le_mans_roller_live_app/utils/duration_formatter.dart';
+import 'package:le_mans_rollers_live_app/utils/duration_formatter.dart';
 
 void main() {
   group('formatStopwatch', () {

@@ -1,4 +1,4 @@
-package com.example.le_mans_rollers_live_app
+package fr.florobart.le_mans_rollers_live.app
 
 import io.flutter.embedding.android.FlutterActivity
 

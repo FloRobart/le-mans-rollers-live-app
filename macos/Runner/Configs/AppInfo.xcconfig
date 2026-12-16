@@ -8,7 +8,7 @@
 PRODUCT_NAME = le_mans_rollers_live_app
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.leMansRollersLiveApp
+PRODUCT_BUNDLE_IDENTIFIER = fr.florobart.le-mans-rollers-live.app
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 fr.florobart. All rights reserved.

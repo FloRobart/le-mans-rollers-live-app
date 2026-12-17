@@ -16,15 +16,30 @@ class AppShell extends StatelessWidget {
 
   void _selectTab(int index) {
     /* Selecting the tab already displayed brings it back to its first screen */
-    navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final tabs = [
-      (icon: Icons.leaderboard_outlined, selectedIcon: Icons.leaderboard, label: context.l10n.navRanking),
-      (icon: Icons.star_outline_rounded, selectedIcon: Icons.star_rounded, label: context.l10n.navFavorites),
-      (icon: Icons.settings_outlined, selectedIcon: Icons.settings, label: context.l10n.navSettings),
+      (
+        icon: Icons.leaderboard_outlined,
+        selectedIcon: Icons.leaderboard,
+        label: context.l10n.navRanking,
+      ),
+      (
+        icon: Icons.star_outline_rounded,
+        selectedIcon: Icons.star_rounded,
+        label: context.l10n.navFavorites,
+      ),
+      (
+        icon: Icons.settings_outlined,
+        selectedIcon: Icons.settings,
+        label: context.l10n.navSettings,
+      ),
     ];
 
     final screenWidth = MediaQuery.sizeOf(context).width;
@@ -36,7 +51,11 @@ class AppShell extends StatelessWidget {
           onDestinationSelected: _selectTab,
           destinations: [
             for (final tab in tabs)
-              NavigationDestination(icon: Icon(tab.icon), selectedIcon: Icon(tab.selectedIcon), label: tab.label),
+              NavigationDestination(
+                icon: Icon(tab.icon),
+                selectedIcon: Icon(tab.selectedIcon),
+                label: tab.label,
+              ),
           ],
         ),
       );
@@ -49,10 +68,16 @@ class AppShell extends StatelessWidget {
             selectedIndex: navigationShell.currentIndex,
             onDestinationSelected: _selectTab,
             extended: screenWidth >= _extendedRailBreakpoint,
-            labelType: screenWidth >= _extendedRailBreakpoint ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+            labelType: screenWidth >= _extendedRailBreakpoint
+                ? NavigationRailLabelType.none
+                : NavigationRailLabelType.all,
             destinations: [
               for (final tab in tabs)
-                NavigationRailDestination(icon: Icon(tab.icon), selectedIcon: Icon(tab.selectedIcon), label: Text(tab.label)),
+                NavigationRailDestination(
+                  icon: Icon(tab.icon),
+                  selectedIcon: Icon(tab.selectedIcon),
+                  label: Text(tab.label),
+                ),
             ],
           ),
           const VerticalDivider(width: 1),

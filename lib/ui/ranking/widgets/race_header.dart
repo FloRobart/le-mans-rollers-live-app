@@ -28,7 +28,8 @@ class RaceHeader extends ConsumerWidget {
             _RaceSelector(raceIds: raceIds, selectedRaceId: selectedRaceId),
             const SizedBox(width: 14),
           ],
-          if (selectedRaceId != null) Expanded(child: _RaceProgress(raceId: selectedRaceId)),
+          if (selectedRaceId != null)
+            Expanded(child: _RaceProgress(raceId: selectedRaceId)),
         ],
       ),
     );
@@ -47,7 +48,8 @@ class _RaceSelector extends ConsumerWidget {
       showSelectedIcon: false,
       style: const ButtonStyle(visualDensity: VisualDensity.compact),
       segments: [
-        for (final raceId in raceIds) ButtonSegment(value: raceId, label: Text(raceId)),
+        for (final raceId in raceIds)
+          ButtonSegment(value: raceId, label: Text(raceId)),
       ],
       selected: {?selectedRaceId},
       emptySelectionAllowed: true,
@@ -81,7 +83,10 @@ class _RaceProgress extends ConsumerWidget {
           case RacePhase.running:
             return _buildRunning(context, race, now);
           case RacePhase.finished:
-            return _PhaseLabel(icon: Icons.flag_rounded, label: context.l10n.raceFinished);
+            return _PhaseLabel(
+              icon: Icons.flag_rounded,
+              label: context.l10n.raceFinished,
+            );
         }
       },
     );
@@ -115,9 +120,17 @@ class _RaceProgress extends ConsumerWidget {
       label: context.l10n.raceLive,
       clocks: [
         if (startAt != null)
-          _RaceClock(icon: Icons.timer_outlined, meaning: context.l10n.raceElapsed, time: now.difference(startAt)),
+          _RaceClock(
+            icon: Icons.timer_outlined,
+            meaning: context.l10n.raceElapsed,
+            time: now.difference(startAt),
+          ),
         if (endAt != null)
-          _RaceClock(icon: Icons.hourglass_bottom_rounded, meaning: context.l10n.raceRemaining, time: endAt.difference(now)),
+          _RaceClock(
+            icon: Icons.hourglass_bottom_rounded,
+            meaning: context.l10n.raceRemaining,
+            time: endAt.difference(now),
+          ),
       ],
     );
   }
@@ -159,7 +172,10 @@ class _PhaseLabel extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: context.textStyles.labelLarge?.copyWith(color: labelColor, fontWeight: FontWeight.w800),
+                style: context.textStyles.labelLarge?.copyWith(
+                  color: labelColor,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
           ],
@@ -176,7 +192,11 @@ class _PhaseLabel extends StatelessWidget {
 /// A clock of the race. An icon stands for its meaning to stay short on a phone,
 /// the meaning itself being given by a tooltip.
 class _RaceClock extends StatelessWidget {
-  const _RaceClock({required this.icon, required this.meaning, required this.time});
+  const _RaceClock({
+    required this.icon,
+    required this.meaning,
+    required this.time,
+  });
 
   final IconData icon;
   final String meaning;
@@ -197,7 +217,10 @@ class _RaceClock extends StatelessWidget {
           const SizedBox(width: 3),
           Text(
             formatStopwatch(time),
-            style: context.textStyles.bodySmall?.copyWith(color: color, fontFeatures: AppTheme.tabularFigures),
+            style: context.textStyles.bodySmall?.copyWith(
+              color: color,
+              fontFeatures: AppTheme.tabularFigures,
+            ),
           ),
         ],
       ),

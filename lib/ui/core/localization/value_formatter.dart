@@ -6,14 +6,20 @@ import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.
 extension ValueFormatter on BuildContext {
   /// "560.8 km" in English, "560,8 km" in French.
   String formatDistance(double distanceKm) {
-    final distance = NumberFormat.decimalPatternDigits(locale: languageTag, decimalDigits: 1).format(distanceKm);
+    final distance = NumberFormat.decimalPatternDigits(
+      locale: languageTag,
+      decimalDigits: 1,
+    ).format(distanceKm);
 
     return '$distance ${l10n.unitKilometers}';
   }
 
   /// "39.79 km/h" in English, "39,79 km/h" in French.
   String formatSpeed(double speedKmh) {
-    final speed = NumberFormat.decimalPatternDigits(locale: languageTag, decimalDigits: 2).format(speedKmh);
+    final speed = NumberFormat.decimalPatternDigits(
+      locale: languageTag,
+      decimalDigits: 2,
+    ).format(speedKmh);
 
     return '$speed ${l10n.unitKilometersPerHour}';
   }
@@ -47,7 +53,10 @@ extension ValueFormatter on BuildContext {
 
     final hours = absoluteGap.inHours;
     final minutes = absoluteGap.inMinutes.remainder(60);
-    final paddedSeconds = absoluteGap.inSeconds.remainder(60).toString().padLeft(2, '0');
+    final paddedSeconds = absoluteGap.inSeconds
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
     if (hours == 0) {
       return '$minutes ${l10n.unitMinutes} $paddedSeconds ${l10n.unitSeconds}';
     }
@@ -61,7 +70,11 @@ extension ValueFormatter on BuildContext {
   ///
   /// A signed duration keeps its sign, like a difference between two laps: "−3 s 400 ms".
   /// Without [withMilliseconds], the duration stops at the seconds, like the stopwatches.
-  String formatDurationInFull(Duration duration, {bool isSigned = false, bool withMilliseconds = true}) {
+  String formatDurationInFull(
+    Duration duration, {
+    bool isSigned = false,
+    bool withMilliseconds = true,
+  }) {
     final absoluteDuration = duration.abs();
     final hours = absoluteDuration.inHours;
     final minutes = absoluteDuration.inMinutes.remainder(60);
@@ -72,7 +85,8 @@ extension ValueFormatter on BuildContext {
       if (hours > 0) '$hours ${l10n.unitHours}',
       if (hours > 0 || minutes > 0) '$minutes ${l10n.unitMinutes}',
       '$seconds ${l10n.unitSeconds}',
-      if (withMilliseconds && milliseconds > 0) '$milliseconds ${l10n.unitMilliseconds}',
+      if (withMilliseconds && milliseconds > 0)
+        '$milliseconds ${l10n.unitMilliseconds}',
     ];
 
     return '${_signOf(duration, isSigned: isSigned)}${units.join(' ')}';

@@ -8,12 +8,17 @@ void main() {
 
   group('NationalityFlag', () {
     /* The drawings are read where country_flags stores them: this fails if a new version moves them */
-    test('finds the drawing of a flag among the assets of country_flags', () async {
-      final flagCode = FlagCode.fromCountryCode('FR')!;
+    test(
+      'finds the drawing of a flag among the assets of country_flags',
+      () async {
+        final flagCode = FlagCode.fromCountryCode('FR')!;
 
-      final drawing = await rootBundle.load(NationalityFlag.drawingAssetPath(flagCode));
+        final drawing = await rootBundle.load(
+          NationalityFlag.drawingAssetPath(flagCode),
+        );
 
-      expect(drawing.lengthInBytes, greaterThan(0));
-    });
+        expect(drawing.lengthInBytes, greaterThan(0));
+      },
+    );
   });
 }

@@ -12,7 +12,8 @@ abstract class EditionDto with _$EditionDto {
     required bool isLive,
   }) = _EditionDto;
 
-  factory EditionDto.fromJson(Map<String, dynamic> json) => _$EditionDtoFromJson(json);
+  factory EditionDto.fromJson(Map<String, dynamic> json) =>
+      _$EditionDtoFromJson(json);
 }
 
 /// The editions sent by the API, the most recent first.
@@ -20,5 +21,6 @@ abstract class EditionDto with _$EditionDto {
 abstract class EditionsDto with _$EditionsDto {
   const factory EditionsDto({required List<EditionDto> data}) = _EditionsDto;
 
-  factory EditionsDto.fromJson(Map<String, dynamic> json) => _$EditionsDtoFromJson(json);
+  factory EditionsDto.fromJson(Map<String, dynamic> json) =>
+      _$EditionsDtoFromJson(json);
 }

@@ -17,7 +17,9 @@ class CodeEntryScreen extends StatelessWidget {
           Text(
             context.l10n.codeIntro,
             textAlign: TextAlign.center,
-            style: context.textStyles.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 24),
           const CodeEntryForm(),

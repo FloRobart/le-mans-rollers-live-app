@@ -44,7 +44,9 @@ class LapPaceStats extends ConsumerWidget {
           isProminent: isProminent,
           detail: lastLapDelta == null ? null : formatDelta(lastLapDelta),
           detailColor: _colorOfDelta(context, lastLapDelta),
-          detailTooltip: lastLapDelta == null ? null : context.formatDurationInFull(lastLapDelta, isSigned: true),
+          detailTooltip: lastLapDelta == null
+              ? null
+              : context.formatDurationInFull(lastLapDelta, isSigned: true),
         ),
         StatTile(
           label: context.l10n.bestLap,
@@ -68,6 +70,8 @@ class LapPaceStats extends ConsumerWidget {
       return null;
     }
 
-    return delta.isNegative ? context.liveColors.faster : context.liveColors.slower;
+    return delta.isNegative
+        ? context.liveColors.faster
+        : context.liveColors.slower;
   }
 }

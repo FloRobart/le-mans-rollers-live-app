@@ -22,18 +22,26 @@ class ConnectionBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hasRankingFailed = ref.watch(rankingControllerProvider.select((ranking) => ranking.hasFailed));
-    final rankingLoadedAt = ref.watch(rankingControllerProvider.select((ranking) => ranking.loadedAt));
+    final hasRankingFailed = ref.watch(
+      rankingControllerProvider.select((ranking) => ranking.hasFailed),
+    );
+    final rankingLoadedAt = ref.watch(
+      rankingControllerProvider.select((ranking) => ranking.loadedAt),
+    );
 
     if (hasRankingFailed && rankingLoadedAt != null) {
       return _Banner(
         icon: Icons.wifi_off_rounded,
-        message: context.l10n.connectionLost(context.formatTimeOfDay(rankingLoadedAt)),
+        message: context.l10n.connectionLost(
+          context.formatTimeOfDay(rankingLoadedAt),
+        ),
         onRetry: () => ref.read(rankingControllerProvider.notifier).refresh(),
       );
     }
 
-    final staleSince = _findTimingStaleSince(ref.watch(raceEventControllerProvider));
+    final staleSince = _findTimingStaleSince(
+      ref.watch(raceEventControllerProvider),
+    );
     if (staleSince != null) {
       return _Banner(
         icon: Icons.timer_off_outlined,
@@ -48,13 +56,19 @@ class ConnectionBanner extends ConsumerWidget {
   DateTime? _findTimingStaleSince(LiveResource<RaceEvent> raceEventResource) {
     final raceEvent = raceEventResource.data;
     final receivedAt = raceEventResource.loadedAt;
-    if (raceEvent == null || receivedAt == null || raceEventResource.hasFailed) {
+    if (raceEvent == null ||
+        receivedAt == null ||
+        raceEventResource.hasFailed) {
       return null;
     }
 
     final serverTimeAtReception = receivedAt.add(raceEvent.clockOffset);
-    final isTimingStale = serverTimeAtReception.difference(raceEvent.lastUpdatedAt) > _timingStaleThreshold;
-    final isRaceRunning = raceEvent.races.any((race) => race.phaseAt(serverTimeAtReception) == RacePhase.running);
+    final isTimingStale =
+        serverTimeAtReception.difference(raceEvent.lastUpdatedAt) >
+        _timingStaleThreshold;
+    final isRaceRunning = raceEvent.races.any(
+      (race) => race.phaseAt(serverTimeAtReception) == RacePhase.running,
+    );
 
     return isTimingStale && isRaceRunning ? raceEvent.lastUpdatedAt : null;
   }
@@ -83,7 +97,12 @@ class _Banner extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(message, style: context.textStyles.bodySmall?.copyWith(color: foreground)),
+                child: Text(
+                  message,
+                  style: context.textStyles.bodySmall?.copyWith(
+                    color: foreground,
+                  ),
+                ),
               ),
             ),
             if (onRetry != null)

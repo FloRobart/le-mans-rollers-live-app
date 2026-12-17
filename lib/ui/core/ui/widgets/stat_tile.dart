@@ -32,7 +32,9 @@ class StatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final detail = this.detail;
-    final valueStyle = isProminent ? context.textStyles.headlineSmall : context.textStyles.titleMedium;
+    final valueStyle = isProminent
+        ? context.textStyles.headlineSmall
+        : context.textStyles.titleMedium;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -42,7 +44,9 @@ class StatTile extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: context.textStyles.labelMedium?.copyWith(color: context.colors.onSurfaceVariant),
+          style: context.textStyles.labelMedium?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: 4),
         FittedBox(
@@ -53,7 +57,10 @@ class StatTile extends StatelessWidget {
             Text(
               value,
               maxLines: 1,
-              style: valueStyle?.copyWith(fontWeight: FontWeight.w800, fontFeatures: AppTheme.tabularFigures),
+              style: valueStyle?.copyWith(
+                fontWeight: FontWeight.w800,
+                fontFeatures: AppTheme.tabularFigures,
+              ),
             ),
           ),
         ),
@@ -88,7 +95,12 @@ class StatTile extends StatelessWidget {
 
 /// Lays out figures in columns of equal width: as many as fit, at least [minimumColumns].
 class StatGrid extends StatelessWidget {
-  const StatGrid({super.key, required this.children, this.minimumColumns = 2, this.minimumColumnWidth = 150});
+  const StatGrid({
+    super.key,
+    required this.children,
+    this.minimumColumns = 2,
+    this.minimumColumnWidth = 150,
+  });
 
   final List<Widget> children;
   final int minimumColumns;
@@ -100,15 +112,18 @@ class StatGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final fittingColumns = (constraints.maxWidth / minimumColumnWidth).floor();
+        final fittingColumns = (constraints.maxWidth / minimumColumnWidth)
+            .floor();
         final columns = fittingColumns.clamp(minimumColumns, children.length);
-        final columnWidth = (constraints.maxWidth - _spacing * (columns - 1)) / columns;
+        final columnWidth =
+            (constraints.maxWidth - _spacing * (columns - 1)) / columns;
 
         return Wrap(
           spacing: _spacing,
           runSpacing: _spacing,
           children: [
-            for (final child in children) SizedBox(width: columnWidth, child: child),
+            for (final child in children)
+              SizedBox(width: columnWidth, child: child),
           ],
         );
       },

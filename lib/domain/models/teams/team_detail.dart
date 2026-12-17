@@ -7,8 +7,6 @@ part 'team_detail.freezed.dart';
 /// A team with all the laps it completed, sorted from the first to the last one.
 @freezed
 abstract class TeamDetail with _$TeamDetail {
-  const factory TeamDetail({
-    required Team team,
-    required List<Lap> laps,
-  }) = _TeamDetail;
+  const factory TeamDetail({required Team team, required List<Lap> laps}) =
+      _TeamDetail;
 }

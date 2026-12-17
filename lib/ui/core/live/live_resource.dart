@@ -28,7 +28,10 @@ class LiveResource<T> {
 
   @override
   bool operator ==(Object other) {
-    return other is LiveResource<T> && other.data == data && other.loadedAt == loadedAt && other.hasFailed == hasFailed;
+    return other is LiveResource<T> &&
+        other.data == data &&
+        other.loadedAt == loadedAt &&
+        other.hasFailed == hasFailed;
   }
 
   @override

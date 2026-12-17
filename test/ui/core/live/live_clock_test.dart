@@ -7,31 +7,38 @@ const _oneSecond = Duration(seconds: 1);
 
 void main() {
   group('LiveClock', () {
-    test('moves forward by exactly one second at each tick, even when a tick fires late', () {
-      fakeAsync((async) {
-        final liveClock = LiveClock(readDeviceTime: async.getClock(_startTime).now);
-        final displayedTimes = <DateTime>[];
-        liveClock.addListener(() => displayedTimes.add(liveClock.value));
+    test(
+      'moves forward by exactly one second at each tick, even when a tick fires late',
+      () {
+        fakeAsync((async) {
+          final liveClock = LiveClock(
+            readDeviceTime: async.getClock(_startTime).now,
+          );
+          final displayedTimes = <DateTime>[];
+          liveClock.addListener(() => displayedTimes.add(liveClock.value));
 
-        async.elapse(_oneSecond);
+          async.elapse(_oneSecond);
 
-        /* The device is busy and runs nothing for 1.4 s: the next tick fires 400 ms late */
-        async.elapseBlocking(const Duration(milliseconds: 1400));
-        async.elapse(_oneSecond);
+          /* The device is busy and runs nothing for 1.4 s: the next tick fires 400 ms late */
+          async.elapseBlocking(const Duration(milliseconds: 1400));
+          async.elapse(_oneSecond);
 
-        expect(displayedTimes, [
-          _startTime.add(_oneSecond),
-          _startTime.add(_oneSecond * 2),
-          _startTime.add(_oneSecond * 3),
-        ]);
+          expect(displayedTimes, [
+            _startTime.add(_oneSecond),
+            _startTime.add(_oneSecond * 2),
+            _startTime.add(_oneSecond * 3),
+          ]);
 
-        liveClock.dispose();
-      });
-    });
+          liveClock.dispose();
+        });
+      },
+    );
 
     test('catches up at once after its timer was paused for seconds', () {
       fakeAsync((async) {
-        final liveClock = LiveClock(readDeviceTime: async.getClock(_startTime).now);
+        final liveClock = LiveClock(
+          readDeviceTime: async.getClock(_startTime).now,
+        );
         final displayedTimes = <DateTime>[];
         liveClock.addListener(() => displayedTimes.add(liveClock.value));
 
@@ -51,20 +58,23 @@ void main() {
       });
     });
 
-    test('applies only the corrections of the offset large enough to matter', () {
-      final liveClock = LiveClock(readDeviceTime: () => _startTime);
+    test(
+      'applies only the corrections of the offset large enough to matter',
+      () {
+        final liveClock = LiveClock(readDeviceTime: () => _startTime);
 
-      liveClock.correctOffset(const Duration(milliseconds: 300));
-      expect(liveClock.value, _startTime);
+        liveClock.correctOffset(const Duration(milliseconds: 300));
+        expect(liveClock.value, _startTime);
 
-      liveClock.correctOffset(const Duration(seconds: 2));
-      expect(liveClock.value, _startTime.add(const Duration(seconds: 2)));
+        liveClock.correctOffset(const Duration(seconds: 2));
+        expect(liveClock.value, _startTime.add(const Duration(seconds: 2)));
 
-      liveClock.correctOffset(const Duration(milliseconds: 2200));
-      expect(liveClock.offset, const Duration(seconds: 2));
+        liveClock.correctOffset(const Duration(milliseconds: 2200));
+        expect(liveClock.offset, const Duration(seconds: 2));
 
-      liveClock.dispose();
-    });
+        liveClock.dispose();
+      },
+    );
 
     test('ticks only while something listens to it', () {
       fakeAsync((async) {

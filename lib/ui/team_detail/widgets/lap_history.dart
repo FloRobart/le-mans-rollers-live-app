@@ -65,7 +65,9 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final columnStyle = context.textStyles.labelMedium?.copyWith(color: context.colors.onSurfaceVariant);
+    final columnStyle = context.textStyles.labelMedium?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,15 +84,28 @@ class _Header extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 4),
             child: Row(
               children: [
-                SizedBox(width: _lapColumnWidth, child: Text(context.l10n.lapColumn, style: columnStyle)),
-                Expanded(child: Text(context.l10n.passageColumn, style: columnStyle)),
+                SizedBox(
+                  width: _lapColumnWidth,
+                  child: Text(context.l10n.lapColumn, style: columnStyle),
+                ),
+                Expanded(
+                  child: Text(context.l10n.passageColumn, style: columnStyle),
+                ),
                 SizedBox(
                   width: _lapTimeColumnWidth,
-                  child: Text(context.l10n.lapTimeColumn, style: columnStyle, textAlign: TextAlign.end),
+                  child: Text(
+                    context.l10n.lapTimeColumn,
+                    style: columnStyle,
+                    textAlign: TextAlign.end,
+                  ),
                 ),
                 SizedBox(
                   width: _deltaColumnWidth,
-                  child: Text(context.l10n.deltaColumn, style: columnStyle, textAlign: TextAlign.end),
+                  child: Text(
+                    context.l10n.deltaColumn,
+                    style: columnStyle,
+                    textAlign: TextAlign.end,
+                  ),
                 ),
               ],
             ),
@@ -113,8 +128,12 @@ class LapRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final lapTime = lap.lapTime;
     final previousLapTime = previousLap?.lapTime;
-    final delta = lapTime == null || previousLapTime == null ? null : lapTime - previousLapTime;
-    final numericStyle = context.textStyles.bodyMedium?.copyWith(fontFeatures: AppTheme.tabularFigures);
+    final delta = lapTime == null || previousLapTime == null
+        ? null
+        : lapTime - previousLapTime;
+    final numericStyle = context.textStyles.bodyMedium?.copyWith(
+      fontFeatures: AppTheme.tabularFigures,
+    );
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -124,12 +143,17 @@ class LapRow extends StatelessWidget {
         children: [
           SizedBox(
             width: _lapColumnWidth,
-            child: Text('${lap.lapNumber}', style: numericStyle?.copyWith(fontWeight: FontWeight.w700)),
+            child: Text(
+              '${lap.lapNumber}',
+              style: numericStyle?.copyWith(fontWeight: FontWeight.w700),
+            ),
           ),
           Expanded(
             child: Text(
               context.formatTimeOfDay(lap.passageAt),
-              style: numericStyle?.copyWith(color: context.colors.onSurfaceVariant),
+              style: numericStyle?.copyWith(
+                color: context.colors.onSurfaceVariant,
+              ),
             ),
           ),
           SizedBox(
@@ -150,7 +174,10 @@ class LapRow extends StatelessWidget {
               isSigned: true,
               child: Text(
                 delta == null ? _placeholder : formatDelta(delta),
-                style: numericStyle?.copyWith(color: _colorOfDelta(context, delta), fontWeight: FontWeight.w600),
+                style: numericStyle?.copyWith(
+                  color: _colorOfDelta(context, delta),
+                  fontWeight: FontWeight.w600,
+                ),
                 textAlign: TextAlign.end,
               ),
             ),
@@ -166,6 +193,8 @@ class LapRow extends StatelessWidget {
       return context.colors.onSurfaceVariant;
     }
 
-    return delta.isNegative ? context.liveColors.faster : context.liveColors.slower;
+    return delta.isNegative
+        ? context.liveColors.faster
+        : context.liveColors.slower;
   }
 }

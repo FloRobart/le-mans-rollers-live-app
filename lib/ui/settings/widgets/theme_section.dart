@@ -35,7 +35,8 @@ class ThemeSection extends ConsumerWidget {
           ),
         ],
         selected: {selectedThemeMode},
-        onSelectionChanged: (selection) => ref.read(themeControllerProvider.notifier).setMode(selection.first),
+        onSelectionChanged: (selection) =>
+            ref.read(themeControllerProvider.notifier).setMode(selection.first),
       ),
     );
   }

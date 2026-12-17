@@ -20,7 +20,10 @@ Duration? meanDuration(List<Duration> durations) {
     return null;
   }
 
-  final total = durations.fold(Duration.zero, (sum, duration) => sum + duration);
+  final total = durations.fold(
+    Duration.zero,
+    (sum, duration) => sum + duration,
+  );
 
   return total ~/ durations.length;
 }

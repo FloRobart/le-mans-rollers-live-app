@@ -59,7 +59,11 @@ class LiveLapCard extends StatelessWidget {
 /// Nothing is displayed while no lap is in progress: before the start, after the finish,
 /// or while the timing of the team is unknown.
 class CurrentLapTitle extends ConsumerWidget {
-  const CurrentLapTitle({super.key, required this.team, this.bottomSpacing = 0});
+  const CurrentLapTitle({
+    super.key,
+    required this.team,
+    this.bottomSpacing = 0,
+  });
 
   final Team team;
 
@@ -73,7 +77,8 @@ class CurrentLapTitle extends ConsumerWidget {
 
     return LiveClockBuilder(
       builder: (context, now) {
-        final isLapInProgress = liveTiming.currentLapElapsed(team, race, now) != null;
+        final isLapInProgress =
+            liveTiming.currentLapElapsed(team, race, now) != null;
         if (!isLapInProgress) {
           return const SizedBox.shrink();
         }
@@ -81,8 +86,12 @@ class CurrentLapTitle extends ConsumerWidget {
         return Padding(
           padding: EdgeInsets.only(bottom: bottomSpacing),
           child: Text(
-            '${context.l10n.currentLap} · ${context.l10n.lapNumber(team.lapsCount + 1)}'.toUpperCase(),
-            style: context.textStyles.labelLarge?.copyWith(color: context.colors.onSurfaceVariant, letterSpacing: 0.6),
+            '${context.l10n.currentLap} · ${context.l10n.lapNumber(team.lapsCount + 1)}'
+                .toUpperCase(),
+            style: context.textStyles.labelLarge?.copyWith(
+              color: context.colors.onSurfaceVariant,
+              letterSpacing: 0.6,
+            ),
           ),
         );
       },

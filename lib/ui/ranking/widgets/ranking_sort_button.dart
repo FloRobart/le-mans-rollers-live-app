@@ -24,7 +24,9 @@ class RankingSortButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedSort = ref.watch(rankingFiltersProvider.select((filters) => filters.sort));
+    final selectedSort = ref.watch(
+      rankingFiltersProvider.select((filters) => filters.sort),
+    );
 
     return PopupMenuButton<RankingSort>(
       icon: const Icon(Icons.sort_rounded),

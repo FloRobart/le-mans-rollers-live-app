@@ -18,8 +18,13 @@ import 'package:go_router/go_router.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   /* Lets the router check its redirection again when the user signs in, without being rebuilt:
      a new router would lose the screens currently open */
-  final authStatusListenable = ValueNotifier<AuthStatus>(ref.read(authNotifierProvider));
-  ref.listen(authNotifierProvider, (_, authStatus) => authStatusListenable.value = authStatus);
+  final authStatusListenable = ValueNotifier<AuthStatus>(
+    ref.read(authNotifierProvider),
+  );
+  ref.listen(
+    authNotifierProvider,
+    (_, authStatus) => authStatusListenable.value = authStatus,
+  );
   ref.onDispose(authStatusListenable.dispose);
 
   final router = GoRouter(
@@ -30,7 +35,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     onException: (context, state, router) => router.go(AppRoutes.ranking),
 
     redirect: (context, state) {
-      final isAuthenticated = authStatusListenable.value == AuthStatus.authenticated;
+      final isAuthenticated =
+          authStatusListenable.value == AuthStatus.authenticated;
       final isSigningIn = state.matchedLocation.startsWith(AppRoutes.login);
 
       /* A signed in user has nothing to do on the sign-in screens */
@@ -39,21 +45,31 @@ final routerProvider = Provider<GoRouter>((ref) {
 
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => AppShell(navigationShell: navigationShell),
+        builder: (context, state, navigationShell) =>
+            AppShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.ranking, builder: (context, state) => const RankingScreen()),
+              GoRoute(
+                path: AppRoutes.ranking,
+                builder: (context, state) => const RankingScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.favorites, builder: (context, state) => const FavoritesScreen()),
+              GoRoute(
+                path: AppRoutes.favorites,
+                builder: (context, state) => const FavoritesScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: AppRoutes.settings, builder: (context, state) => const SettingsScreen()),
+              GoRoute(
+                path: AppRoutes.settings,
+                builder: (context, state) => const SettingsScreen(),
+              ),
             ],
           ),
         ],
@@ -62,11 +78,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       /* The screens below are outside of the tabs: they are displayed full screen above them */
       GoRoute(
         path: AppRoutes.teamPath,
-        builder: (context, state) => TeamDetailScreen(dossard: state.pathParameters[AppRoutes.dossardParameter]!),
+        builder: (context, state) => TeamDetailScreen(
+          dossard: state.pathParameters[AppRoutes.dossardParameter]!,
+        ),
         routes: [
           GoRoute(
             path: AppRoutes.coachPath,
-            builder: (context, state) => CoachScreen(dossard: state.pathParameters[AppRoutes.dossardParameter]!),
+            builder: (context, state) => CoachScreen(
+              dossard: state.pathParameters[AppRoutes.dossardParameter]!,
+            ),
           ),
         ],
       ),
@@ -74,7 +94,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.login,
         builder: (context, state) => const LoginScreen(),
         routes: [
-          GoRoute(path: AppRoutes.codeEntryPath, builder: (context, state) => const CodeEntryScreen()),
+          GoRoute(
+            path: AppRoutes.codeEntryPath,
+            builder: (context, state) => const CodeEntryScreen(),
+          ),
         ],
       ),
     ],

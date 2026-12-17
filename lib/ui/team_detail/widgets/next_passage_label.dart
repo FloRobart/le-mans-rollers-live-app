@@ -29,12 +29,16 @@ class NextPassageLabel extends ConsumerWidget {
     final liveTiming = ref.watch(liveTimingUseCaseProvider);
 
     final lapStartedAt = liveTiming.lapStartOf(team, race);
-    final nextPassageAt = ref.watch(teamDetailUseCaseProvider).estimateNextPassage(lapStartedAt, statistics);
+    final nextPassageAt = ref
+        .watch(teamDetailUseCaseProvider)
+        .estimateNextPassage(lapStartedAt, statistics);
     if (nextPassageAt == null) {
       return const SizedBox.shrink();
     }
 
-    final baseStyle = (style ?? context.textStyles.bodyMedium)?.copyWith(fontFeatures: AppTheme.tabularFigures);
+    final baseStyle = (style ?? context.textStyles.bodyMedium)?.copyWith(
+      fontFeatures: AppTheme.tabularFigures,
+    );
 
     return LiveClockBuilder(
       builder: (context, now) {
@@ -46,14 +50,20 @@ class NextPassageLabel extends ConsumerWidget {
         final remaining = nextPassageAt.difference(now);
         final countdown = formatStopwatch(remaining.abs());
         final isLate = remaining.isNegative;
-        final estimate = isLate ? context.l10n.nextPassageLate(countdown) : context.l10n.nextPassageIn(countdown);
+        final estimate = isLate
+            ? context.l10n.nextPassageLate(countdown)
+            : context.l10n.nextPassageIn(countdown);
 
         return DurationTooltip(
           duration: remaining.abs(),
           withMilliseconds: false,
           child: Text(
             '${context.l10n.nextPassage} $estimate',
-            style: baseStyle?.copyWith(color: isLate ? context.liveColors.slower : context.colors.onSurfaceVariant),
+            style: baseStyle?.copyWith(
+              color: isLate
+                  ? context.liveColors.slower
+                  : context.colors.onSurfaceVariant,
+            ),
           ),
         );
       },

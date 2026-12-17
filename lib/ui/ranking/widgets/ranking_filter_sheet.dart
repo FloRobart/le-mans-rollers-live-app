@@ -20,20 +20,34 @@ class RankingFilterSheet extends ConsumerWidget {
     final nationalityCodes = ref.watch(availableNationalityCodesProvider);
 
     /* The favorites follow the teams of the live edition: they mean nothing in the results of a past one */
-    final isLiveEditionDisplayed = ref.watch(selectedEditionProvider.select((pastEdition) => pastEdition == null));
+    final isLiveEditionDisplayed = ref.watch(
+      selectedEditionProvider.select((pastEdition) => pastEdition == null),
+    );
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          0,
+          20,
+          20 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
-                Expanded(child: Text(context.l10n.filtersTitle, style: context.textStyles.titleLarge)),
+                Expanded(
+                  child: Text(
+                    context.l10n.filtersTitle,
+                    style: context.textStyles.titleLarge,
+                  ),
+                ),
                 TextButton(
-                  onPressed: filters.activeFiltersCount == 0 ? null : filtersController.resetFilters,
+                  onPressed: filters.activeFiltersCount == 0
+                      ? null
+                      : filtersController.resetFilters,
                   child: Text(context.l10n.filtersReset),
                 ),
               ],
@@ -46,7 +60,10 @@ class RankingFilterSheet extends ConsumerWidget {
               onChanged: filtersController.setCategory,
               choices: [
                 for (final category in categories)
-                  DropdownMenuItem(value: category, child: Text(category, overflow: TextOverflow.ellipsis)),
+                  DropdownMenuItem(
+                    value: category,
+                    child: Text(category, overflow: TextOverflow.ellipsis),
+                  ),
               ],
             ),
             const SizedBox(height: 16),
@@ -113,7 +130,12 @@ class _FilterField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: context.textStyles.labelLarge?.copyWith(color: context.colors.onSurfaceVariant)),
+        Text(
+          label,
+          style: context.textStyles.labelLarge?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: 6),
 
         /* The key rebuilds the field when the filter is reset from outside of it */

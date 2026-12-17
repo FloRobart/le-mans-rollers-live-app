@@ -12,7 +12,9 @@ class CenteredContent extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AppTheme.maximumContentWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AppTheme.maximumContentWidth,
+        ),
         child: child,
       ),
     );

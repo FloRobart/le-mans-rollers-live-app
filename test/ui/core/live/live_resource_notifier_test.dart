@@ -27,7 +27,8 @@ class _ScriptedLiveData extends LiveResourceNotifier<List<int>> {
   }
 
   @override
-  bool isSameData(List<int>? receivedData, List<int> loadedData) => listEquals(receivedData, loadedData);
+  bool isSameData(List<int>? receivedData, List<int> loadedData) =>
+      listEquals(receivedData, loadedData);
 }
 
 /// Data that never changes once loaded, like the results of a past edition.
@@ -81,7 +82,9 @@ class _SourceFollowingData extends LiveResourceNotifier<int> {
   @override
   Future<int> load() async {
     final source = ref.read(_sourceProvider);
-    await Future<void>.delayed(source == 1 ? _firstSourceLoadDuration : _nextSourcesLoadDuration);
+    await Future<void>.delayed(
+      source == 1 ? _firstSourceLoadDuration : _nextSourcesLoadDuration,
+    );
 
     return source;
   }
@@ -97,14 +100,17 @@ void main() {
   group('LiveResourceNotifier', () {
     test('keeps the data already received when a refresh brings nothing new', () {
       fakeAsync((async) {
-        final liveDataProvider = NotifierProvider<_ScriptedLiveData, LiveResource<List<int>>>(
-          () => _ScriptedLiveData([
-            [1, 2],
-            [1, 2],
-            [1, 2, 3],
-          ]),
+        final liveDataProvider =
+            NotifierProvider<_ScriptedLiveData, LiveResource<List<int>>>(
+              () => _ScriptedLiveData([
+                [1, 2],
+                [1, 2],
+                [1, 2, 3],
+              ]),
+            );
+        final container = ProviderContainer(
+          overrides: [appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new)],
         );
-        final container = ProviderContainer(overrides: [appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new)]);
         final notifiedData = <List<int>?>[];
 
         container.listen(
@@ -125,13 +131,16 @@ void main() {
 
     test('loads once the data that never changes', () {
       fakeAsync((async) {
-        final fixedDataProvider = NotifierProvider<_ScriptedFixedData, LiveResource<List<int>>>(
-          () => _ScriptedFixedData([
-            [1, 2],
-            [1, 2, 3],
-          ]),
+        final fixedDataProvider =
+            NotifierProvider<_ScriptedFixedData, LiveResource<List<int>>>(
+              () => _ScriptedFixedData([
+                [1, 2],
+                [1, 2, 3],
+              ]),
+            );
+        final container = ProviderContainer(
+          overrides: [appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new)],
         );
-        final container = ProviderContainer(overrides: [appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new)]);
 
         container.listen(fixedDataProvider, (_, _) {});
         async.elapse(_refreshInterval * 3);
@@ -143,52 +152,68 @@ void main() {
       });
     });
 
-    test('retries the data that never changes until it is received, then never loads it again', () {
-      fakeAsync((async) {
-        final fixedDataProvider = NotifierProvider<_ScriptedFixedData, LiveResource<List<int>>>(
-          () => _ScriptedFixedData([
-            [1, 2],
-            [1, 2, 3],
-          ], failuresBeforeSuccess: 1),
-        );
-        final container = ProviderContainer(overrides: [appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new)]);
+    test(
+      'retries the data that never changes until it is received, then never loads it again',
+      () {
+        fakeAsync((async) {
+          final fixedDataProvider =
+              NotifierProvider<_ScriptedFixedData, LiveResource<List<int>>>(
+                () => _ScriptedFixedData([
+                  [1, 2],
+                  [1, 2, 3],
+                ], failuresBeforeSuccess: 1),
+              );
+          final container = ProviderContainer(
+            overrides: [
+              appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new),
+            ],
+          );
 
-        container.listen(fixedDataProvider, (_, _) {});
-        async.flushMicrotasks();
-        expect(container.read(fixedDataProvider).hasFailed, isTrue);
+          container.listen(fixedDataProvider, (_, _) {});
+          async.flushMicrotasks();
+          expect(container.read(fixedDataProvider).hasFailed, isTrue);
 
-        /* After a failure the next load is slowed down, never beyond one minute */
-        async.elapse(const Duration(minutes: 1));
-        expect(container.read(fixedDataProvider).data, [1, 2]);
+          /* After a failure the next load is slowed down, never beyond one minute */
+          async.elapse(const Duration(minutes: 1));
+          expect(container.read(fixedDataProvider).data, [1, 2]);
 
-        async.elapse(_refreshInterval * 3);
-        expect(container.read(fixedDataProvider.notifier)._loadsCount, 1);
+          async.elapse(_refreshInterval * 3);
+          expect(container.read(fixedDataProvider.notifier)._loadsCount, 1);
 
-        container.dispose();
-      });
-    });
+          container.dispose();
+        });
+      },
+    );
 
-    test('drops a load started before a rebuild, even when it ends after the load of the new data', () {
-      fakeAsync((async) {
-        final followingDataProvider = NotifierProvider<_SourceFollowingData, LiveResource<int>>(
-          _SourceFollowingData.new,
-        );
-        final container = ProviderContainer(overrides: [appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new)]);
+    test(
+      'drops a load started before a rebuild, even when it ends after the load of the new data',
+      () {
+        fakeAsync((async) {
+          final followingDataProvider =
+              NotifierProvider<_SourceFollowingData, LiveResource<int>>(
+                _SourceFollowingData.new,
+              );
+          final container = ProviderContainer(
+            overrides: [
+              appIsVisibleProvider.overrideWith(_AlwaysVisibleApp.new),
+            ],
+          );
 
-        container.listen(followingDataProvider, (_, _) {});
-        async.elapse(_nextSourcesLoadDuration);
-        container.read(_sourceProvider.notifier).change();
-        async.flushMicrotasks();
+          container.listen(followingDataProvider, (_, _) {});
+          async.elapse(_nextSourcesLoadDuration);
+          container.read(_sourceProvider.notifier).change();
+          async.flushMicrotasks();
 
-        /* The load of the new source ends first, then the load of the first source ends */
-        async.elapse(_nextSourcesLoadDuration);
-        expect(container.read(followingDataProvider).data, 2);
+          /* The load of the new source ends first, then the load of the first source ends */
+          async.elapse(_nextSourcesLoadDuration);
+          expect(container.read(followingDataProvider).data, 2);
 
-        async.elapse(_firstSourceLoadDuration);
-        expect(container.read(followingDataProvider).data, 2);
+          async.elapse(_firstSourceLoadDuration);
+          expect(container.read(followingDataProvider).data, 2);
 
-        container.dispose();
-      });
-    });
+          container.dispose();
+        });
+      },
+    );
   });
 }

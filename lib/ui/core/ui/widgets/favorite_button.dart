@@ -18,7 +18,9 @@ class FavoriteButton extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final errorMessage = context.l10n.favoriteSaveError;
 
-    final isSaved = await ref.read(favoritesControllerProvider.notifier).toggle(dossard);
+    final isSaved = await ref
+        .read(favoritesControllerProvider.notifier)
+        .toggle(dossard);
     if (!isSaved) {
       messenger.showSnackBar(SnackBar(content: Text(errorMessage)));
     }
@@ -26,20 +28,30 @@ class FavoriteButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isLiveEditionDisplayed = ref.watch(selectedEditionProvider.select((pastEdition) => pastEdition == null));
+    final isLiveEditionDisplayed = ref.watch(
+      selectedEditionProvider.select((pastEdition) => pastEdition == null),
+    );
     if (!isLiveEditionDisplayed) {
       return const SizedBox.shrink();
     }
 
     /* Selecting this single dossard avoids rebuilding every star of a list when one favorite changes */
-    final isFavorite = ref.watch(favoritesControllerProvider.select((favorites) => favorites.contains(dossard)));
+    final isFavorite = ref.watch(
+      favoritesControllerProvider.select(
+        (favorites) => favorites.contains(dossard),
+      ),
+    );
 
     return IconButton(
       onPressed: () => _toggle(context, ref),
       visualDensity: VisualDensity.compact,
-      tooltip: isFavorite ? context.l10n.removeFavorite : context.l10n.addFavorite,
+      tooltip: isFavorite
+          ? context.l10n.removeFavorite
+          : context.l10n.addFavorite,
       icon: Icon(isFavorite ? Icons.star_rounded : Icons.star_outline_rounded),
-      color: isFavorite ? context.liveColors.favorite : context.colors.onSurfaceVariant,
+      color: isFavorite
+          ? context.liveColors.favorite
+          : context.colors.onSurfaceVariant,
     );
   }
 }

@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the [FavoritesUseCase].
 final favoritesUseCaseProvider = Provider<FavoritesUseCase>((ref) {
-  return FavoritesUseCase(favoriteRepository: ref.read(favoriteRepositoryProvider));
+  return FavoritesUseCase(
+    favoriteRepository: ref.read(favoriteRepositoryProvider),
+  );
 });
 
 /// Use case for the favorite teams stored in the account of the signed in user.

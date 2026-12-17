@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the language chosen by the user, null to follow the language of the system.
-final localeControllerProvider = NotifierProvider<LocaleController, Locale?>(LocaleController.new);
+final localeControllerProvider = NotifierProvider<LocaleController, Locale?>(
+  LocaleController.new,
+);
 
 /// Names of the supported languages, each written in its own language so that anyone can find theirs.
 ///
@@ -22,8 +24,12 @@ const Map<String, String> languageNames = {
 class LocaleController extends Notifier<Locale?> {
   @override
   Locale? build() {
-    final storedLanguageCode = ref.read(sharedPreferencesProvider).getString(SharedPreferencesKeys.locale);
-    final isSupported = AppLocalizations.supportedLocales.any((locale) => locale.languageCode == storedLanguageCode);
+    final storedLanguageCode = ref
+        .read(sharedPreferencesProvider)
+        .getString(SharedPreferencesKeys.locale);
+    final isSupported = AppLocalizations.supportedLocales.any(
+      (locale) => locale.languageCode == storedLanguageCode,
+    );
 
     return isSupported ? Locale(storedLanguageCode!) : null;
   }
@@ -38,7 +44,10 @@ class LocaleController extends Notifier<Locale?> {
       return;
     }
 
-    await preferences.setString(SharedPreferencesKeys.locale, locale.languageCode);
+    await preferences.setString(
+      SharedPreferencesKeys.locale,
+      locale.languageCode,
+    );
   }
 }
 

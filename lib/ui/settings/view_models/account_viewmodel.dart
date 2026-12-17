@@ -13,7 +13,9 @@ final accountEmailProvider = Provider<String?>((ref) {
   /* Watching the authentication state recomputes the email when the user signs in or out */
   final authStatus = ref.watch(authNotifierProvider);
 
-  return authStatus == AuthStatus.authenticated ? ref.read(accountUseCaseProvider).getEmail() : null;
+  return authStatus == AuthStatus.authenticated
+      ? ref.read(accountUseCaseProvider).getEmail()
+      : null;
 });
 
 /// View model of the account section of the settings.
@@ -33,7 +35,9 @@ class AccountViewModel {
       await accountUseCase.logoutAll();
       return true;
     } catch (error) {
-      debugPrint('AccountViewModel: unable to sign out of every device: $error');
+      debugPrint(
+        'AccountViewModel: unable to sign out of every device: $error',
+      );
       return false;
     }
   }

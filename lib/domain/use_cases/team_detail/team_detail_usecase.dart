@@ -37,8 +37,13 @@ class TeamDetailUseCase {
   /*=========*/
   /// Computes the pace of a team from its laps, sorted from the first to the last one.
   LapStatistics computeLapStatistics(List<Lap> laps) {
-    final lapTimes = laps.map((lap) => lap.lapTime).whereType<Duration>().toList();
-    final recentLapTimes = lapTimes.length <= _recentLapsCount ? lapTimes : lapTimes.sublist(lapTimes.length - _recentLapsCount);
+    final lapTimes = laps
+        .map((lap) => lap.lapTime)
+        .whereType<Duration>()
+        .toList();
+    final recentLapTimes = lapTimes.length <= _recentLapsCount
+        ? lapTimes
+        : lapTimes.sublist(lapTimes.length - _recentLapsCount);
 
     return LapStatistics(
       averageLapTime: meanDuration(_withoutBreaks(lapTimes)),
@@ -52,7 +57,10 @@ class TeamDetailUseCase {
   /// Estimates when a team will next cross the line, null when its pace is unknown.
   ///
   /// [lapStartedAt] is the moment the lap in progress started.
-  DateTime? estimateNextPassage(DateTime? lapStartedAt, LapStatistics statistics) {
+  DateTime? estimateNextPassage(
+    DateTime? lapStartedAt,
+    LapStatistics statistics,
+  ) {
     final expectedLapTime = statistics.expectedLapTime;
     if (lapStartedAt == null || expectedLapTime == null) {
       return null;
@@ -63,10 +71,21 @@ class TeamDetailUseCase {
 
   /// Finds the neighbors of a team among [teams], the teams of the whole event.
   TeamGaps computeGaps(Team team, List<Team> teams) {
-    final rankedTeams = teams.where((candidate) => candidate.race == team.race && candidate.generalRank != null).toList()
-      ..sort((first, second) => first.generalRank!.compareTo(second.generalRank!));
+    final rankedTeams =
+        teams
+            .where(
+              (candidate) =>
+                  candidate.race == team.race && candidate.generalRank != null,
+            )
+            .toList()
+          ..sort(
+            (first, second) =>
+                first.generalRank!.compareTo(second.generalRank!),
+          );
 
-    final teamIndex = rankedTeams.indexWhere((candidate) => candidate.dossard == team.dossard);
+    final teamIndex = rankedTeams.indexWhere(
+      (candidate) => candidate.dossard == team.dossard,
+    );
     if (teamIndex == -1) {
       return const TeamGaps(ahead: null, behind: null);
     }
@@ -74,8 +93,12 @@ class TeamDetailUseCase {
     final hasTeamBehind = teamIndex < rankedTeams.length - 1;
 
     return TeamGaps(
-      ahead: teamIndex > 0 ? _computeGap(team, rankedTeams[teamIndex - 1]) : null,
-      behind: hasTeamBehind ? _computeGap(team, rankedTeams[teamIndex + 1]) : null,
+      ahead: teamIndex > 0
+          ? _computeGap(team, rankedTeams[teamIndex - 1])
+          : null,
+      behind: hasTeamBehind
+          ? _computeGap(team, rankedTeams[teamIndex + 1])
+          : null,
     );
   }
 
@@ -88,7 +111,9 @@ class TeamDetailUseCase {
       return lapTimes;
     }
 
-    return lapTimes.where((lapTime) => lapTime <= usualLapTime * _breakLapFactor).toList();
+    return lapTimes
+        .where((lapTime) => lapTime <= usualLapTime * _breakLapFactor)
+        .toList();
   }
 
   Duration? _computeLastLapDelta(List<Lap> laps) {
@@ -109,12 +134,15 @@ class TeamDetailUseCase {
     final lapsDifference = (team.lapsCount - neighbor.lapsCount).abs();
     final teamPassage = team.lastPassageAt;
     final neighborPassage = neighbor.lastPassageAt;
-    final canCompareTimes = lapsDifference == 0 && teamPassage != null && neighborPassage != null;
+    final canCompareTimes =
+        lapsDifference == 0 && teamPassage != null && neighborPassage != null;
 
     return TeamGap(
       neighbor: neighbor,
       lapsDifference: lapsDifference,
-      timeDifference: canCompareTimes ? teamPassage.difference(neighborPassage).abs() : null,
+      timeDifference: canCompareTimes
+          ? teamPassage.difference(neighborPassage).abs()
+          : null,
     );
   }
 }

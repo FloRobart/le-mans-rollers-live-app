@@ -17,25 +17,41 @@ class RankingScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isLoaded = ref.watch(rankingControllerProvider.select((ranking) => ranking.isLoaded));
-    final isLoading = ref.watch(rankingControllerProvider.select((ranking) => ranking.isLoading));
+    final isLoaded = ref.watch(
+      rankingControllerProvider.select((ranking) => ranking.isLoaded),
+    );
+    final isLoading = ref.watch(
+      rankingControllerProvider.select((ranking) => ranking.isLoading),
+    );
 
     return Scaffold(
       appBar: AppBar(
         title: const AppTitle(),
-        actions: const [EditionSelector(), RankingSortButton(), SizedBox(width: 4)],
+        actions: const [
+          EditionSelector(),
+          RankingSortButton(),
+          SizedBox(width: 4),
+        ],
       ),
-      body: CenteredContent(child: _buildBody(ref, isLoaded: isLoaded, isLoading: isLoading)),
+      body: CenteredContent(
+        child: _buildBody(ref, isLoaded: isLoaded, isLoading: isLoading),
+      ),
     );
   }
 
-  Widget _buildBody(WidgetRef ref, {required bool isLoaded, required bool isLoading}) {
+  Widget _buildBody(
+    WidgetRef ref, {
+    required bool isLoaded,
+    required bool isLoading,
+  }) {
     if (isLoading) {
       return const LoadingView();
     }
 
     if (!isLoaded) {
-      return LoadingErrorView(onRetry: () => ref.read(rankingControllerProvider.notifier).refresh());
+      return LoadingErrorView(
+        onRetry: () => ref.read(rankingControllerProvider.notifier).refresh(),
+      );
     }
 
     return const Column(

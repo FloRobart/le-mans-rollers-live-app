@@ -9,10 +9,19 @@ import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/live_lap_card.da
 
 import '../../../domain/team_fixtures.dart';
 
-final _race = Race(id: '24H', startAt: raceStart, duration: const Duration(hours: 24), teamsCount: 1);
+final _race = Race(
+  id: '24H',
+  startAt: raceStart,
+  duration: const Duration(hours: 24),
+  teamsCount: 1,
+);
 
 /// A team that completed its 23rd lap five minutes before the finish.
-final _team = buildTeam(race: '24H', lapsCount: 23, lastPassageAt: raceStart.add(const Duration(hours: 23, minutes: 55)));
+final _team = buildTeam(
+  race: '24H',
+  lapsCount: 23,
+  lastPassageAt: raceStart.add(const Duration(hours: 23, minutes: 55)),
+);
 
 /// Displays the title of the lap in progress of the team, at the moment [now].
 Future<void> _pumpCurrentLapTitle(WidgetTester tester, DateTime now) async {
@@ -20,7 +29,9 @@ Future<void> _pumpCurrentLapTitle(WidgetTester tester, DateTime now) async {
     ProviderScope(
       overrides: [
         raceProvider(_race.id).overrideWithValue(_race),
-        liveClockProvider.overrideWithValue(LiveClock(readDeviceTime: () => now)),
+        liveClockProvider.overrideWithValue(
+          LiveClock(readDeviceTime: () => now),
+        ),
       ],
       child: MaterialApp(
         locale: const Locale('fr'),
@@ -34,14 +45,25 @@ Future<void> _pumpCurrentLapTitle(WidgetTester tester, DateTime now) async {
 
 void main() {
   group('CurrentLapTitle', () {
-    testWidgets('titles the lap in progress with its number while the race is running', (tester) async {
-      await _pumpCurrentLapTitle(tester, raceStart.add(const Duration(hours: 23, minutes: 58)));
+    testWidgets(
+      'titles the lap in progress with its number while the race is running',
+      (tester) async {
+        await _pumpCurrentLapTitle(
+          tester,
+          raceStart.add(const Duration(hours: 23, minutes: 58)),
+        );
 
-      expect(find.text('TOUR EN COURS · TOUR 24'), findsOneWidget);
-    });
+        expect(find.text('TOUR EN COURS · TOUR 24'), findsOneWidget);
+      },
+    );
 
-    testWidgets('shows no lap in progress once the race is finished', (tester) async {
-      await _pumpCurrentLapTitle(tester, raceStart.add(const Duration(hours: 24, minutes: 1)));
+    testWidgets('shows no lap in progress once the race is finished', (
+      tester,
+    ) async {
+      await _pumpCurrentLapTitle(
+        tester,
+        raceStart.add(const Duration(hours: 24, minutes: 1)),
+      );
 
       expect(find.textContaining('TOUR EN COURS'), findsNothing);
     });

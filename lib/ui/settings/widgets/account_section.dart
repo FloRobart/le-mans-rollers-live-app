@@ -28,7 +28,9 @@ class AccountSection extends ConsumerWidget {
     return SettingsSection(
       icon: Icons.person_outline_rounded,
       title: context.l10n.settingsAccount,
-      child: email == null ? _buildSignedOut(context) : _buildSignedIn(context, ref, email),
+      child: email == null
+          ? _buildSignedOut(context)
+          : _buildSignedIn(context, ref, email),
     );
   }
 
@@ -38,7 +40,9 @@ class AccountSection extends ConsumerWidget {
       children: [
         Text(
           context.l10n.accountSignedOutHint,
-          style: context.textStyles.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+          style: context.textStyles.bodyMedium?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: 12),
         FilledButton.icon(
@@ -54,7 +58,10 @@ class AccountSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(context.l10n.accountSignedInAs(email), style: context.textStyles.bodyMedium),
+        Text(
+          context.l10n.accountSignedInAs(email),
+          style: context.textStyles.bodyMedium,
+        ),
         const SizedBox(height: 12),
         OutlinedButton.icon(
           onPressed: ref.read(accountViewModelProvider).logout,

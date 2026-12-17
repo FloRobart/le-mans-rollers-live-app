@@ -21,8 +21,12 @@ extension TeamDtoMapper on TeamDto {
       averageSpeedKmh: averageSpeedKmh,
       totalTime: Duration(milliseconds: totalTimeMs),
       lastPassageAt: lastPassage == null ? null : DateTime.parse(lastPassage),
-      lastLapTime: lastLapTime == null ? null : Duration(milliseconds: lastLapTime),
-      bestLapTime: bestLapTime == null ? null : Duration(milliseconds: bestLapTime),
+      lastLapTime: lastLapTime == null
+          ? null
+          : Duration(milliseconds: lastLapTime),
+      bestLapTime: bestLapTime == null
+          ? null
+          : Duration(milliseconds: bestLapTime),
     );
   }
 }

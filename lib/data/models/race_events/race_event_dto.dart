@@ -13,7 +13,8 @@ abstract class RaceDto with _$RaceDto {
     required int teamsCount,
   }) = _RaceDto;
 
-  factory RaceDto.fromJson(Map<String, dynamic> json) => _$RaceDtoFromJson(json);
+  factory RaceDto.fromJson(Map<String, dynamic> json) =>
+      _$RaceDtoFromJson(json);
 }
 
 /// The event as sent by the API.
@@ -31,5 +32,6 @@ abstract class RaceEventDto with _$RaceEventDto {
     required List<RaceDto> races,
   }) = _RaceEventDto;
 
-  factory RaceEventDto.fromJson(Map<String, dynamic> json) => _$RaceEventDtoFromJson(json);
+  factory RaceEventDto.fromJson(Map<String, dynamic> json) =>
+      _$RaceEventDtoFromJson(json);
 }

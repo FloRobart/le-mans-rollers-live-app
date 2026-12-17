@@ -39,6 +39,9 @@ class DurationTooltip extends StatelessWidget {
     );
     final meaning = this.meaning;
 
-    return Tooltip(message: meaning == null ? durationInFull : '$meaning\n$durationInFull', child: child);
+    return Tooltip(
+      message: meaning == null ? durationInFull : '$meaning\n$durationInFull',
+      child: child,
+    );
   }
 }

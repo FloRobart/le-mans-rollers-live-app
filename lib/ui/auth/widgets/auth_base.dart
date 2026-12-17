@@ -22,9 +22,7 @@ class AuthBase extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: BackButton(onPressed: () => _goBack(context)),
-      ),
+      appBar: AppBar(leading: BackButton(onPressed: () => _goBack(context))),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -38,13 +36,19 @@ class AuthBase extends StatelessWidget {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        child: Image.asset(Assets.logo192, width: 72, height: 72),
+                        child: Image.asset(
+                          Assets.logo192,
+                          width: 72,
+                          height: 72,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       Text(
                         context.l10n.loginWelcome(AppConfig.appName),
                         textAlign: TextAlign.center,
-                        style: context.textStyles.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                        style: context.textStyles.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       body,

@@ -4,9 +4,8 @@ import 'package:le_mans_rollers_live_app/domain/use_cases/favorites/favorites_us
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the dossards of the favorite teams of the user.
-final favoritesControllerProvider = NotifierProvider<FavoritesController, Set<String>>(
-  FavoritesController.new,
-);
+final favoritesControllerProvider =
+    NotifierProvider<FavoritesController, Set<String>>(FavoritesController.new);
 
 /// Holds the favorite teams of the user.
 ///
@@ -32,7 +31,9 @@ class FavoritesController extends Notifier<Set<String>> {
     final previousFavorites = state;
     final wasFavorite = previousFavorites.contains(dossard);
 
-    state = wasFavorite ? previousFavorites.difference({dossard}) : {...previousFavorites, dossard};
+    state = wasFavorite
+        ? previousFavorites.difference({dossard})
+        : {...previousFavorites, dossard};
 
     if (!ref.read(authNotifierProvider.notifier).isAuthenticated) {
       return true;
@@ -40,7 +41,9 @@ class FavoritesController extends Notifier<Set<String>> {
 
     try {
       final useCase = ref.read(favoritesUseCaseProvider);
-      await (wasFavorite ? useCase.removeFavorite(dossard) : useCase.addFavorite(dossard));
+      await (wasFavorite
+          ? useCase.removeFavorite(dossard)
+          : useCase.addFavorite(dossard));
 
       return true;
     } catch (error) {
@@ -54,12 +57,16 @@ class FavoritesController extends Notifier<Set<String>> {
   /// Merges the favorites of the account with the ones chosen before signing in.
   Future<void> _synchronizeWithAccount() async {
     try {
-      final mergedFavorites = await ref.read(favoritesUseCaseProvider).mergeFavorites(state);
+      final mergedFavorites = await ref
+          .read(favoritesUseCaseProvider)
+          .mergeFavorites(state);
 
       /* Favorites toggled while the account was being read are kept */
       state = {...mergedFavorites, ...state};
     } catch (error) {
-      debugPrint('FavoritesController: unable to read the favorites of the account: $error');
+      debugPrint(
+        'FavoritesController: unable to read the favorites of the account: $error',
+      );
     }
   }
 }

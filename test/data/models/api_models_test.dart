@@ -31,15 +31,28 @@ void main() {
     test('reads a page of the ranking', () {
       final page = TeamsPageDto.fromJson({
         'data': [_teamJson],
-        'pagination': {'page': 1, 'limit': 1000, 'totalItems': 1, 'totalPages': 1, 'hasNextPage': false, 'hasPreviousPage': false},
+        'pagination': {
+          'page': 1,
+          'limit': 1000,
+          'totalItems': 1,
+          'totalPages': 1,
+          'hasNextPage': false,
+          'hasPreviousPage': false,
+        },
       });
       final team = page.data.single.toDomain();
 
       expect(page.pagination.hasNextPage, isFalse);
       expect(team.teamName, 'GROL VANNES');
-      expect(team.totalTime, const Duration(hours: 14, minutes: 2, seconds: 42));
+      expect(
+        team.totalTime,
+        const Duration(hours: 14, minutes: 2, seconds: 42),
+      );
       expect(team.lastPassageAt, DateTime.utc(2026, 6, 28, 10, 2, 45, 230));
-      expect(team.bestLapTime, const Duration(minutes: 5, seconds: 42, milliseconds: 470));
+      expect(
+        team.bestLapTime,
+        const Duration(minutes: 5, seconds: 42, milliseconds: 470),
+      );
     });
 
     test('reads a team that is not ranked and never completed a lap', () {
@@ -70,13 +83,24 @@ void main() {
       final teamDetail = TeamDetailDto.fromJson({
         ..._teamJson,
         'laps': [
-          {'lapNumber': 1, 'passageAt': '2026-06-27T20:06:49.370Z', 'lapTimeMs': null},
-          {'lapNumber': 2, 'passageAt': '2026-06-27T20:13:36.070Z', 'lapTimeMs': 406700},
+          {
+            'lapNumber': 1,
+            'passageAt': '2026-06-27T20:06:49.370Z',
+            'lapTimeMs': null,
+          },
+          {
+            'lapNumber': 2,
+            'passageAt': '2026-06-27T20:13:36.070Z',
+            'lapTimeMs': 406700,
+          },
         ],
       }).toDomain();
 
       expect(teamDetail.team.dossard, '70');
-      expect(teamDetail.laps.map((lap) => lap.lapTime), [null, const Duration(milliseconds: 406700)]);
+      expect(teamDetail.laps.map((lap) => lap.lapTime), [
+        null,
+        const Duration(milliseconds: 406700),
+      ]);
     });
   });
 
@@ -92,7 +116,12 @@ void main() {
         'refreshIntervalSeconds': 10,
         'lapLengthKm': 4.185,
         'races': [
-          {'id': '14H', 'startAt': '2026-06-27T20:00:02.830Z', 'durationMs': 50400000, 'teamsCount': 434},
+          {
+            'id': '14H',
+            'startAt': '2026-06-27T20:00:02.830Z',
+            'durationMs': 50400000,
+            'teamsCount': 434,
+          },
           {'id': 'Relay', 'startAt': null, 'durationMs': null, 'teamsCount': 3},
         ],
       }).toDomain(receivedAround: DateTime.utc(2026, 6, 27, 21));
@@ -103,7 +132,10 @@ void main() {
       /* The server is 5 seconds ahead of the device */
       expect(raceEvent.clockOffset, const Duration(seconds: 5));
       expect(raceEvent.refreshInterval, const Duration(seconds: 10));
-      expect(raceEvent.findRace('14H')?.endAt, DateTime.utc(2026, 6, 28, 10, 0, 2, 830));
+      expect(
+        raceEvent.findRace('14H')?.endAt,
+        DateTime.utc(2026, 6, 28, 10, 0, 2, 830),
+      );
       expect(raceEvent.findRace('Relay')?.endAt, isNull);
       expect(raceEvent.findRace('6H'), isNull);
     });

@@ -6,13 +6,18 @@ import 'package:le_mans_rollers_live_app/ui/core/live/live_resource.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the displayed edition of the event, kept up to date.
-final raceEventControllerProvider = NotifierProvider<RaceEventController, LiveResource<RaceEvent>>(
-  RaceEventController.new,
-);
+final raceEventControllerProvider =
+    NotifierProvider<RaceEventController, LiveResource<RaceEvent>>(
+      RaceEventController.new,
+    );
 
 /// Provides a race of the event from its identifier, null while the event is unknown or has no such race.
 final raceProvider = Provider.family<Race?, String>((ref, raceId) {
-  return ref.watch(raceEventControllerProvider.select((raceEvent) => raceEvent.data?.findRace(raceId)));
+  return ref.watch(
+    raceEventControllerProvider.select(
+      (raceEvent) => raceEvent.data?.findRace(raceId),
+    ),
+  );
 });
 
 /// The event changes rarely, but reading it regularly keeps the clock of the device in sync

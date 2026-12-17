@@ -43,7 +43,8 @@ class RankingUseCase {
     final selectedTeams = teams.where((team) {
       return (raceId == null || team.race == raceId) &&
           (filters.category == null || team.category == filters.category) &&
-          (filters.nationalityCode == null || team.nationalityCode == filters.nationalityCode) &&
+          (filters.nationalityCode == null ||
+              team.nationalityCode == filters.nationalityCode) &&
           (!filters.favoritesOnly || favoriteDossards.contains(team.dossard)) &&
           (query.isEmpty || _matchesQuery(team, query));
     }).toList();
@@ -53,14 +54,20 @@ class RankingUseCase {
 
   /// Lists the categories of the race [raceId], in alphabetical order.
   List<String> listCategories(List<Team> teams, String? raceId) {
-    final categories = _teamsOfRace(teams, raceId).map((team) => team.category).toSet();
+    final categories = _teamsOfRace(
+      teams,
+      raceId,
+    ).map((team) => team.category).toSet();
 
     return categories.toList()..sort();
   }
 
   /// Lists the country codes of the teams of the race [raceId], in alphabetical order.
   List<String> listNationalityCodes(List<Team> teams, String? raceId) {
-    final nationalityCodes = _teamsOfRace(teams, raceId).map((team) => team.nationalityCode).whereType<String>().toSet();
+    final nationalityCodes = _teamsOfRace(
+      teams,
+      raceId,
+    ).map((team) => team.nationalityCode).whereType<String>().toSet();
 
     return nationalityCodes.toList()..sort();
   }
@@ -75,26 +82,32 @@ class RankingUseCase {
   /// Tells whether a team matches the text typed by the user: the beginning of its dossard,
   /// a part of its name, a part of its category or its country code.
   bool _matchesQuery(Team team, String query) {
-    final matchesDossardOrName = normalizeText(team.dossard).startsWith(query) || normalizeText(team.teamName).contains(query);
+    final matchesDossardOrName =
+        normalizeText(team.dossard).startsWith(query) ||
+        normalizeText(team.teamName).contains(query);
 
     /* Digits alone are a dossard being typed: matching the categories ("12h ...") would bury it under a whole race */
     if (matchesDossardOrName || _digitsOnlyPattern.hasMatch(query)) {
       return matchesDossardOrName;
     }
 
-    return normalizeText(team.category).contains(query) || normalizeText(team.nationalityCode ?? '') == query;
+    return normalizeText(team.category).contains(query) ||
+        normalizeText(team.nationalityCode ?? '') == query;
   }
 
   Comparator<Team> _comparatorOf(RankingSort sort) {
     switch (sort) {
       case RankingSort.rank:
-        return (first, second) => _compareNullsLast(first.generalRank, second.generalRank);
+        return (first, second) =>
+            _compareNullsLast(first.generalRank, second.generalRank);
       case RankingSort.dossard:
         return _compareDossards;
       case RankingSort.bestLap:
-        return (first, second) => _compareNullsLast(first.bestLapTime, second.bestLapTime);
+        return (first, second) =>
+            _compareNullsLast(first.bestLapTime, second.bestLapTime);
       case RankingSort.lastLap:
-        return (first, second) => _compareNullsLast(first.lastLapTime, second.lastLapTime);
+        return (first, second) =>
+            _compareNullsLast(first.lastLapTime, second.lastLapTime);
     }
   }
 

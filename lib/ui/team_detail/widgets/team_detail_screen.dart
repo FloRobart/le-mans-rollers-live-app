@@ -32,7 +32,11 @@ class TeamDetailScreen extends ConsumerWidget {
        the whole screen, chart included, at every refresh that brings no new lap */
     final displayedState = ref.watch(
       teamDetailControllerProvider(dossard).select(
-        (resource) => (teamDetail: resource.data, isLoading: resource.isLoading, isLoaded: resource.isLoaded),
+        (resource) => (
+          teamDetail: resource.data,
+          isLoading: resource.isLoading,
+          isLoaded: resource.isLoaded,
+        ),
       ),
     );
 
@@ -40,7 +44,10 @@ class TeamDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         leading: BackButton(onPressed: () => _goBack(context)),
         title: Text('#$dossard'),
-        actions: [FavoriteButton(dossard: dossard), const SizedBox(width: 4)],
+        actions: [
+          FavoriteButton(dossard: dossard),
+          const SizedBox(width: 4),
+        ],
       ),
       body: CenteredContent(
         child: _buildBody(
@@ -54,13 +61,22 @@ class TeamDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildBody(BuildContext context, WidgetRef ref, TeamDetail? teamDetail, bool isLoading, bool isLoaded) {
+  Widget _buildBody(
+    BuildContext context,
+    WidgetRef ref,
+    TeamDetail? teamDetail,
+    bool isLoading,
+    bool isLoaded,
+  ) {
     if (isLoading) {
       return const LoadingView();
     }
 
     if (!isLoaded) {
-      return LoadingErrorView(onRetry: () => ref.read(teamDetailControllerProvider(dossard).notifier).refresh());
+      return LoadingErrorView(
+        onRetry: () =>
+            ref.read(teamDetailControllerProvider(dossard).notifier).refresh(),
+      );
     }
 
     if (teamDetail == null) {

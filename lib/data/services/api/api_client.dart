@@ -57,7 +57,10 @@ class ApiClient {
   }
 
   /// A GET request has no body. The other methods always send a JSON object, even an empty one.
-  Map<String, dynamic>? _encodeBody(HttpMethod method, Map<String, dynamic>? body) {
+  Map<String, dynamic>? _encodeBody(
+    HttpMethod method,
+    Map<String, dynamic>? body,
+  ) {
     if (method == HttpMethod.get) {
       return null;
     }

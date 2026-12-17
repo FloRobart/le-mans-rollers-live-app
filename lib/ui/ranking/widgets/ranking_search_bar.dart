@@ -18,7 +18,9 @@ class _RankingSearchBarState extends ConsumerState<RankingSearchBar> {
   @override
   void initState() {
     super.initState();
-    _searchController = TextEditingController(text: ref.read(rankingFiltersProvider).query);
+    _searchController = TextEditingController(
+      text: ref.read(rankingFiltersProvider).query,
+    );
   }
 
   @override
@@ -42,8 +44,12 @@ class _RankingSearchBarState extends ConsumerState<RankingSearchBar> {
 
   @override
   Widget build(BuildContext context) {
-    final hasQuery = ref.watch(rankingFiltersProvider.select((filters) => filters.query.isNotEmpty));
-    final activeFiltersCount = ref.watch(rankingFiltersProvider.select((filters) => filters.activeFiltersCount));
+    final hasQuery = ref.watch(
+      rankingFiltersProvider.select((filters) => filters.query.isNotEmpty),
+    );
+    final activeFiltersCount = ref.watch(
+      rankingFiltersProvider.select((filters) => filters.activeFiltersCount),
+    );
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 8, 8),

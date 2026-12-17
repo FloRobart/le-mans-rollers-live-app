@@ -31,7 +31,8 @@ class FavoritesScreen extends ConsumerWidget {
       return _LiveEditionOnlyView(pastYear: pastEdition.year);
     }
 
-    final isSignedOut = ref.watch(authNotifierProvider) == AuthStatus.unauthenticated;
+    final isSignedOut =
+        ref.watch(authNotifierProvider) == AuthStatus.unauthenticated;
 
     return Column(
       children: [
@@ -59,7 +60,8 @@ class _LiveEditionOnlyView extends ConsumerWidget {
       title: context.l10n.favoritesLiveEditionOnlyTitle,
       hint: context.l10n.favoritesLiveEditionOnlyHint('$pastYear'),
       action: FilledButton(
-        onPressed: () => ref.read(selectedEditionProvider.notifier).selectLiveEdition(),
+        onPressed: () =>
+            ref.read(selectedEditionProvider.notifier).selectLiveEdition(),
         child: Text(context.l10n.showLiveEdition),
       ),
     );
@@ -71,7 +73,9 @@ class _FavoriteTeams extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isRankingLoading = ref.watch(rankingControllerProvider.select((ranking) => ranking.isLoading));
+    final isRankingLoading = ref.watch(
+      rankingControllerProvider.select((ranking) => ranking.isLoading),
+    );
     if (isRankingLoading) {
       return const LoadingView();
     }
@@ -87,7 +91,8 @@ class _FavoriteTeams extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final showsExtendedColumns = constraints.maxWidth >= TeamTile.extendedColumnsBreakpoint;
+        final showsExtendedColumns =
+            constraints.maxWidth >= TeamTile.extendedColumnsBreakpoint;
 
         return ListView(
           children: [
@@ -120,7 +125,10 @@ class _RaceTitle extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
       child: Text(
         raceId,
-        style: context.textStyles.labelLarge?.copyWith(color: context.colors.onSurfaceVariant, fontWeight: FontWeight.w800),
+        style: context.textStyles.labelLarge?.copyWith(
+          color: context.colors.onSurfaceVariant,
+          fontWeight: FontWeight.w800,
+        ),
       ),
     );
   }
@@ -139,9 +147,17 @@ class _SignInHint extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
           child: Row(
             children: [
-              Icon(Icons.cloud_off_outlined, color: context.colors.onSurfaceVariant),
+              Icon(
+                Icons.cloud_off_outlined,
+                color: context.colors.onSurfaceVariant,
+              ),
               const SizedBox(width: 12),
-              Expanded(child: Text(context.l10n.favoritesSignInHint, style: context.textStyles.bodySmall)),
+              Expanded(
+                child: Text(
+                  context.l10n.favoritesSignInHint,
+                  style: context.textStyles.bodySmall,
+                ),
+              ),
               TextButton(
                 onPressed: () => context.push(AppRoutes.login),
                 child: Text(context.l10n.signIn),

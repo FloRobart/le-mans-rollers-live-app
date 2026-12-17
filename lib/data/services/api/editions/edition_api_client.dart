@@ -29,7 +29,11 @@ class EditionApiClient {
 
   /// Gets the editions whose results can be displayed, the most recent first.
   Future<EditionsDto> getEditions() async {
-    final response = await apiClient.request(HttpMethod.get, _baseUrl, authenticated: false);
+    final response = await apiClient.request(
+      HttpMethod.get,
+      _baseUrl,
+      authenticated: false,
+    );
 
     return EditionsDto.fromJson(response.data as Map<String, dynamic>);
   }

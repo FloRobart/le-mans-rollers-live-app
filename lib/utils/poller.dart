@@ -90,9 +90,14 @@ class Poller {
       return interval();
     }
 
-    final slowdownFactor = pow(2, min(_consecutiveFailures, _maximumSlowdownExponent)).toInt();
+    final slowdownFactor = pow(
+      2,
+      min(_consecutiveFailures, _maximumSlowdownExponent),
+    ).toInt();
     final slowedDownDelay = interval() * slowdownFactor;
 
-    return slowedDownDelay > maximumInterval ? maximumInterval : slowedDownDelay;
+    return slowedDownDelay > maximumInterval
+        ? maximumInterval
+        : slowedDownDelay;
   }
 }

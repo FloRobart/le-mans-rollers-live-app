@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the [RaceEventUseCase].
 final raceEventUseCaseProvider = Provider<RaceEventUseCase>((ref) {
-  return RaceEventUseCase(raceEventRepository: ref.read(raceEventRepositoryProvider));
+  return RaceEventUseCase(
+    raceEventRepository: ref.read(raceEventRepositoryProvider),
+  );
 });
 
 /// Use case for the event followed by the application.

@@ -33,7 +33,9 @@ void main() {
 
       runApp(
         ProviderScope(
-          overrides: [sharedPreferencesProvider.overrideWithValue(sharedPreferences)],
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(sharedPreferences),
+          ],
 
           /* Failed loads are retried by the live controllers at their own pace, not by Riverpod */
           retry: (retryCount, error) => null,

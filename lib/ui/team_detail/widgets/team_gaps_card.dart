@@ -34,7 +34,8 @@ class TeamGapsCard extends ConsumerWidget {
         children: [
           if (ahead != null) _GapRow(label: context.l10n.teamAhead, gap: ahead),
           if (ahead != null && behind != null) const Divider(),
-          if (behind != null) _GapRow(label: context.l10n.teamBehind, gap: behind),
+          if (behind != null)
+            _GapRow(label: context.l10n.teamBehind, gap: behind),
         ],
       ),
     );
@@ -66,7 +67,11 @@ class _GapRow extends StatelessWidget {
       return Tooltip(message: context.l10n.gapLapsTooltip, child: gapText);
     }
 
-    return DurationTooltip(duration: timeGap, meaning: context.l10n.gapTimeTooltip, child: gapText);
+    return DurationTooltip(
+      duration: timeGap,
+      meaning: context.l10n.gapTimeTooltip,
+      child: gapText,
+    );
   }
 
   @override
@@ -83,13 +88,20 @@ class _GapRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label, style: context.textStyles.labelMedium?.copyWith(color: context.colors.onSurfaceVariant)),
+                  Text(
+                    label,
+                    style: context.textStyles.labelMedium?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     '${neighbor.generalRank} · ${neighbor.teamName}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: context.textStyles.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                    style: context.textStyles.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
               ),
@@ -106,7 +118,10 @@ class _GapRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 4),
-            Icon(Icons.chevron_right_rounded, color: context.colors.onSurfaceVariant),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: context.colors.onSurfaceVariant,
+            ),
           ],
         ),
       ),

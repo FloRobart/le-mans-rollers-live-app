@@ -13,19 +13,29 @@ class EditionSelector extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final editions = ref.watch(editionsControllerProvider.select((resource) => resource.data)) ?? const <Edition>[];
+    final editions =
+        ref.watch(
+          editionsControllerProvider.select((resource) => resource.data),
+        ) ??
+        const <Edition>[];
     if (editions.length < 2) {
       return const SizedBox.shrink();
     }
 
-    final displayedEdition = ref.watch(selectedEditionProvider) ?? _findLiveEdition(editions);
+    final displayedEdition =
+        ref.watch(selectedEditionProvider) ?? _findLiveEdition(editions);
 
     return PopupMenuButton<Edition>(
       tooltip: context.l10n.editionSelectorTooltip,
       initialValue: displayedEdition,
-      onSelected: (edition) => ref.read(selectedEditionProvider.notifier).selectEdition(edition),
+      onSelected: (edition) =>
+          ref.read(selectedEditionProvider.notifier).selectEdition(edition),
       itemBuilder: (context) => [
-        for (final edition in editions) PopupMenuItem(value: edition, child: Text(_labelOf(context, edition))),
+        for (final edition in editions)
+          PopupMenuItem(
+            value: edition,
+            child: Text(_labelOf(context, edition)),
+          ),
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
@@ -34,7 +44,9 @@ class EditionSelector extends ConsumerWidget {
           children: [
             Text(
               '${displayedEdition.year}',
-              style: context.textStyles.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              style: context.textStyles.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const Icon(Icons.arrow_drop_down),
           ],
@@ -45,7 +57,10 @@ class EditionSelector extends ConsumerWidget {
 
   /// The API always lists the live edition, the most recent one being taken in case it would not.
   Edition _findLiveEdition(List<Edition> editions) {
-    return editions.firstWhere((edition) => edition.isLive, orElse: () => editions.first);
+    return editions.firstWhere(
+      (edition) => edition.isLive,
+      orElse: () => editions.first,
+    );
   }
 
   String _labelOf(BuildContext context, Edition edition) {

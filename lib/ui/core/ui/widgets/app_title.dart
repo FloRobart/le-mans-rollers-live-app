@@ -22,7 +22,9 @@ class AppTitle extends StatelessWidget {
             AppConfig.appName,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: context.textStyles.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+            style: context.textStyles.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
       ],

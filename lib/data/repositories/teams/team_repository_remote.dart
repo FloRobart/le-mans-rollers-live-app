@@ -18,7 +18,10 @@ class TeamRepositoryRemote {
     var hasNextPage = true;
 
     while (hasNextPage) {
-      final teamsPage = await teamApiClient.getTeamsPage(page: page, year: year);
+      final teamsPage = await teamApiClient.getTeamsPage(
+        page: page,
+        year: year,
+      );
 
       teams.addAll(teamsPage.data);
       hasNextPage = teamsPage.pagination.hasNextPage;

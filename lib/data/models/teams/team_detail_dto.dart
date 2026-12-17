@@ -13,7 +13,9 @@ class TeamDetailDto {
 
     return TeamDetailDto(
       team: TeamDto.fromJson(json),
-      laps: laps.map((lap) => LapDto.fromJson(lap as Map<String, dynamic>)).toList(),
+      laps: laps
+          .map((lap) => LapDto.fromJson(lap as Map<String, dynamic>))
+          .toList(),
     );
   }
 

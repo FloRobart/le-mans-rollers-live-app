@@ -9,9 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /* Editions */
 /*==========*/
 /// Provides the editions whose results can be displayed, the most recent first.
-final editionsControllerProvider = NotifierProvider<EditionsController, LiveResource<List<Edition>>>(
-  EditionsController.new,
-);
+final editionsControllerProvider =
+    NotifierProvider<EditionsController, LiveResource<List<Edition>>>(
+      EditionsController.new,
+    );
 
 /// A new edition appears once a year: reading the list again from time to time is enough.
 const _editionsRefreshInterval = Duration(hours: 1);
@@ -27,7 +28,8 @@ class EditionsController extends LiveResourceNotifier<List<Edition>> {
 
   /// Two lists are never equal with `==`: their editions are compared one by one.
   @override
-  bool isSameData(List<Edition>? receivedData, List<Edition> loadedData) => listEquals(receivedData, loadedData);
+  bool isSameData(List<Edition>? receivedData, List<Edition> loadedData) =>
+      listEquals(receivedData, loadedData);
 }
 
 /*===================*/
@@ -36,7 +38,10 @@ class EditionsController extends LiveResourceNotifier<List<Edition>> {
 /// Provides the past edition chosen by the user, null while the live edition is displayed.
 ///
 /// The live edition is not stored: when the event moves on to its next edition, the application follows it.
-final selectedEditionProvider = NotifierProvider<SelectedEditionController, Edition?>(SelectedEditionController.new);
+final selectedEditionProvider =
+    NotifierProvider<SelectedEditionController, Edition?>(
+      SelectedEditionController.new,
+    );
 
 class SelectedEditionController extends Notifier<Edition?> {
   @override

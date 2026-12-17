@@ -21,7 +21,11 @@ class CoachStopwatch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final expectedLapTime = ref.watch(lapStatisticsProvider(team.dossard).select((statistics) => statistics.expectedLapTime));
+    final expectedLapTime = ref.watch(
+      lapStatisticsProvider(
+        team.dossard,
+      ).select((statistics) => statistics.expectedLapTime),
+    );
 
     final stopwatchStyle = TextStyle(
       fontSize: 200,
@@ -44,11 +48,17 @@ class CoachStopwatch extends ConsumerWidget {
                 child: CurrentLapStopwatch(
                   team: team,
                   styleBuilder: (elapsed) {
-                    final isSlowerThanExpected = expectedLapTime != null && elapsed > expectedLapTime;
+                    final isSlowerThanExpected =
+                        expectedLapTime != null && elapsed > expectedLapTime;
 
-                    return isSlowerThanExpected ? stopwatchStyle.copyWith(color: context.liveColors.slower) : stopwatchStyle;
+                    return isSlowerThanExpected
+                        ? stopwatchStyle.copyWith(
+                            color: context.liveColors.slower,
+                          )
+                        : stopwatchStyle;
                   },
-                  idleBuilder: (context) => RacePhaseLabel(raceId: team.race, style: stopwatchStyle),
+                  idleBuilder: (context) =>
+                      RacePhaseLabel(raceId: team.race, style: stopwatchStyle),
                 ),
               ),
             ),

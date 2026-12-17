@@ -43,7 +43,9 @@ class TeamTile extends StatelessWidget {
         height: height,
         padding: const EdgeInsets.only(left: 10),
         decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: context.colors.outlineVariant)),
+          border: Border(
+            bottom: BorderSide(color: context.colors.outlineVariant),
+          ),
         ),
         child: Row(
           children: [
@@ -71,8 +73,14 @@ class TeamTile extends StatelessWidget {
     final bestLapTime = team.bestLapTime;
 
     return [
-      _LabeledValue(label: context.l10n.distance, value: context.formatDistance(team.distanceKm)),
-      _LabeledValue(label: context.l10n.averageSpeed, value: context.formatSpeed(team.averageSpeedKmh)),
+      _LabeledValue(
+        label: context.l10n.distance,
+        value: context.formatDistance(team.distanceKm),
+      ),
+      _LabeledValue(
+        label: context.l10n.averageSpeed,
+        value: context.formatSpeed(team.averageSpeedKmh),
+      ),
       _LabeledValue(
         label: context.l10n.bestLap,
         value: bestLapTime == null ? _placeholder : formatLapTime(bestLapTime),
@@ -147,7 +155,9 @@ class _Identity extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categoryRank = team.categoryRank;
-    final category = categoryRank == null ? team.category : '${team.category} ($categoryRank)';
+    final category = categoryRank == null
+        ? team.category
+        : '${team.category} ($categoryRank)';
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -162,7 +172,9 @@ class _Identity extends StatelessWidget {
                 team.teamName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: context.textStyles.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                style: context.textStyles.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
@@ -172,7 +184,9 @@ class _Identity extends StatelessWidget {
           '${context.l10n.lapsCount(team.lapsCount)} · $category',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: context.textStyles.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+          style: context.textStyles.bodySmall?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
         ),
       ],
     );
@@ -205,9 +219,13 @@ class _Timing extends StatelessWidget {
             duration: team.lapsCount == 0 ? null : team.totalTime,
             withMilliseconds: false,
             child: Text(
-              team.lapsCount == 0 ? _placeholder : formatStopwatch(team.totalTime),
+              team.lapsCount == 0
+                  ? _placeholder
+                  : formatStopwatch(team.totalTime),
               maxLines: 1,
-              style: timeStyle?.copyWith(color: context.colors.onSurfaceVariant),
+              style: timeStyle?.copyWith(
+                color: context.colors.onSurfaceVariant,
+              ),
             ),
           ),
         ),
@@ -230,7 +248,11 @@ class _Timing extends StatelessWidget {
 
 /// Value of an extended column above the name of the column.
 class _LabeledValue extends StatelessWidget {
-  const _LabeledValue({required this.label, required this.value, this.duration});
+  const _LabeledValue({
+    required this.label,
+    required this.value,
+    this.duration,
+  });
 
   final String label;
   final String value;
@@ -262,7 +284,9 @@ class _LabeledValue extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: context.textStyles.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+            style: context.textStyles.bodySmall?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
         ],
       ),

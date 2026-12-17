@@ -29,10 +29,12 @@ class RankingList extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final showsExtendedColumns = constraints.maxWidth >= TeamTile.extendedColumnsBreakpoint;
+        final showsExtendedColumns =
+            constraints.maxWidth >= TeamTile.extendedColumnsBreakpoint;
 
         return RefreshIndicator(
-          onRefresh: () => ref.read(rankingControllerProvider.notifier).refresh(),
+          onRefresh: () =>
+              ref.read(rankingControllerProvider.notifier).refresh(),
           child: ListView.builder(
             itemExtent: TeamTile.height,
             itemCount: teams.length + 1,
@@ -68,7 +70,9 @@ class _TeamsCount extends StatelessWidget {
     return Center(
       child: Text(
         context.l10n.teamsCount(count),
-        style: context.textStyles.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+        style: context.textStyles.bodySmall?.copyWith(
+          color: context.colors.onSurfaceVariant,
+        ),
       ),
     );
   }

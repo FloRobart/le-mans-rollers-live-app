@@ -6,5 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Reading the settings synchronously lets the first frame use the right theme and language,
 /// instead of flashing the default ones.
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
-  throw UnimplementedError('sharedPreferencesProvider must be overridden in main()');
+  throw UnimplementedError(
+    'sharedPreferencesProvider must be overridden in main()',
+  );
 });

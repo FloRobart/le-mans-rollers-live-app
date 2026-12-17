@@ -57,7 +57,10 @@ abstract class LiveResourceNotifier<T> extends Notifier<LiveResource<T>> {
     try {
       final loadedData = await load();
       if (loadRef.mounted) {
-        state = LiveResource<T>(data: _keepReceivedDataIfSame(loadedData), loadedAt: DateTime.now());
+        state = LiveResource<T>(
+          data: _keepReceivedDataIfSame(loadedData),
+          loadedAt: DateTime.now(),
+        );
         _stopPollingIfNeverChanging();
       }
 

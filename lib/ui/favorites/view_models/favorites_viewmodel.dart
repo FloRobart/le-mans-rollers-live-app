@@ -13,13 +13,19 @@ typedef FavoriteRaceGroup = ({String raceId, List<Team> teams});
 /// would display two teams ranked first.
 final favoriteRaceGroupsProvider = Provider<List<FavoriteRaceGroup>>((ref) {
   final favoriteDossards = ref.watch(favoritesControllerProvider);
-  final teams = ref.watch(rankingControllerProvider.select((ranking) => ranking.data)) ?? const <Team>[];
-  final favoriteTeams = teams.where((team) => favoriteDossards.contains(team.dossard)).toList();
+  final teams =
+      ref.watch(rankingControllerProvider.select((ranking) => ranking.data)) ??
+      const <Team>[];
+  final favoriteTeams = teams
+      .where((team) => favoriteDossards.contains(team.dossard))
+      .toList();
 
   final raceGroups = <FavoriteRaceGroup>[];
   for (final raceId in ref.watch(raceIdsProvider)) {
     /* The teams come from the ranking, already sorted by rank */
-    final raceTeams = favoriteTeams.where((team) => team.race == raceId).toList();
+    final raceTeams = favoriteTeams
+        .where((team) => team.race == raceId)
+        .toList();
 
     if (raceTeams.isNotEmpty) {
       raceGroups.add((raceId: raceId, teams: raceTeams));

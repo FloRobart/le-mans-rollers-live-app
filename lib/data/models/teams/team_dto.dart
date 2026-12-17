@@ -24,5 +24,6 @@ abstract class TeamDto with _$TeamDto {
     required int? bestLapTimeMs,
   }) = _TeamDto;
 
-  factory TeamDto.fromJson(Map<String, dynamic> json) => _$TeamDtoFromJson(json);
+  factory TeamDto.fromJson(Map<String, dynamic> json) =>
+      _$TeamDtoFromJson(json);
 }

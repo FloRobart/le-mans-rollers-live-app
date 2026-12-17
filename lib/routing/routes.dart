@@ -16,7 +16,8 @@ class AppRoutes {
   /// Path of the coach mode, relative to the detail of the team.
   static const String coachPath = 'coach';
 
-  static String team(String dossard) => '/teams/${Uri.encodeComponent(dossard)}';
+  static String team(String dossard) =>
+      '/teams/${Uri.encodeComponent(dossard)}';
 
   static String coach(String dossard) => '${team(dossard)}/$coachPath';
 

@@ -19,12 +19,21 @@ class TeamStatsCard extends StatelessWidget {
         child: StatGrid(
           children: [
             StatTile(label: context.l10n.laps, value: '${team.lapsCount}'),
-            StatTile(label: context.l10n.distance, value: context.formatDistance(team.distanceKm)),
-            StatTile(label: context.l10n.averageSpeed, value: context.formatSpeed(team.averageSpeedKmh)),
+            StatTile(
+              label: context.l10n.distance,
+              value: context.formatDistance(team.distanceKm),
+            ),
+            StatTile(
+              label: context.l10n.averageSpeed,
+              value: context.formatSpeed(team.averageSpeedKmh),
+            ),
             StatTile(
               label: context.l10n.totalTime,
               value: formatStopwatch(team.totalTime),
-              valueTooltip: context.formatDurationInFull(team.totalTime, withMilliseconds: false),
+              valueTooltip: context.formatDurationInFull(
+                team.totalTime,
+                withMilliseconds: false,
+              ),
             ),
           ],
         ),

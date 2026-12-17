@@ -29,7 +29,9 @@ class _CodeEntryFormState extends ConsumerState<CodeEntryForm> {
     }
 
     setState(() => _isSubmitting = true);
-    final isCodeValid = await ref.read(codeEntryViewModelProvider).verifyCode(_codeController.text);
+    final isCodeValid = await ref
+        .read(codeEntryViewModelProvider)
+        .verifyCode(_codeController.text);
 
     if (!mounted) {
       return;
@@ -42,7 +44,9 @@ class _CodeEntryFormState extends ConsumerState<CodeEntryForm> {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.codeInvalid)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.codeInvalid)));
   }
 
   @override
@@ -66,7 +70,11 @@ class _CodeEntryFormState extends ConsumerState<CodeEntryForm> {
         FilledButton(
           onPressed: _isSubmitting ? null : _submit,
           child: _isSubmitting
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2.5),
+                )
               : Text(context.l10n.codeSubmit),
         ),
       ],

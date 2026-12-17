@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// A hidden application (background tab, locked phone) stops refreshing its data:
 /// it saves battery and mobile data during an event that lasts a whole day.
-final appIsVisibleProvider = NotifierProvider<AppVisibility, bool>(AppVisibility.new);
+final appIsVisibleProvider = NotifierProvider<AppVisibility, bool>(
+  AppVisibility.new,
+);
 
 class AppVisibility extends Notifier<bool> {
   @override

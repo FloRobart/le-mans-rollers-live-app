@@ -11,7 +11,8 @@ class AuthInterceptor extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    if (!_requiresAuthentication(options) || options.headers.containsKey('Authorization')) {
+    if (!_requiresAuthentication(options) ||
+        options.headers.containsKey('Authorization')) {
       handler.next(options);
       return;
     }
@@ -35,7 +36,9 @@ class AuthInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     /* A token refused by the server (expired, revoked from another device) is useless: the user is signed out */
-    final isTokenRefused = err.response?.statusCode == _unauthorizedStatusCode && _requiresAuthentication(err.requestOptions);
+    final isTokenRefused =
+        err.response?.statusCode == _unauthorizedStatusCode &&
+        _requiresAuthentication(err.requestOptions);
     if (isTokenRefused) {
       authNotifier.logout();
     }

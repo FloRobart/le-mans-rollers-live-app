@@ -14,7 +14,11 @@ final _flagsCache = ScalableImageCache(size: 40);
 ///
 /// The flags are bundled with the application: they are displayed without any network request.
 class NationalityFlag extends StatelessWidget {
-  const NationalityFlag({super.key, required this.nationalityCode, this.width = 22});
+  const NationalityFlag({
+    super.key,
+    required this.nationalityCode,
+    this.width = 22,
+  });
 
   /// ISO 3166-1 alpha-2 country code, null when the country of the team is unknown.
   final String? nationalityCode;
@@ -28,13 +32,16 @@ class NationalityFlag extends StatelessWidget {
   /// The drawings are read without the widget of the package, which cannot keep them in a cache.
   /// The package is pinned to an exact version: a new version may store its drawings elsewhere.
   @visibleForTesting
-  static String drawingAssetPath(String flagCode) => 'packages/country_flags/res/si/$flagCode.si';
+  static String drawingAssetPath(String flagCode) =>
+      'packages/country_flags/res/si/$flagCode.si';
 
   @override
   Widget build(BuildContext context) {
     final height = width / _aspectRatio;
     final countryCode = nationalityCode;
-    final flagCode = countryCode == null ? null : FlagCode.fromCountryCode(countryCode);
+    final flagCode = countryCode == null
+        ? null
+        : FlagCode.fromCountryCode(countryCode);
 
     if (countryCode == null || flagCode == null) {
       return SizedBox(
@@ -60,7 +67,10 @@ class NationalityFlag extends StatelessWidget {
             width: width,
             height: height,
             child: ScalableImageWidget.fromSISource(
-              si: ScalableImageSource.fromSI(rootBundle, drawingAssetPath(flagCode)),
+              si: ScalableImageSource.fromSI(
+                rootBundle,
+                drawingAssetPath(flagCode),
+              ),
               fit: BoxFit.cover,
               cache: _flagsCache,
             ),

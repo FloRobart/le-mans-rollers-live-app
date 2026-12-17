@@ -20,7 +20,8 @@ class FavoriteApiClient {
   /// Gets the dossards of the favorite teams of the user.
   Future<List<String>> getFavorites() async {
     final response = await apiClient.request(HttpMethod.get, _baseUrl);
-    final dossards = (response.data as Map<String, dynamic>)['dossards'] as List<dynamic>;
+    final dossards =
+        (response.data as Map<String, dynamic>)['dossards'] as List<dynamic>;
 
     return dossards.cast<String>();
   }
@@ -35,5 +36,6 @@ class FavoriteApiClient {
     await apiClient.request(HttpMethod.delete, _favoriteUrl(dossard));
   }
 
-  String _favoriteUrl(String dossard) => '$_baseUrl/${Uri.encodeComponent(dossard)}';
+  String _favoriteUrl(String dossard) =>
+      '$_baseUrl/${Uri.encodeComponent(dossard)}';
 }

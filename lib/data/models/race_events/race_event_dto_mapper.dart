@@ -10,7 +10,9 @@ extension RaceDtoMapper on RaceDto {
     return Race(
       id: id,
       startAt: start == null ? null : DateTime.parse(start),
-      duration: raceDuration == null ? null : Duration(milliseconds: raceDuration),
+      duration: raceDuration == null
+          ? null
+          : Duration(milliseconds: raceDuration),
       teamsCount: teamsCount,
     );
   }

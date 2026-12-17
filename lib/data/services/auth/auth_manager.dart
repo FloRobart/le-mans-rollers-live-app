@@ -79,7 +79,9 @@ class AuthManager extends Notifier<AuthStatus> {
     }
 
     try {
-      final payload = utf8.decode(base64Url.decode(base64Url.normalize(parts[1])));
+      final payload = utf8.decode(
+        base64Url.decode(base64Url.normalize(parts[1])),
+      );
       return jsonDecode(payload) as Map<String, dynamic>;
     } catch (_) {
       return null;

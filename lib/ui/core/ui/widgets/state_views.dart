@@ -41,11 +41,17 @@ class MessageView extends StatelessWidget {
           children: [
             Icon(icon, size: 48, color: context.colors.onSurfaceVariant),
             const SizedBox(height: 16),
-            Text(title, style: context.textStyles.titleMedium, textAlign: TextAlign.center),
+            Text(
+              title,
+              style: context.textStyles.titleMedium,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 8),
             Text(
               hint,
-              style: context.textStyles.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+              style: context.textStyles.bodyMedium?.copyWith(
+                color: context.colors.onSurfaceVariant,
+              ),
               textAlign: TextAlign.center,
             ),
             if (action != null) ...[const SizedBox(height: 24), action],

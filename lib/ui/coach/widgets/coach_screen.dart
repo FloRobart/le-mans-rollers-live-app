@@ -47,7 +47,9 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
 
   /// Goes back to the detail of the team, even when the coach mode was opened from a link.
   void _goBack() {
-    context.canPop() ? context.pop() : context.go(AppRoutes.team(widget.dossard));
+    context.canPop()
+        ? context.pop()
+        : context.go(AppRoutes.team(widget.dossard));
   }
 
   @override
@@ -56,7 +58,11 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
        the whole screen at every refresh that brings no new lap */
     final displayedState = ref.watch(
       teamDetailControllerProvider(widget.dossard).select(
-        (resource) => (teamDetail: resource.data, isLoading: resource.isLoading, isLoaded: resource.isLoaded),
+        (resource) => (
+          teamDetail: resource.data,
+          isLoading: resource.isLoading,
+          isLoaded: resource.isLoaded,
+        ),
       ),
     );
 
@@ -66,7 +72,11 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
         title: Text('${context.l10n.coachMode} · #${widget.dossard}'),
       ),
       body: CenteredContent(
-        child: _buildBody(displayedState.teamDetail, displayedState.isLoading, displayedState.isLoaded),
+        child: _buildBody(
+          displayedState.teamDetail,
+          displayedState.isLoading,
+          displayedState.isLoaded,
+        ),
       ),
     );
   }
@@ -77,7 +87,11 @@ class _CoachScreenState extends ConsumerState<CoachScreen> {
     }
 
     if (!isLoaded) {
-      return LoadingErrorView(onRetry: () => ref.read(teamDetailControllerProvider(widget.dossard).notifier).refresh());
+      return LoadingErrorView(
+        onRetry: () => ref
+            .read(teamDetailControllerProvider(widget.dossard).notifier)
+            .refresh(),
+      );
     }
 
     if (teamDetail == null) {
@@ -110,7 +124,9 @@ class _CoachContent extends StatelessWidget {
           team.teamName,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: context.textStyles.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          style: context.textStyles.titleLarge?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
         ),
         _sectionSpacing,
         CoachStopwatch(team: team),
@@ -122,14 +138,29 @@ class _CoachContent extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 LapPaceStats(team: team, isProminent: true),
-                const Padding(padding: EdgeInsets.symmetric(vertical: 14), child: Divider()),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 14),
+                  child: Divider(),
+                ),
                 StatGrid(
                   minimumColumns: 3,
                   minimumColumnWidth: 110,
                   children: [
-                    StatTile(label: context.l10n.generalRank, value: team.generalRank?.toString() ?? _placeholder, isProminent: true),
-                    StatTile(label: context.l10n.categoryRank, value: team.categoryRank?.toString() ?? _placeholder, isProminent: true),
-                    StatTile(label: context.l10n.laps, value: '${team.lapsCount}', isProminent: true),
+                    StatTile(
+                      label: context.l10n.generalRank,
+                      value: team.generalRank?.toString() ?? _placeholder,
+                      isProminent: true,
+                    ),
+                    StatTile(
+                      label: context.l10n.categoryRank,
+                      value: team.categoryRank?.toString() ?? _placeholder,
+                      isProminent: true,
+                    ),
+                    StatTile(
+                      label: context.l10n.laps,
+                      value: '${team.lapsCount}',
+                      isProminent: true,
+                    ),
                   ],
                 ),
               ],
@@ -143,12 +174,18 @@ class _CoachContent extends StatelessWidget {
         _sectionSpacing,
         Row(
           children: [
-            Icon(Icons.lightbulb_outline_rounded, size: 16, color: context.colors.onSurfaceVariant),
+            Icon(
+              Icons.lightbulb_outline_rounded,
+              size: 16,
+              color: context.colors.onSurfaceVariant,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 context.l10n.screenStaysOn,
-                style: context.textStyles.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+                style: context.textStyles.bodySmall?.copyWith(
+                  color: context.colors.onSurfaceVariant,
+                ),
               ),
             ),
           ],

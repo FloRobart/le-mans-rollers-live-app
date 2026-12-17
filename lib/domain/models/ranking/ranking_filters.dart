@@ -25,6 +25,10 @@ abstract class RankingFilters with _$RankingFilters {
 
   /// Number of criteria hiding teams, the search and the sort order excluded.
   int get activeFiltersCount {
-    return [category != null, nationalityCode != null, favoritesOnly].where((isActive) => isActive).length;
+    return [
+      category != null,
+      nationalityCode != null,
+      favoritesOnly,
+    ].where((isActive) => isActive).length;
   }
 }

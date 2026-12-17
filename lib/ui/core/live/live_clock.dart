@@ -11,7 +11,9 @@ final liveClockProvider = Provider<LiveClock>((ref) {
   ref.onDispose(liveClock.dispose);
 
   ref.listen(
-    raceEventControllerProvider.select((raceEvent) => raceEvent.data?.clockOffset),
+    raceEventControllerProvider.select(
+      (raceEvent) => raceEvent.data?.clockOffset,
+    ),
     (_, clockOffset) => liveClock.correctOffset(clockOffset ?? Duration.zero),
     fireImmediately: true,
   );
@@ -102,7 +104,10 @@ class LiveClock extends ChangeNotifier implements ValueListenable<DateTime> {
   void _scheduleTickAfter(DateTime lastTickAt) {
     final scheduledTickAt = lastTickAt.add(_tickInterval);
 
-    _timer = Timer(scheduledTickAt.difference(_readDeviceTime()), () => _tick(scheduledTickAt));
+    _timer = Timer(
+      scheduledTickAt.difference(_readDeviceTime()),
+      () => _tick(scheduledTickAt),
+    );
   }
 
   void _tick(DateTime scheduledTickAt) {

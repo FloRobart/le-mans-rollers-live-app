@@ -41,7 +41,11 @@ class LanguageSection extends ConsumerWidget {
 }
 
 class _LanguageTile extends StatelessWidget {
-  const _LanguageTile({required this.name, required this.isSelected, required this.onTap});
+  const _LanguageTile({
+    required this.name,
+    required this.isSelected,
+    required this.onTap,
+  });
 
   final String name;
   final bool isSelected;
@@ -54,8 +58,15 @@ class _LanguageTile extends StatelessWidget {
       onTap: onTap,
       selected: isSelected,
       selectedColor: context.colors.onSurface,
-      title: Text(name, style: context.textStyles.bodyLarge?.copyWith(fontWeight: isSelected ? FontWeight.w700 : null)),
-      trailing: isSelected ? Icon(Icons.check_rounded, color: context.colors.primary) : null,
+      title: Text(
+        name,
+        style: context.textStyles.bodyLarge?.copyWith(
+          fontWeight: isSelected ? FontWeight.w700 : null,
+        ),
+      ),
+      trailing: isSelected
+          ? Icon(Icons.check_rounded, color: context.colors.primary)
+          : null,
     );
   }
 }

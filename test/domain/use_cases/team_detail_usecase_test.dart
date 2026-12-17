@@ -12,7 +12,8 @@ class _UnusedTeamRepository implements TeamRepository {
   Future<List<Team>> getTeams({int? year}) => throw UnimplementedError();
 
   @override
-  Future<TeamDetail?> getTeamDetail(String dossard, {int? year}) => throw UnimplementedError();
+  Future<TeamDetail?> getTeamDetail(String dossard, {int? year}) =>
+      throw UnimplementedError();
 }
 
 void main() {
@@ -27,29 +28,43 @@ void main() {
       expect(statistics.lastLapDelta, isNull);
     });
 
-    test('computes the average lap and the difference between the two last laps', () {
-      final statistics = useCase.computeLapStatistics(buildLaps([360, 380, 370]));
+    test(
+      'computes the average lap and the difference between the two last laps',
+      () {
+        final statistics = useCase.computeLapStatistics(
+          buildLaps([360, 380, 370]),
+        );
 
-      expect(statistics.averageLapTime, const Duration(seconds: 370));
-      expect(statistics.lastLapDelta, const Duration(seconds: -10));
-    });
+        expect(statistics.averageLapTime, const Duration(seconds: 370));
+        expect(statistics.lastLapDelta, const Duration(seconds: -10));
+      },
+    );
 
     test('leaves the breaks out of the average lap', () {
       /* The 2 hours lap is a night break, not the pace of the team */
-      final statistics = useCase.computeLapStatistics(buildLaps([360, 380, 7200, 370]));
+      final statistics = useCase.computeLapStatistics(
+        buildLaps([360, 380, 7200, 370]),
+      );
 
       expect(statistics.averageLapTime, const Duration(seconds: 370));
     });
 
-    test('expects the next lap to last like the recent ones, whatever happened earlier', () {
-      /* The team slowed down: its 5 last laps are 400, 410, 420, 405 and 415 seconds */
-      final statistics = useCase.computeLapStatistics(buildLaps([300, 300, 300, 400, 410, 420, 405, 415]));
+    test(
+      'expects the next lap to last like the recent ones, whatever happened earlier',
+      () {
+        /* The team slowed down: its 5 last laps are 400, 410, 420, 405 and 415 seconds */
+        final statistics = useCase.computeLapStatistics(
+          buildLaps([300, 300, 300, 400, 410, 420, 405, 415]),
+        );
 
-      expect(statistics.expectedLapTime, const Duration(seconds: 410));
-    });
+        expect(statistics.expectedLapTime, const Duration(seconds: 410));
+      },
+    );
 
     test('ignores the laps whose time is unknown', () {
-      final statistics = useCase.computeLapStatistics(buildLaps([null, 360, 380]));
+      final statistics = useCase.computeLapStatistics(
+        buildLaps([null, 360, 380]),
+      );
 
       expect(statistics.averageLapTime, const Duration(seconds: 370));
       expect(statistics.lastLapDelta, const Duration(seconds: 20));
@@ -58,25 +73,53 @@ void main() {
 
   group('estimateNextPassage', () {
     test('adds the expected lap time to the start of the lap in progress', () {
-      final statistics = useCase.computeLapStatistics(buildLaps([360, 360, 360]));
+      final statistics = useCase.computeLapStatistics(
+        buildLaps([360, 360, 360]),
+      );
 
-      expect(useCase.estimateNextPassage(raceStart, statistics), raceStart.add(const Duration(seconds: 360)));
+      expect(
+        useCase.estimateNextPassage(raceStart, statistics),
+        raceStart.add(const Duration(seconds: 360)),
+      );
     });
 
-    test('cannot estimate anything without a pace or without a lap in progress', () {
-      final unknownPace = useCase.computeLapStatistics(const []);
-      final knownPace = useCase.computeLapStatistics(buildLaps([360]));
+    test(
+      'cannot estimate anything without a pace or without a lap in progress',
+      () {
+        final unknownPace = useCase.computeLapStatistics(const []);
+        final knownPace = useCase.computeLapStatistics(buildLaps([360]));
 
-      expect(useCase.estimateNextPassage(raceStart, unknownPace), isNull);
-      expect(useCase.estimateNextPassage(null, knownPace), isNull);
-    });
+        expect(useCase.estimateNextPassage(raceStart, unknownPace), isNull);
+        expect(useCase.estimateNextPassage(null, knownPace), isNull);
+      },
+    );
   });
 
   group('computeGaps', () {
-    final leader = buildTeam(dossard: '1', generalRank: 1, lapsCount: 20, lastPassageAt: raceStart.add(const Duration(minutes: 120)));
-    final second = buildTeam(dossard: '2', generalRank: 2, lapsCount: 20, lastPassageAt: raceStart.add(const Duration(minutes: 121, seconds: 30)));
-    final third = buildTeam(dossard: '3', generalRank: 3, lapsCount: 18, lastPassageAt: raceStart.add(const Duration(minutes: 119)));
-    final otherRace = buildTeam(dossard: '9', race: '6H', generalRank: 1, lapsCount: 20);
+    final leader = buildTeam(
+      dossard: '1',
+      generalRank: 1,
+      lapsCount: 20,
+      lastPassageAt: raceStart.add(const Duration(minutes: 120)),
+    );
+    final second = buildTeam(
+      dossard: '2',
+      generalRank: 2,
+      lapsCount: 20,
+      lastPassageAt: raceStart.add(const Duration(minutes: 121, seconds: 30)),
+    );
+    final third = buildTeam(
+      dossard: '3',
+      generalRank: 3,
+      lapsCount: 18,
+      lastPassageAt: raceStart.add(const Duration(minutes: 119)),
+    );
+    final otherRace = buildTeam(
+      dossard: '9',
+      race: '6H',
+      generalRank: 1,
+      lapsCount: 20,
+    );
     final teams = [third, otherRace, leader, second];
 
     test('measures in time the gap between two teams in the same lap', () {

@@ -21,7 +21,9 @@ class RecentLapsCard extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final firstRecentLapIndex = laps.length > _recentLapsCount ? laps.length - _recentLapsCount : 0;
+    final firstRecentLapIndex = laps.length > _recentLapsCount
+        ? laps.length - _recentLapsCount
+        : 0;
 
     return Card(
       child: Padding(
@@ -31,7 +33,11 @@ class RecentLapsCard extends StatelessWidget {
           children: [
             Text(context.l10n.lastLaps, style: context.textStyles.titleMedium),
             const SizedBox(height: 8),
-            for (var lapIndex = laps.length - 1; lapIndex >= firstRecentLapIndex; lapIndex--)
+            for (
+              var lapIndex = laps.length - 1;
+              lapIndex >= firstRecentLapIndex;
+              lapIndex--
+            )
               SizedBox(
                 height: _rowHeight,
                 child: LapRow(

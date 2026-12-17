@@ -9,7 +9,10 @@ void main() {
     test('runs the task immediately, then at each interval', () {
       fakeAsync((async) {
         var runsCount = 0;
-        final poller = Poller(task: () async => ++runsCount > 0, interval: () => _interval);
+        final poller = Poller(
+          task: () async => ++runsCount > 0,
+          interval: () => _interval,
+        );
 
         poller.resume();
         async.flushMicrotasks();
@@ -25,7 +28,10 @@ void main() {
     test('stops while paused and runs at once when resumed', () {
       fakeAsync((async) {
         var runsCount = 0;
-        final poller = Poller(task: () async => ++runsCount > 0, interval: () => _interval);
+        final poller = Poller(
+          task: () async => ++runsCount > 0,
+          interval: () => _interval,
+        );
 
         poller.resume();
         async.flushMicrotasks();
@@ -41,33 +47,36 @@ void main() {
       });
     });
 
-    test('waits longer and longer while the task fails, up to the maximum interval', () {
-      fakeAsync((async) {
-        final runTimes = <Duration>[];
-        final poller = Poller(
-          task: () async {
-            runTimes.add(async.elapsed);
-            return false;
-          },
-          interval: () => _interval,
-          maximumInterval: const Duration(seconds: 60),
-        );
+    test(
+      'waits longer and longer while the task fails, up to the maximum interval',
+      () {
+        fakeAsync((async) {
+          final runTimes = <Duration>[];
+          final poller = Poller(
+            task: () async {
+              runTimes.add(async.elapsed);
+              return false;
+            },
+            interval: () => _interval,
+            maximumInterval: const Duration(seconds: 60),
+          );
 
-        poller.resume();
-        async.elapse(const Duration(minutes: 4));
+          poller.resume();
+          async.elapse(const Duration(minutes: 4));
 
-        /* Delays after each failure: 20 s, 40 s, then 60 s at most */
-        expect(runTimes.take(5), const [
-          Duration.zero,
-          Duration(seconds: 20),
-          Duration(seconds: 60),
-          Duration(seconds: 120),
-          Duration(seconds: 180),
-        ]);
+          /* Delays after each failure: 20 s, 40 s, then 60 s at most */
+          expect(runTimes.take(5), const [
+            Duration.zero,
+            Duration(seconds: 20),
+            Duration(seconds: 60),
+            Duration(seconds: 120),
+            Duration(seconds: 180),
+          ]);
 
-        poller.dispose();
-      });
-    });
+          poller.dispose();
+        });
+      },
+    );
 
     test('goes back to the normal pace after a success', () {
       fakeAsync((async) {

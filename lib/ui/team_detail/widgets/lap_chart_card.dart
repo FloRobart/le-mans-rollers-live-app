@@ -41,10 +41,16 @@ class LapChartCard extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 8),
-              child: Text(context.l10n.lapChartTitle, style: context.textStyles.titleMedium),
+              child: Text(
+                context.l10n.lapChartTitle,
+                style: context.textStyles.titleMedium,
+              ),
             ),
             const SizedBox(height: 16),
-            SizedBox(height: _chartHeight, child: _LapChart(timedLaps: timedLaps)),
+            SizedBox(
+              height: _chartHeight,
+              child: _LapChart(timedLaps: timedLaps),
+            ),
           ],
         ),
       ),
@@ -62,14 +68,24 @@ class _LapChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lapSeconds = timedLaps.map((lap) => lap.lapTime!.inMilliseconds / 1000).toList();
-    final usualLapSeconds = medianDuration(timedLaps.map((lap) => lap.lapTime!).toList())!.inMilliseconds / 1000;
+    final lapSeconds = timedLaps
+        .map((lap) => lap.lapTime!.inMilliseconds / 1000)
+        .toList();
+    final usualLapSeconds =
+        medianDuration(
+          timedLaps.map((lap) => lap.lapTime!).toList(),
+        )!.inMilliseconds /
+        1000;
 
-    final highestSeconds = min(lapSeconds.reduce(max), usualLapSeconds * _tallestLapFactor) + _secondsPadding;
+    final highestSeconds =
+        min(lapSeconds.reduce(max), usualLapSeconds * _tallestLapFactor) +
+        _secondsPadding;
     final lowestSeconds = max(0.0, lapSeconds.reduce(min) - _secondsPadding);
 
     final lineColor = context.colors.primary;
-    final axisStyle = context.textStyles.labelSmall?.copyWith(color: context.colors.onSurfaceVariant);
+    final axisStyle = context.textStyles.labelSmall?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    );
 
     return LineChart(
       LineChartData(
@@ -79,7 +95,8 @@ class _LapChart extends StatelessWidget {
         borderData: FlBorderData(show: false),
         gridData: FlGridData(
           drawVerticalLine: false,
-          getDrawingHorizontalLine: (_) => FlLine(color: context.colors.outlineVariant, strokeWidth: 1),
+          getDrawingHorizontalLine: (_) =>
+              FlLine(color: context.colors.outlineVariant, strokeWidth: 1),
         ),
         titlesData: FlTitlesData(
           topTitles: const AxisTitles(),
@@ -92,7 +109,10 @@ class _LapChart extends StatelessWidget {
               maxIncluded: false,
               getTitlesWidget: (seconds, meta) => SideTitleWidget(
                 meta: meta,
-                child: Text(formatStopwatch(Duration(seconds: seconds.round())), style: axisStyle),
+                child: Text(
+                  formatStopwatch(Duration(seconds: seconds.round())),
+                  style: axisStyle,
+                ),
               ),
             ),
           ),
@@ -112,7 +132,8 @@ class _LapChart extends StatelessWidget {
           touchTooltipData: LineTouchTooltipData(
             getTooltipColor: (_) => context.colors.inverseSurface,
             getTooltipItems: (touchedSpots) => [
-              for (final touchedSpot in touchedSpots) _buildTooltip(context, touchedSpot),
+              for (final touchedSpot in touchedSpots)
+                _buildTooltip(context, touchedSpot),
             ],
           ),
         ),
@@ -120,12 +141,18 @@ class _LapChart extends StatelessWidget {
           LineChartBarData(
             spots: [
               for (var index = 0; index < timedLaps.length; index++)
-                FlSpot(timedLaps[index].lapNumber.toDouble(), min(lapSeconds[index], highestSeconds)),
+                FlSpot(
+                  timedLaps[index].lapNumber.toDouble(),
+                  min(lapSeconds[index], highestSeconds),
+                ),
             ],
             color: lineColor,
             barWidth: 2,
             dotData: const FlDotData(show: false),
-            belowBarData: BarAreaData(show: true, color: lineColor.withValues(alpha: 0.12)),
+            belowBarData: BarAreaData(
+              show: true,
+              color: lineColor.withValues(alpha: 0.12),
+            ),
           ),
         ],
       ),
@@ -145,7 +172,9 @@ class _LapChart extends StatelessWidget {
 
     return LineTooltipItem(
       '${context.l10n.lapNumber(lap.lapNumber)}\n${formatLapTime(lapTime)}\n${context.formatDurationInFull(lapTime)}',
-      context.textStyles.labelMedium!.copyWith(color: context.colors.onInverseSurface),
+      context.textStyles.labelMedium!.copyWith(
+        color: context.colors.onInverseSurface,
+      ),
     );
   }
 }

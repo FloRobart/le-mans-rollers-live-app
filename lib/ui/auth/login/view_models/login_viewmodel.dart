@@ -28,7 +28,9 @@ class LoginViewModel {
       await loginUseCase.loginRequest(email.trim());
       return true;
     } catch (error) {
-      debugPrint('LoginViewModel: unable to request a verification code: $error');
+      debugPrint(
+        'LoginViewModel: unable to request a verification code: $error',
+      );
       return false;
     }
   }

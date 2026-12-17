@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Provides the [CodeEntryViewModel].
 final codeEntryViewModelProvider = Provider<CodeEntryViewModel>((ref) {
-  return CodeEntryViewModel(codeEntryUseCase: ref.read(codeEntryUseCaseProvider));
+  return CodeEntryViewModel(
+    codeEntryUseCase: ref.read(codeEntryUseCaseProvider),
+  );
 });
 
 final _whitespacePattern = RegExp(r'\s+');
@@ -20,7 +22,9 @@ class CodeEntryViewModel {
   /// Spaces are ignored: codes are often copied from an email with spaces around or inside them.
   Future<bool> verifyCode(String code) async {
     try {
-      return await codeEntryUseCase.verifyCode(code.replaceAll(_whitespacePattern, ''));
+      return await codeEntryUseCase.verifyCode(
+        code.replaceAll(_whitespacePattern, ''),
+      );
     } catch (error) {
       debugPrint('CodeEntryViewModel: verification failed: $error');
       return false;

@@ -12,8 +12,12 @@ class AboutSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final eventName = ref.watch(raceEventControllerProvider.select((raceEvent) => raceEvent.data?.name));
-    final mutedStyle = context.textStyles.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant);
+    final eventName = ref.watch(
+      raceEventControllerProvider.select((raceEvent) => raceEvent.data?.name),
+    );
+    final mutedStyle = context.textStyles.bodyMedium?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    );
 
     return SettingsSection(
       icon: Icons.info_outline_rounded,
@@ -21,7 +25,12 @@ class AboutSection extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppConfig.appName, style: context.textStyles.bodyLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            AppConfig.appName,
+            style: context.textStyles.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           if (eventName != null) ...[
             const SizedBox(height: 2),
             Text(eventName, style: mutedStyle),

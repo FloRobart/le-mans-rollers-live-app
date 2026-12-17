@@ -13,7 +13,8 @@ abstract class PaginationDto with _$PaginationDto {
     required bool hasNextPage,
   }) = _PaginationDto;
 
-  factory PaginationDto.fromJson(Map<String, dynamic> json) => _$PaginationDtoFromJson(json);
+  factory PaginationDto.fromJson(Map<String, dynamic> json) =>
+      _$PaginationDtoFromJson(json);
 }
 
 /// One page of the ranking sent by the API.
@@ -24,5 +25,6 @@ abstract class TeamsPageDto with _$TeamsPageDto {
     required PaginationDto pagination,
   }) = _TeamsPageDto;
 
-  factory TeamsPageDto.fromJson(Map<String, dynamic> json) => _$TeamsPageDtoFromJson(json);
+  factory TeamsPageDto.fromJson(Map<String, dynamic> json) =>
+      _$TeamsPageDtoFromJson(json);
 }

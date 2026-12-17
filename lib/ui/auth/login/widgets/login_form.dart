@@ -36,7 +36,9 @@ class _LoginFormState extends ConsumerState<LoginForm> {
     }
 
     setState(() => _isSubmitting = true);
-    final isCodeSent = await ref.read(loginViewModelProvider).requestLoginCode(_emailController.text);
+    final isCodeSent = await ref
+        .read(loginViewModelProvider)
+        .requestLoginCode(_emailController.text);
 
     if (!mounted) {
       return;
@@ -49,12 +51,17 @@ class _LoginFormState extends ConsumerState<LoginForm> {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.loginFailed)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.loginFailed)));
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(lastUsedEmailProvider, (_, lastUsedEmail) => _prefillEmail(lastUsedEmail.value));
+    ref.listen(
+      lastUsedEmailProvider,
+      (_, lastUsedEmail) => _prefillEmail(lastUsedEmail.value),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -76,7 +83,11 @@ class _LoginFormState extends ConsumerState<LoginForm> {
         FilledButton(
           onPressed: _isSubmitting ? null : _submit,
           child: _isSubmitting
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2.5),
+                )
               : Text(context.l10n.loginSubmit),
         ),
       ],

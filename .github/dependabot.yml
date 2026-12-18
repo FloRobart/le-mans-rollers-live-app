@@ -1,0 +1,22 @@
+version: 2
+
+updates:
+  # Base images of the Dockerfile (Debian for the build, nginx for the web image), all public.
+  # The Flutter version is not an image: it follows environment.flutter of pubspec.yaml, by hand.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    target-branch: dev
+    commit-message:
+      prefix: "chore(deps)"
+    # Wait before adopting a new image, to limit the risk of compromised images
+    cooldown:
+      default-days: 7
+    # One pull request for all the minor and patch updates. Every major update gets its own
+    # pull request, so that a breaking one does not block the others
+    groups:
+      docker-minor-and-patch-updates:
+        update-types:
+          - "minor"
+          - "patch"

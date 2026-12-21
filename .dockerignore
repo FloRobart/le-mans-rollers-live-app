@@ -1,0 +1,13 @@
+# Only what the web build and nginx need. Everything else stays out, in particular the
+# Android signing files (android/key.properties) and the local build caches.
+*
+!lib
+!web
+!assets
+!nginx
+!l10n.yaml
+!pubspec.yaml
+!pubspec.lock
+
+# Never in the image, even inside an included folder: assets/ is published as is on the web
+**/.env*

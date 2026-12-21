@@ -1,0 +1,49 @@
+# Web version of Le Mans Rollers Live.
+#
+# A template: at each start, the entrypoint of the image writes it to /etc/nginx/conf.d/ with
+# ${APP_NAME}, ${DATA_URL} and ${AUTH_URL} replaced by the variables of the container. The same
+# image thus serves any environment without being rebuilt.
+#
+# HTTPS, HSTS, X-Content-Type-Options and the rate limit come from Traefik. The headers below
+# differ from one application to another, so they belong here (see le-mans-rollers-live-proxy).
+
+server {
+    listen 80;
+
+    root /usr/share/nginx/html;
+
+    # The files of a Flutter build keep the same name from one release to the next: the
+    # browser must check each of them, or it could mix two releases. An unchanged file only
+    # costs an empty "304 Not Modified" answer.
+    expires epoch;
+
+    # The application only talks to itself, to its two APIs, and to Google Fonts for the
+    # characters missing from its own fonts (outside Chromium, which uses the fonts of the
+    # system). 'wasm-unsafe-eval' runs the rendering engine (CanvasKit, WebAssembly), and the
+    # engine writes its own <style> elements.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ${DATA_URL} ${AUTH_URL} https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+
+    # Older browsers ignore frame-ancestors
+    add_header X-Frame-Options DENY always;
+
+    # The APIs do not need to know which screen a request comes from
+    add_header Referrer-Policy no-referrer always;
+
+    # screen-wake-lock stays allowed: the application keeps the screen on during the race
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+
+    add_header Cross-Origin-Opener-Policy same-origin always;
+
+    # The application uses addresses with a "#": every other path is a file of the build
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Configuration read by the application when it starts (AppConfig.load): it takes
+    # precedence over the values compiled in the application, except an empty one.
+    # No quotes: flutter_dotenv would read an empty "" as two quote characters.
+    location = /assets/.env {
+        default_type text/plain;
+        return 200 'APP_NAME=${APP_NAME}\nDATA_URL=${DATA_URL}\nAUTH_URL=${AUTH_URL}\n';
+    }
+}

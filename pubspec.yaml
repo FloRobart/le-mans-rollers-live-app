@@ -1,7 +1,7 @@
 name: le_mans_rollers_live_app
 description: "Live ranking and lap times of the 24 Heures Rollers du Mans."
 publish_to: 'none'
-version: 1.0.0+1000000
+version: 1.1.0+1001000
 
 environment:
   sdk: ^3.12.2

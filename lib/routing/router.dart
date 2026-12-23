@@ -6,6 +6,7 @@ import 'package:le_mans_rollers_live_app/ui/auth/login/widgets/login_screen.dart
 import 'package:le_mans_rollers_live_app/ui/coach/widgets/coach_screen.dart';
 import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/app_shell.dart';
 import 'package:le_mans_rollers_live_app/ui/favorites/widgets/favorites_screen.dart';
+import 'package:le_mans_rollers_live_app/ui/live_edition/widgets/live_edition_screen.dart';
 import 'package:le_mans_rollers_live_app/ui/ranking/widgets/ranking_screen.dart';
 import 'package:le_mans_rollers_live_app/ui/settings/widgets/settings_screen.dart';
 import 'package:le_mans_rollers_live_app/ui/team_detail/widgets/team_detail_screen.dart';
@@ -89,6 +90,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.liveEdition,
+        builder: (context, state) => const LiveEditionScreen(),
       ),
       GoRoute(
         path: AppRoutes.login,

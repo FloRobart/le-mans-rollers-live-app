@@ -351,6 +351,139 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsAdministration => 'Administration';
+
+  @override
+  String get liveEditionTitle => 'Live edition';
+
+  @override
+  String get liveEditionHint => 'Race day and RaceResult addresses';
+
+  @override
+  String get liveEditionRaceresultNumber => 'RaceResult number or address';
+
+  @override
+  String get liveEditionRaceresultNumberHint =>
+      'Example: 409130, the number in the address my.raceresult.com/409130';
+
+  @override
+  String get liveEditionFillUrls => 'Fill in from RaceResult';
+
+  @override
+  String liveEditionUrlsFilled(String eventName) {
+    return 'Date and addresses found for \"$eventName\". Check them, then save.';
+  }
+
+  @override
+  String liveEditionUrlsFilledWithoutDate(String eventName) {
+    return 'Addresses found for \"$eventName\", but not the date: choose the day of the start.';
+  }
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get liveEditionListsNotFound =>
+      'Lists not found. Check the number, or paste the addresses yourself.';
+
+  @override
+  String get liveEditionRaceDate => 'Day of the start';
+
+  @override
+  String get liveEditionEventName => 'Name of the event';
+
+  @override
+  String get liveEditionEventId => 'Identifier of the favorites';
+
+  @override
+  String get liveEditionEventIdHint =>
+      'Different each year, for example 24h-rollers-2027. It is not the RaceResult number.';
+
+  @override
+  String get liveEditionRankingUrl => 'Address of the ranking';
+
+  @override
+  String get liveEditionLapsUrl => 'Address of the laps (optional)';
+
+  @override
+  String get liveEditionRequired => 'Required field';
+
+  @override
+  String get liveEditionInvalidId =>
+      'Letters without accents, digits and dashes only';
+
+  @override
+  String get liveEditionInvalidUrl =>
+      'An https:// address of raceresult.com is expected';
+
+  @override
+  String get liveEditionSave => 'Save';
+
+  @override
+  String get liveEditionSaved => 'Settings saved';
+
+  @override
+  String get liveEditionSaveError =>
+      'Unable to save. Nothing was changed, please try again.';
+
+  @override
+  String liveEditionYearChangeTitle(String year) {
+    return 'Switch to the $year edition?';
+  }
+
+  @override
+  String liveEditionYearChangeBody(String previousYear) {
+    return 'Every user will see this edition. The $previousYear edition will stay available in the history.';
+  }
+
+  @override
+  String liveEditionYearChangeUnchanged(String previousYear, String fields) {
+    return 'Warning, these fields are still the ones of $previousYear: $fields.';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String timingAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'RaceResult responds: $count teams',
+      one: 'RaceResult responds: 1 team',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timingLapsUnavailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ranking received: $count teams. Laps not received yet.',
+      one: 'Ranking received: 1 team. Laps not received yet.',
+    );
+    return '$_temp0 Refresh in a minute.';
+  }
+
+  @override
+  String get timingUnavailable =>
+      'The ranking cannot be read on RaceResult. Check its address.';
+
+  @override
+  String get timingOver =>
+      'The race is over: the results come from the history, RaceResult is not read anymore.';
+
+  @override
+  String get administratorsOnly => 'Administrators only';
+
+  @override
+  String get administratorsOnlyHint => 'Sign in with an administrator account.';
+
+  @override
   String loginWelcome(String appName) {
     return 'Welcome to $appName';
   }

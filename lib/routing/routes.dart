@@ -7,6 +7,9 @@ class AppRoutes {
   static const String favorites = '/favorites';
   static const String settings = '/settings';
 
+  /* Administration */
+  static const String liveEdition = '/admin/live-edition';
+
   /* Teams */
   static const String dossardParameter = 'dossard';
 

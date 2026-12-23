@@ -4,10 +4,14 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// Configuration values set at compile time with `--dart-define`, with their fallbacks.
+///
+/// The fallbacks are the production addresses: the CI and F-Droid build the mobile
+/// application without any `--dart-define`. Development uses the addresses of `.env`.
 abstract class CompiledAppConfig {
   static const String fallbackAppName = 'Le Mans Rollers Live';
-  static const String fallbackAuthUrl = 'http://localhost:26001';
-  static const String fallbackDataUrl = 'http://localhost:26002';
+  static const String fallbackAuthUrl = 'https://api.floraccess.florobart.fr';
+  static const String fallbackDataUrl =
+      'https://api.le-mans-rollers-live.florobart.fr';
 
   static const String appName = String.fromEnvironment(
     'APP_NAME',

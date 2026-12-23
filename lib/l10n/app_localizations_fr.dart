@@ -354,6 +354,140 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingsAdministration => 'Administration';
+
+  @override
+  String get liveEditionTitle => 'Édition en direct';
+
+  @override
+  String get liveEditionHint => 'Date de la course et adresses RaceResult';
+
+  @override
+  String get liveEditionRaceresultNumber => 'Numéro ou adresse RaceResult';
+
+  @override
+  String get liveEditionRaceresultNumberHint =>
+      'Exemple : 409130, le nombre dans l\'adresse my.raceresult.com/409130';
+
+  @override
+  String get liveEditionFillUrls => 'Remplir depuis RaceResult';
+
+  @override
+  String liveEditionUrlsFilled(String eventName) {
+    return 'Date et adresses trouvées pour « $eventName ». Vérifiez puis enregistrez.';
+  }
+
+  @override
+  String liveEditionUrlsFilledWithoutDate(String eventName) {
+    return 'Adresses trouvées pour « $eventName », mais pas la date : choisissez le jour du départ.';
+  }
+
+  @override
+  String get refresh => 'Actualiser';
+
+  @override
+  String get liveEditionListsNotFound =>
+      'Listes introuvables. Vérifiez le numéro, ou collez les adresses vous-même.';
+
+  @override
+  String get liveEditionRaceDate => 'Jour du départ';
+
+  @override
+  String get liveEditionEventName => 'Nom de l\'épreuve';
+
+  @override
+  String get liveEditionEventId => 'Identifiant des favoris';
+
+  @override
+  String get liveEditionEventIdHint =>
+      'Différent chaque année, par exemple 24h-rollers-2027. Ce n\'est pas le numéro RaceResult.';
+
+  @override
+  String get liveEditionRankingUrl => 'Adresse du classement';
+
+  @override
+  String get liveEditionLapsUrl => 'Adresse des tours (facultatif)';
+
+  @override
+  String get liveEditionRequired => 'Champ obligatoire';
+
+  @override
+  String get liveEditionInvalidId =>
+      'Lettres sans accent, chiffres, tirets uniquement';
+
+  @override
+  String get liveEditionInvalidUrl =>
+      'Adresse https:// de raceresult.com attendue';
+
+  @override
+  String get liveEditionSave => 'Enregistrer';
+
+  @override
+  String get liveEditionSaved => 'Réglages enregistrés';
+
+  @override
+  String get liveEditionSaveError =>
+      'Impossible d\'enregistrer. Rien n\'a été modifié, veuillez réessayer.';
+
+  @override
+  String liveEditionYearChangeTitle(String year) {
+    return 'Passer à l\'édition $year ?';
+  }
+
+  @override
+  String liveEditionYearChangeBody(String previousYear) {
+    return 'Tous les utilisateurs verront cette édition. L\'édition $previousYear restera consultable dans l\'historique.';
+  }
+
+  @override
+  String liveEditionYearChangeUnchanged(String previousYear, String fields) {
+    return 'Attention, ces champs sont encore ceux de $previousYear : $fields.';
+  }
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get confirm => 'Confirmer';
+
+  @override
+  String timingAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'RaceResult répond : $count équipes',
+      one: 'RaceResult répond : 1 équipe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timingLapsUnavailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Classement lu : $count équipes. Tours pas encore lus.',
+      one: 'Classement lu : 1 équipe. Tours pas encore lus.',
+    );
+    return '$_temp0 Actualisez dans une minute.';
+  }
+
+  @override
+  String get timingUnavailable =>
+      'Classement illisible sur RaceResult. Vérifiez son adresse.';
+
+  @override
+  String get timingOver =>
+      'Course terminée : les résultats viennent de l\'historique, RaceResult n\'est plus interrogé.';
+
+  @override
+  String get administratorsOnly => 'Réservé aux administrateurs';
+
+  @override
+  String get administratorsOnlyHint =>
+      'Connectez-vous avec un compte administrateur.';
+
+  @override
   String loginWelcome(String appName) {
     return 'Bienvenue sur $appName';
   }

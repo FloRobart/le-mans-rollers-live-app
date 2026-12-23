@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required to call the APIs. The debug and profile manifests also declare it, but they
+         are not part of a release build. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:label="le_mans_rollers_live_app"
         android:name="${applicationName}"

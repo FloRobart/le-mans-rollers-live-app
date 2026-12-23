@@ -3,6 +3,7 @@ import 'package:le_mans_rollers_live_app/ui/core/localization/locale_controller.
 import 'package:le_mans_rollers_live_app/ui/core/ui/widgets/centered_content.dart';
 import 'package:le_mans_rollers_live_app/ui/settings/widgets/about_section.dart';
 import 'package:le_mans_rollers_live_app/ui/settings/widgets/account_section.dart';
+import 'package:le_mans_rollers_live_app/ui/settings/widgets/administration_section.dart';
 import 'package:le_mans_rollers_live_app/ui/settings/widgets/language_section.dart';
 import 'package:le_mans_rollers_live_app/ui/settings/widgets/theme_section.dart';
 
@@ -26,6 +27,7 @@ class SettingsScreen extends StatelessWidget {
             _sectionSpacing,
             AccountSection(),
             _sectionSpacing,
+            AdministrationSection(),
             AboutSection(),
           ],
         ),

@@ -1,0 +1,63 @@
+# Production only: the web version of the application. No port is published, it is only
+# reachable through the Traefik reverse proxy (le-mans-rollers-live-proxy).
+# le-mans-rollers-live-wrapper deploys this file with the rest of the ecosystem.
+
+services:
+  le-mans-rollers-live-app:
+    image: florobart/le-mans-rollers-live-app:${APP_VERSION:-latest}
+    restart: unless-stopped
+
+    # Listed one by one rather than with env_file: nginx publishes them to every visitor
+    # (/assets/.env and Content-Security-Policy), so nothing else of .env must reach the container
+    environment:
+      # Empty: the name compiled in the application
+      APP_NAME: ${APP_NAME:-}
+      DATA_URL: ${DATA_URL:?DATA_URL must be set}
+      AUTH_URL: ${AUTH_URL:?AUTH_URL must be set}
+
+    networks:
+      # Requests get in through this network, which only Traefik shares
+      - le-mans-rollers-live-app-net
+
+    # Privileges
+    # NET_BIND_SERVICE is not needed: Docker allows unprivileged processes to bind port 80 inside a container
+    user: "1800:1800"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    # nginx only writes its temporary files and its configuration, built at each start from the variables above.
+    # "ipc: none" also removes /dev/shm, the only writable location left by "read_only".
+    read_only: true
+    ipc: none
+    tmpfs:
+      - /tmp:uid=1800,gid=1800,mode=0700,noexec,nosuid,nodev,size=16m
+      - /etc/nginx/conf.d:uid=1800,gid=1800,mode=0700,noexec,nosuid,nodev,size=1m
+
+    # Resource limits: a flood of requests must not starve the other containers of the host
+    pids_limit: 64
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 1.0
+
+    # Prevents the logs from filling up the disk of the host
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+# The name is unique to this repository: the wrapper assembles every repository in one
+# project, where two repositories using the same name would share a single network.
+networks:
+  le-mans-rollers-live-app-net:
+    name: le-mans-rollers-live-app-net
+    internal: true

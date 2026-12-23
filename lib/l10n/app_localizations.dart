@@ -686,6 +686,204 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String version(String version);
 
+  /// No description provided for @settingsAdministration.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration'**
+  String get settingsAdministration;
+
+  /// No description provided for @liveEditionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live edition'**
+  String get liveEditionTitle;
+
+  /// No description provided for @liveEditionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Race day and RaceResult addresses'**
+  String get liveEditionHint;
+
+  /// No description provided for @liveEditionRaceresultNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'RaceResult number or address'**
+  String get liveEditionRaceresultNumber;
+
+  /// No description provided for @liveEditionRaceresultNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: 409130, the number in the address my.raceresult.com/409130'**
+  String get liveEditionRaceresultNumberHint;
+
+  /// No description provided for @liveEditionFillUrls.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in from RaceResult'**
+  String get liveEditionFillUrls;
+
+  /// No description provided for @liveEditionUrlsFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and addresses found for \"{eventName}\". Check them, then save.'**
+  String liveEditionUrlsFilled(String eventName);
+
+  /// No description provided for @liveEditionUrlsFilledWithoutDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses found for \"{eventName}\", but not the date: choose the day of the start.'**
+  String liveEditionUrlsFilledWithoutDate(String eventName);
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @liveEditionListsNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists not found. Check the number, or paste the addresses yourself.'**
+  String get liveEditionListsNotFound;
+
+  /// No description provided for @liveEditionRaceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the start'**
+  String get liveEditionRaceDate;
+
+  /// No description provided for @liveEditionEventName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the event'**
+  String get liveEditionEventName;
+
+  /// No description provided for @liveEditionEventId.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifier of the favorites'**
+  String get liveEditionEventId;
+
+  /// No description provided for @liveEditionEventIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Different each year, for example 24h-rollers-2027. It is not the RaceResult number.'**
+  String get liveEditionEventIdHint;
+
+  /// No description provided for @liveEditionRankingUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Address of the ranking'**
+  String get liveEditionRankingUrl;
+
+  /// No description provided for @liveEditionLapsUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Address of the laps (optional)'**
+  String get liveEditionLapsUrl;
+
+  /// No description provided for @liveEditionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get liveEditionRequired;
+
+  /// No description provided for @liveEditionInvalidId.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters without accents, digits and dashes only'**
+  String get liveEditionInvalidId;
+
+  /// No description provided for @liveEditionInvalidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'An https:// address of raceresult.com is expected'**
+  String get liveEditionInvalidUrl;
+
+  /// No description provided for @liveEditionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get liveEditionSave;
+
+  /// No description provided for @liveEditionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved'**
+  String get liveEditionSaved;
+
+  /// No description provided for @liveEditionSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save. Nothing was changed, please try again.'**
+  String get liveEditionSaveError;
+
+  /// No description provided for @liveEditionYearChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to the {year} edition?'**
+  String liveEditionYearChangeTitle(String year);
+
+  /// No description provided for @liveEditionYearChangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every user will see this edition. The {previousYear} edition will stay available in the history.'**
+  String liveEditionYearChangeBody(String previousYear);
+
+  /// No description provided for @liveEditionYearChangeUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning, these fields are still the ones of {previousYear}: {fields}.'**
+  String liveEditionYearChangeUnchanged(String previousYear, String fields);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @timingAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{RaceResult responds: 1 team} other{RaceResult responds: {count} teams}}'**
+  String timingAvailable(int count);
+
+  /// No description provided for @timingLapsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Ranking received: 1 team. Laps not received yet.} other{Ranking received: {count} teams. Laps not received yet.}} Refresh in a minute.'**
+  String timingLapsUnavailable(int count);
+
+  /// No description provided for @timingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The ranking cannot be read on RaceResult. Check its address.'**
+  String get timingUnavailable;
+
+  /// No description provided for @timingOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The race is over: the results come from the history, RaceResult is not read anymore.'**
+  String get timingOver;
+
+  /// No description provided for @administratorsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrators only'**
+  String get administratorsOnly;
+
+  /// No description provided for @administratorsOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with an administrator account.'**
+  String get administratorsOnlyHint;
+
   /// No description provided for @loginWelcome.
   ///
   /// In en, this message translates to:

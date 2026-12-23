@@ -10,13 +10,13 @@ flutter pub get
 flutter run -d chrome --dart-define-from-file .env
 ```
 
-The `.env` file sets the values below. Each one has a default suited to local development. Every value is public: the web version sends them to every visitor.
+The `.env` file sets the values below. Without it, the application uses the defaults below, which are the production addresses: the CI and F-Droid build the mobile application without any option. Every value is public: the web version sends them to every visitor.
 
 | Variable | Role | Default |
 | --- | --- | --- |
 | `APP_NAME` | Name displayed by the application | `Le Mans Rollers Live` |
-| `DATA_URL` | URL of the timing API | `http://localhost:26002` |
-| `AUTH_URL` | URL of the authentication API (FlorAccess) | `http://localhost:26001` |
+| `DATA_URL` | URL of the timing API | `https://api.le-mans-rollers-live.florobart.fr` |
+| `AUTH_URL` | URL of the authentication API (FlorAccess) | `https://api.floraccess.florobart.fr` |
 
 On the web, a `.env` file served next to the built application (`assets/.env`) overrides these values without rebuilding.
 
